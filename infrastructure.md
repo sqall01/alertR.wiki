@@ -34,4 +34,6 @@ In the image above there are some examples for alerts. A D-Bus notification can 
 manager
 ------
 
-The "manager" client is a client that gets informed about the state of the alerting system. It is used to give an overview about the current state of the alerting system and all its sensors. Also the client is used to activate or deactivate the alerting system.
+The _manager_ client is a client that gets informed about the state of the alertR system. It is used to give an overview about the current state of the alerting system and all its sensors. Also the client is used to switch the activation state the alerting system.
+
+Again the image above shows some examples for a _manager_ client. A web access portal can be a manager client. A website shows the state of the alerting system for example for mobile devices like an Android phone and alertR can be activated/deactivated via the website. Or another example for a useful manager client for an home alarm system with alertR can be a client with a PIN keypad. This client allows the user to activate/deactivate the alarm system after the correct PIN has been entered on the keypad. Or for Linux PCs a small console manager client can give an overview about the current state of the alerting system.
