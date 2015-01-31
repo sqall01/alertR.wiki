@@ -1,3 +1,19 @@
+Infrastructure
+======
+
+In this document I give a simple overview about the alertR infrastructure.
+
+
+Table of Contents
+======
+[Infrastructure - Basics](#infrastructure_basics) 
+* [sensor](#infrastructure_basics_sensor) 
+* [alert](#infrastructure_basics_alert) 
+* [manager](#infrastructure_basics_manager) 
+[Infrastructure - Details](#infrastructure_details) 
+
+
+<a name="infrastructure_basics"/>
 Infrastructure - Basics
 ======
 
@@ -13,6 +29,7 @@ At the moment there are 3 types of clients in a general alertR infrastructure:
 * manager
 
 
+<a name="infrastructure_basics_sensor"/>
 sensor
 ------
 
@@ -23,6 +40,7 @@ To keep the server as simple as possible the _sensor_ client has to decide if th
 The image above shows some examples for what a sensor can be. For example it can be a window/door alarm switch which will trigger when the window/door is opened. The door bell can be a sensor which triggers when someone rings the bell at your door. But not only hardware events can be sensors. A simple ping can be a sensor for alertR. With it you can test if a server is up (or your Internet connection). Also a script which tests a service of yours can be a sensor. Like said above, there is no limitation of what a sensor can be as long as it can be abstracted to triggered/not triggered.
 
 
+<a name="infrastructure_basics_alert"/>
 alert
 ------
 
@@ -31,6 +49,7 @@ The _alert_ client is a client that gets informed by the server if a sensor has 
 In the image above there are some examples for alerts. A D-Bus notification can be an alert for example. When someone rings at your door you can get a notification message on your PC via D-Bus that the door bell has ringed. The same goes for a XBMC (or now Kodi) notification. Also a movie or music that is played on XBMC can be paused when someone is at your door. Also a webcam stream can be shown via picture in picture on a XBMC system when someone rings at your door bell or a motion sensor has triggered. Again, as long as it can work with the triggered/not triggered abstraction it can be used by alertR.
 
 
+<a name="infrastructure_basics_manager"/>
 manager
 ------
 
@@ -39,6 +58,7 @@ The _manager_ client is a client that gets informed about the state of the alert
 Again the image above shows some examples for a _manager_ client. A web access portal can be a manager client. A website shows the state of the alerting system for example for mobile devices like an Android phone and alertR can be activated/deactivated via the website. Or another example for a useful manager client for an home alarm system with alertR can be a client with a PIN keypad. This client allows the user to activate/deactivate the alarm system after the correct PIN has been entered on the keypad. Or for Linux PCs a small console manager client can give an overview about the current state of the alerting system.
 
 
+<a name="infrastructure_details"/>
 Infrastructure - Details
 ======
 

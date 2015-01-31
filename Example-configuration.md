@@ -3,6 +3,7 @@ Example Configuration
 
 In this document I give a simple basic configuration example of the alertR server and some components. You can use it to configure alertR at your home (or wherever you want to use it).
 
+
 Table of Contents
 ======
 [Example Configuration - Basic](#example_configuration_basic)  
