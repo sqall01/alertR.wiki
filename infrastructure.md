@@ -1,7 +1,14 @@
 Infrastructure
 ======
 
-alertR uses a client/server based infrastructure. The server contains all the logic and is informed by the clients of the state of the sensors. When a sensor is triggered, the server decides what to do next. Depending on your configuration, the server will inform the clients that can trigger an alarm (such as a siren) and send you an eMail notification that a sensor has been triggered.
+alertR uses a client/server based infrastructure. The server contains all the logic and is informed by the clients of the state of the sensors. When a sensor is triggered, the server decides what to do next.
+
+![alertR infrastructure basic](https://github.com/sqall01/alertR/blob/master/docs/alertR_infrastructure_basic.jpg)
+
+
+
+
+Depending on your configuration, the server will inform the clients that can trigger an alarm (such as a siren) and send you an eMail notification that a sensor has been triggered.
 
 There are 3 types of clients:
 * sensor
