@@ -20,15 +20,15 @@ The _sensor_ client is a client that manages one or more sensors. The sensor can
 
 To keep the server as simple as possible the _sensor_ client has to decide if the sensor has triggered or not. This means that the server only gets the information about a triggered/not triggered sensor and not the details about the sensor state like temperature values or what ever the sensor observes.
 
-The image above shows some examples for what a sensor can be. For example it can be a window/door alarm switch which will trigger when the window/door is opened. The door bell can be a sensor which triggers when someone rings the bell at your door. But not only hardware events can be sensors. A simple ping can be a sensor for alertR. With it you can test if a server is up (or your internet connection). Also a script which tests a service of yours can be a sensor. Like said above, there is no limitation of what a sensor can be, as long as it can be abstracted to triggered/not triggered.
+The image above shows some examples for what a sensor can be. For example it can be a window/door alarm switch which will trigger when the window/door is opened. The door bell can be a sensor which triggers when someone rings the bell at your door. But not only hardware events can be sensors. A simple ping can be a sensor for alertR. With it you can test if a server is up (or your Internet connection). Also a script which tests a service of yours can be a sensor. Like said above, there is no limitation of what a sensor can be as long as it can be abstracted to triggered/not triggered.
 
 
 alert
 ------
 
-The "alert" client is a client that gets informed by the server if a sensor has triggered and an alarm should be raised. The client can have one or more alerts it can activate. An alert it activates can be anything from a Raspberry Pi GPIO which is set to high and turns on a siren to making a call via an Asterisk server.
+The _alert_ client is a client that gets informed by the server if a sensor has triggered and an alarm should be raised. It can be seen as the "executer" of alertR. The client can have one or more alerts that it can activate. An alert can be anything from a Raspberry Pi GPIO which is set to high and turns on a siren to making a call via an Asterisk server.
 
-Alerts are categorized in so called "alert levels". The server will only inform alert clients about a triggered sensor when they are in the same alert level.
+In the image above there are some examples for alerts. A D-Bus notification can be an alert for example. When someone rings at your door you can get a notification message on your PC via D-Bus that the door bell has ringed. The same goes for a XBMC (or now Kodi) notification. Also a movie or music that is played on XBMC can be paused when someone is at your door. Also a webcam stream can be shown via picture in picture on a XBMC system when someone rings at your door bell or a motion sensor has triggered. Again, as long as it can work with the triggered/not triggered abstraction it can be used by alertR.
 
 
 manager
