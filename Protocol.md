@@ -7,10 +7,25 @@ In this document the protocol schematics for version 0.222 are shown.
 Table of Contents
 ======
 [Protocol Schematics](#protocol_schematics) 
-* [Client: All (General)](#protocol_schematics_all) 
+* [Client: All (General)](#protocol_schematics_all)
+ * [Error Response](#protocol_schematics_all_error)
+ * [Communication Initialization (First Part)](#protocol_schematics_all_init)
+ * [Ping Request](#protocol_schematics_ping)
 * [Client: Sensor](#protocol_schematics_sensor) 
-* [Client: Manager](#protocol_schematics_manager) 
+ * [Communication Initialization (Second Part)](#protocol_schematics_sensor_init)
+ * [Sensor Status Update](#protocol_schematics_sensor_update)
+ * [Sensor Alert Triggered](#protocol_schematics_sensor_sensoralert)
+ * [State Change Of Sensor](#protocol_schematics_sensor_statechange)
+* [Client: Manager](#protocol_schematics_manager)
+ * [Communication Initialization (Second Part)](#protocol_schematics_manager_init) 
+ * [Alert System State Update](#protocol_schematics_manager_update) 
+ * [Option Change](#protocol_schematics_manager_option) 
+ * [Sensor Alert Triggered](#protocol_schematics_manager_sensoralert)
+ * [State Change Of Sensor](#protocol_schematics_manager_statechange) 
 * [Client: Alert](#protocol_schematics_alert)
+ * [Communication Initialization (Second Part)](#protocol_schematics_alert_init)
+ * [Sensor Alert Triggered](#protocol_schematics_alert_sensoralert)
+ * [Sensor Alerts Deactivated](#protocol_schematics_alert_sensoralertsoff)
 
 
 <a name="protocol_schematics"/>
@@ -25,6 +40,7 @@ Client: All (General)
 ------
 
 
+<a name="protocol_schematics_all_error"/>
 ### Error Response
 
 The error response of a client or server.
@@ -40,6 +56,7 @@ c->s/s->c:	json(
 ```
 
 
+<a name="protocol_schematics_all_init"/>
 ### Communication Initialization (First Part)
 
 A client initializes communication to the server (all clients).
@@ -75,6 +92,7 @@ s->c:	json(
 ```
 
 
+<a name="protocol_schematics_ping"/>
 ### Ping Request
 
 A client Ping request that is sent by the server.
@@ -127,6 +145,7 @@ Client: Sensor
 ------
 
 
+<a name="protocol_schematics_sensor_init"/>
 ### Communication Initialization (Second Part)
 
 The client initializes the communication to the server.
@@ -183,6 +202,7 @@ s->c:	json(
 ```
 
 
+<a name="protocol_schematics_sensor_update"/>
 ### Sensor Status Update
 
 The client sends a complete sensor status update.
@@ -241,6 +261,7 @@ s->c:	json(
 ```
 
 
+<a name="protocol_schematics_sensor_sensoralert"/>
 ### Sensor Alert Triggered
 
 The client sends the notification to the server that a sensor alert has been triggered.
@@ -290,6 +311,7 @@ s->c:	json(
 ```
 
 
+<a name="protocol_schematics_sensor_statechange"/>
 ### State Change Of Sensor
 
 The client sends the notification to the server that the state of a sensor has changed (only sent if no sensor alert was triggered).
@@ -344,6 +366,7 @@ Client: Manager
 ------
 
 
+<a name="protocol_schematics_manager_init"/>
 ### Communication Initialization (Second Part)
 
 ```python
@@ -380,6 +403,7 @@ s->c:	json(
 ```
 
 
+<a name="protocol_schematics_manager_update"/>
 ### Alert System State Update
 
 A complete alert system state update is sent from the server to the client.
@@ -537,6 +561,7 @@ c->s:	json(
 ```
 
 
+<a name="protocol_schematics_manager_option"/>
 ### Option Change
 
 The client sends an option change to the server.
@@ -587,6 +612,7 @@ s->c:	json(
 ```
 
 
+<a name="protocol_schematics_manager_sensoralert"/>
 ### Sensor Alert Triggered
 
 The server sends the notification to the client that a sensor alert has been triggered.
@@ -647,6 +673,7 @@ c->s:	json(
 ```
 
 
+<a name="protocol_schematics_manager_statechange"/>
 ### State Change Of Sensor
 
 The server sends the notification to the client that the state of a sensor has changed (only sent if no sensor alert was triggered).
@@ -701,6 +728,7 @@ Client: Alert
 ------
 
 
+<a name="protocol_schematics_alert_init"/>
 ### Communication Initialization (Second Part)
 
 The client initializes the communication to the server.
@@ -755,6 +783,7 @@ s->c:	json(
 ```
 
 
+<a name="protocol_schematics_alert_sensoralert"/>
 ### Sensor Alert Triggered
 
 The server sends the notification to the client that a sensor alert has been triggered.
@@ -815,6 +844,7 @@ c->s:	json(
 ```
 
 
+<a name="protocol_schematics_alert_sensoralertsoff"/>
 ### Sensor Alerts Deactivated
 
 The server sends to the client that all sensor alerts were deactivated.
