@@ -1,1 +1,1 @@
-Welcome to the alertR wiki!
+This wiki is used for the documentation about the alertR alerting system. Feel free to use and improve it.
