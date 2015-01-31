@@ -6,21 +6,22 @@ In this document the protocol schematics for version 0.222 are shown.
 
 Table of Contents
 ======
-[Infrastructure - Basics](#infrastructure_basics) 
-* [sensor](#infrastructure_basics_sensor) 
-* [alert](#infrastructure_basics_alert) 
-* [manager](#infrastructure_basics_manager) 
+[Protocol Schematics](#protocol_schematics) 
+* [Client: All (General)](#protocol_schematics_all) 
+* [Client: Sensor](#protocol_schematics_sensor) 
+* [Client: Manager](#protocol_schematics_manager) 
+* [Client: Alert](#protocol_schematics_alert)
 
-[Infrastructure - Details](#infrastructure_details) 
 
-
+<a name="protocol_schematics"/>
 Protocol Schematics
 ======
 
 The RTS/CTS messages are inspired from the WiFi standards. The used connection between client and server are a shared channel. Every side can start the communication any time. This means server and client can collide when they start to communicate with each other. In order to prevent this, the communication initiator has to request the channel (RTS - request-to-send) and the other side has to grant the channel (CTS - clear-to-send). When both parties collide during the RTS/CTS messages, each one backoffs a random time between 0 and 1 second. This assures that only one party will get the channel at a given time.
 
 
-All Clients (General)
+<a name="protocol_schematics_all"/>
+Client: All (General)
 ------
 
 
@@ -121,7 +122,8 @@ s->c:	json(
 ```
 
 
-Client Sensor
+<a name="protocol_schematics_sensor"/>
+Client: Sensor
 ------
 
 
@@ -337,7 +339,8 @@ s->c:	json(
 ```
 
 
-Client Manager
+<a name="protocol_schematics_manager"/>
+Client: Manager
 ------
 
 
@@ -693,7 +696,8 @@ c->s:	json(
 ```
 
 
-Client Alert
+<a name="protocol_schematics_alert"/>
+Client: Alert
 ------
 
 
