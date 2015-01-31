@@ -337,21 +337,17 @@ s->c:	json(
 ```
 
 
+Client Manager
+------
 
 
+### Communication Initialization (Second Part)
 
-
-
-
-============= client "manager" =============
-
-initialize communication (manager client):
-
+```python
 # first version verification and authentication
-SEE GENERAL FOR DETAILS
+# for the details of the version verification and authentication part of the communication look in the "all clients" section
 
 # second registration
-```python
 c->s:	json(
 			dict(
 				clientTime = <unixtimestamp of client localtime>
@@ -376,12 +372,15 @@ s->c:	json(
 				)
 			)
 		)
-```
+
 # when successfully registered, a complete alert system state is sent to the client
+```
 
----
 
-complete alert system state update:
+### Alert System State Update
+
+A complete alert system state update is sent from the server to the client.
+
 ```python
 s->c:	json(
 			dict(
@@ -533,9 +532,12 @@ c->s:	json(
 			)
 		)
 ```
----
 
-option change:
+
+### Option Change
+
+The client sends an option change to the server.
+
 ```python
 c->s:	json(
 			dict(
@@ -580,9 +582,12 @@ s->c:	json(
 			)
 		)
 ```
----
 
-sensor alert was triggered message:
+
+### Sensor Alert Triggered
+
+The server sends the notification to the client that a sensor alert has been triggered.
+
 ```python
 s->c:	json(
 			dict(
@@ -637,9 +642,12 @@ c->s:	json(
 			)
 		)
 ```
----
 
-sensor state has changed message:
+
+### State Change Of Sensor
+
+The server sends the notification to the client that the state of a sensor has changed (only sent if no sensor alert was triggered).
+
 ```python
 s->c:	json(
 			dict(
@@ -684,15 +692,20 @@ c->s:	json(
 		)
 ```
 
-============= client "alert" =============
 
-initialize communication (alert client):
+Client Alert
+------
 
+
+### Communication Initialization (Second Part)
+
+The client initializes the communication to the server.
+
+```python
 # first version verification and authentication
-SEE GENERAL FOR DETAILS
+# for the details of the version verification and authentication part of the communication look in the "all clients" section
 
 # second registration
-```python
 c->s:	json(
 			dict(
 				clientTime = <unixtimestamp of client localtime>
@@ -736,9 +749,12 @@ s->c:	json(
 			)
 		)
 ```
----
 
-sensor alert was triggered message:
+
+### Sensor Alert Triggered
+
+The server sends the notification to the client that a sensor alert has been triggered.
+
 ```python
 s->c:	json(
 			dict(
@@ -793,9 +809,12 @@ c->s:	json(
 			)
 		)
 ```
----
 
-all sensor alerts were deactivated message:
+
+### Sensor Alerts Deactivated
+
+The server sends to the client that all sensor alerts were deactivated.
+
 ```python
 s->c:	json(
 			dict(
