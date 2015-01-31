@@ -13,14 +13,18 @@ Table of Contents
 
 [Infrastructure - Details](#infrastructure_details) 
 
----
+
+Protocol Schematics
+======
 
 The RTS/CTS messages are inspired from the WiFi standards. The used connection between client and server are a shared channel. Every side can start the communication any time. This means server and client can collide when they start to communicate with each other. In order to prevent this, the communication initiator has to request the channel (RTS - request-to-send) and the other side has to grant the channel (CTS - clear-to-send). When both parties collide during the RTS/CTS messages, each one backoffs a random time between 0 and 1 second. This assures that only one party will get the channel at a given time.
 
 
-============= all clients (general) =============
+All Clients (General)
+------
 
-error response of client or server:
+The error response of a client or server.
+
 ```python
 c->s/s->c:	json(
 				dict(
@@ -30,10 +34,11 @@ c->s/s->c:	json(
 				)
 			)
 ```
----
 
-initialize communication (all clients):
 
+A client initializes communication to the server (all clients).
+
+```python
 # first version verification and authentication
 c->s:	json(
 			dict(
@@ -60,12 +65,13 @@ s->c:	json(
 		)
 
 # second registration
-SEE IN EACH CLIENT SECTION FOR DETAILS
+# for the details of the registration part of the communication look in the section of each client 
+```
 
----
 
-client PING request:
+A client PING request that is done by the server.
 
+```python
 c->s:	json(
 			dict(
 				clientTime = <unixtimestamp of client localtime>
@@ -105,6 +111,11 @@ s->c:	json(
 				)
 			)
 		)
+```
+
+
+
+
 
 
 ============= client "sensor" =============
@@ -115,6 +126,7 @@ initialize communication (sensor client):
 SEE GENERAL FOR DETAILS
 
 # second registration
+```python
 c->s:	json(
 			dict(
 				clientTime = <unixtimestamp of client localtime>
@@ -159,11 +171,12 @@ s->c:	json(
 				)
 			)
 		)
-
+```
 ---
 
 complete sensor status update:
 
+```python
 c->s:	json(
 			dict(
 				clientTime = <unixtimestamp of client localtime>
@@ -214,11 +227,11 @@ s->c:	json(
 				)
 			)
 		)
-
+```
 ---
 
 triggered sensor alert message:
-
+```python
 c->s:	json(
 			dict(
 				clientTime = <unixtimestamp of client localtime>
@@ -260,11 +273,11 @@ s->c:	json(
 				)
 			)
 		)
-
+```
 ---
 
 state change of a sensor message (only sent if no sensor alert triggered):
-
+```python
 c->s:	json(
 			dict(
 				clientTime = <unixtimestamp of client localtime>
@@ -306,7 +319,7 @@ s->c:	json(
 				)
 			)
 		)
-
+```
 
 ============= client "manager" =============
 
@@ -316,6 +329,7 @@ initialize communication (manager client):
 SEE GENERAL FOR DETAILS
 
 # second registration
+```python
 c->s:	json(
 			dict(
 				clientTime = <unixtimestamp of client localtime>
@@ -340,13 +354,13 @@ s->c:	json(
 				)
 			)
 		)
-
+```
 # when successfully registered, a complete alert system state is sent to the client
 
 ---
 
 complete alert system state update:
-
+```python
 s->c:	json(
 			dict(
 				serverTime = <unixtimestamp of server localtime>
@@ -496,11 +510,11 @@ c->s:	json(
 				)
 			)
 		)
-
+```
 ---
 
 option change:
-
+```python
 c->s:	json(
 			dict(
 				clientTime = <unixtimestamp of client localtime>
@@ -543,11 +557,11 @@ s->c:	json(
 				)
 			)
 		)
-
+```
 ---
 
 sensor alert was triggered message:
-
+```python
 s->c:	json(
 			dict(
 				serverTime = <unixtimestamp of server localtime>
@@ -600,11 +614,11 @@ c->s:	json(
 				)
 			)
 		)
-
+```
 ---
 
 sensor state has changed message:
-
+```python
 s->c:	json(
 			dict(
 				serverTime = <unixtimestamp of server localtime>
@@ -646,7 +660,7 @@ c->s:	json(
 				)
 			)
 		)
-
+```
 
 ============= client "alert" =============
 
@@ -656,6 +670,7 @@ initialize communication (alert client):
 SEE GENERAL FOR DETAILS
 
 # second registration
+```python
 c->s:	json(
 			dict(
 				clientTime = <unixtimestamp of client localtime>
@@ -698,11 +713,11 @@ s->c:	json(
 				)
 			)
 		)
-
+```
 ---
 
 sensor alert was triggered message:
-
+```python
 s->c:	json(
 			dict(
 				serverTime = <unixtimestamp of server localtime>
@@ -755,11 +770,11 @@ c->s:	json(
 				)
 			)
 		)
-
+```
 ---
 
 all sensor alerts were deactivated message:
-
+```python
 s->c:	json(
 			dict(
 				serverTime = <unixtimestamp of server localtime>
@@ -799,3 +814,4 @@ c->s:	json(
 				)
 			)
 		)
+```
