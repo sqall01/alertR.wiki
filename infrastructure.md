@@ -42,4 +42,16 @@ Again the image above shows some examples for a _manager_ client. A web access p
 infrastructure - details
 ======
 
-foo
+A more detailed infrastructure overview is shown in this image:
+
+![alertR infrastructure detail](https://github.com/sqall01/alertR/blob/master/docs/alertR_infrastructure_detail.jpg)
+
+In this image you can see that sensors and alerts have something configured which is called _alertLevel_. An _alertLevel_ can be seen as a logical group or categorization of sensors and alerts. Each _alertLevel_ is configured on the server side and all sensors and alerts on the client side are a member of at least one _alertLevel_. When a sensor triggers the client informs the server about it. Then the server looks up which _alertLevel_ belongs to this triggered sensor and notifies all alerts which also belong to this _alertLevel_.
+
+But let us understand the details behind _alertLevels_ with the help of the example in the image above. The server has configured two _alertLevels_.
+
+_alertLevel_ 1 has the name "alarm" and has set the option "TriggerAlways" to "False". This means that this _alertLevel_ only triggers an alarm when alertR is activated. This is useful for example when alertR is used as an home alarm system and you monitor if windows are opened or not. Surely you only want an alarm raised if you are not at home and not each time when you open a window yourself when you are at home. Also the _alertLevel_ is configured to send you an eMail when it is triggered. Again this is useful for an home alarm system when you get an eMail when someone tries to break in into your house. Additionally the option "Rules Activated" is set to "False". _alertLevels_ can have complex rules which are chained via Boolean operators like AND or OR. With the help of this you can for example create a complex rule set which only triggers when multiple sensors have triggered or motion detectors have triggered in a specific order or a specific sensor has triggered on a specific day. But for this _alertLevel_ it is not needed.
+
+_alertLevel_ 2 has the name "notification". This _alertLevel_ is set to trigger always and not only when alertR is activated. This can be useful for notifications. For example when someone rings at your door bell you always want to be notified at your PC and not only when the alerting system is activated. The _alertLevel_ is configured to not send an eMail when it is triggered and the rules are again deactivated.
+
+
