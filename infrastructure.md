@@ -1,4 +1,4 @@
-Infrastructure
+# general
 ======
 
 alertR uses a client/server based infrastructure. The server contains all the logic and is informed by the clients of the state of the sensors. When a sensor is triggered, the server decides what to do next.
