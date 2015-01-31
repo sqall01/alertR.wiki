@@ -23,6 +23,9 @@ The RTS/CTS messages are inspired from the WiFi standards. The used connection b
 All Clients (General)
 ------
 
+
+### Error Response
+
 The error response of a client or server.
 
 ```python
@@ -35,6 +38,8 @@ c->s/s->c:	json(
 			)
 ```
 
+
+### Communication Initialization (First Part)
 
 A client initializes communication to the server (all clients).
 
@@ -69,7 +74,9 @@ s->c:	json(
 ```
 
 
-A client PING request that is done by the server.
+### Ping Request
+
+A client Ping request that is sent by the server.
 
 ```python
 c->s:	json(
@@ -114,19 +121,19 @@ s->c:	json(
 ```
 
 
+Client Sensor
+------
 
 
+### Communication Initialization (Second Part)
 
+The client initializes the communication to the server.
 
-============= client "sensor" =============
-
-initialize communication (sensor client):
-
+```python
 # first version verification and authentication
-SEE GENERAL FOR DETAILS
+# for the details of the version verification and authentication part of the communication look in the "all clients" section
 
 # second registration
-```python
 c->s:	json(
 			dict(
 				clientTime = <unixtimestamp of client localtime>
@@ -172,9 +179,11 @@ s->c:	json(
 			)
 		)
 ```
----
 
-complete sensor status update:
+
+### Sensor Status Update
+
+The client sends a complete sensor status update.
 
 ```python
 c->s:	json(
@@ -228,9 +237,12 @@ s->c:	json(
 			)
 		)
 ```
----
 
-triggered sensor alert message:
+
+### Sensor Alert Triggered
+
+The client sends the notification to the server that a sensor alert has been triggered.
+
 ```python
 c->s:	json(
 			dict(
@@ -274,9 +286,12 @@ s->c:	json(
 			)
 		)
 ```
----
 
-state change of a sensor message (only sent if no sensor alert triggered):
+
+### State Change Of Sensor
+
+The client sends the notification to the server that the state of a sensor has changed (only sent if no sensor alert was triggered).
+
 ```python
 c->s:	json(
 			dict(
@@ -320,6 +335,13 @@ s->c:	json(
 			)
 		)
 ```
+
+
+
+
+
+
+
 
 ============= client "manager" =============
 
