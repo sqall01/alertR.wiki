@@ -10,6 +10,7 @@ Table of Contents
 * [sensor](#infrastructure_basics_sensor) 
 * [alert](#infrastructure_basics_alert) 
 * [manager](#infrastructure_basics_manager) 
+
 [Infrastructure - Details](#infrastructure_details) 
 
 
