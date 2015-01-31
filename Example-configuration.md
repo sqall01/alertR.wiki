@@ -6,7 +6,15 @@ In this document I give a simple basic configuration example of the alertR serve
 Table of Contents
 ======
 [Example Configuration - Basic](#example_configuration_basic)  
-[Emphasis](#emphasis) 
+* [alertR Server](#alertr_server)
+* [alertR Sensor Client Ping](#alertr_sensor_client_ping)
+* [alertR Sensor Client Raspberry Pi](#alertr_sensor_client_raspberry_pi)
+* [alertR Alert Client D-Bus](#alertr_alert_client_dbus)
+* [alertR Alert Client Raspberry Pi](#alertr_alert_client_raspberry_pi)
+* [alertR Mobile Manager - Server - Manger Client Mobile](#alertr_mobile_manager_server_manager_client_mobile)
+* [alertR Mobile Manager - Server - Web](#alertr_mobile_manager_server_web)
+* [alertR Alert Client XBMC](#alertr_alert_client_xbmc)
+
 
 <a name="example_configuration_basic"/>
 Example Configuration - Basic
@@ -15,6 +23,7 @@ Example Configuration - Basic
 In this basic configuration example we only use a simple self generated certificate for the server. No self generated CA or signing is needed. The clients are configured to not offer a certificate for there authentication. This is a simple configuration that can be used in a home environment which is not reachable from the Internet.
 
 
+<a name="alertr_server"/>
 alertR Server
 ------
 
@@ -442,6 +451,7 @@ root@raspberrypi:/home/pi/server/config# vim config.xml
 ```
 
 
+<a name="alertr_sensor_client_ping"/>
 alertR Sensor Client Ping
 ------
 
@@ -699,6 +709,7 @@ root@raspberrypi:/home/someUser/sensorClientWatchdog/config# vim config.xml
 ```
 
 
+<a name="alertr_sensor_client_raspberry_pi"/>
 alertR Sensor Client Raspberry Pi
 ------
 
@@ -1025,7 +1036,8 @@ root@raspberrypi:/home/someUser/sensorClientRaspberryPi/config# vim config.xml
 ```
 
 
-alertR Alert Client Dbus
+<a name="alertr_alert_client_dbus"/>
+alertR Alert Client D-Bus
 ------
 
 ```bash
@@ -1162,6 +1174,7 @@ sqall@pc:/home/sqall/alertrdbus/config# vim config.xml
 ```
 
 
+<a name="alertr_alert_client_raspberry_pi"/>
 alertR Alert Client Raspberry Pi
 ------
 
@@ -1295,6 +1308,7 @@ root@raspberrypi:/home/pi/alertClientRaspberryPi/config# vim config.xml
 ```
 
 
+<a name="alertr_mobile_manager_server_manager_client_mobile"/>
 alertR Mobile Manager - Server - Manger Client Mobile
 ------
 
@@ -1431,6 +1445,7 @@ sqall@webserver:~/alertR/managerClientMobile/config$ vim config.xml
 ```
 
 
+<a name="alertr_mobile_manager_server_web"/>
 alertR Mobile Manager - Server - Web
 ------
 
@@ -1601,6 +1616,7 @@ With this configuration the keypad manager will be started automatically on tty1
 ```
 
 
+<a name="alertr_alert_client_xbmc"/>
 alertR Alert Client XBMC
 ------
 
