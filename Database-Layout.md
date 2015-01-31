@@ -1,0 +1,115 @@
+Database Layout
+======
+
+In this document the database layout is shown for version 0.222.
+
+
+Table of Contents
+======
+[Infrastructure - Basics](#infrastructure_basics) 
+* [sensor](#infrastructure_basics_sensor) 
+* [alert](#infrastructure_basics_alert) 
+* [manager](#infrastructure_basics_manager) 
+
+[Infrastructure - Details](#infrastructure_details) 
+
+
+Database Layout - Server
+======
+
+In the following the database layout of the alertR server is described.
+
+
+Internals
+------
+
+Used for internal settings/options/values that should not be changed from the outside.
+
+table: **internals**
+* id
+* type
+* value
+
+
+Options
+------
+
+Used for options of the alert system (at the moment only if active or not).
+
+table **options**
+* id
+* type
+* value
+
+
+Nodes
+------
+
+Used for each client that connects to the server.
+
+table **nodes**
+* id
+* hostname (hostname of the client)
+* username (username used by the client; is also the unique identifier of the client)
+* nodeType (sensor, alert, manager)
+* connected (0 = no, 1 = yes)
+
+---
+
+Used for each sensor watched by a client.
+
+table sensors
+-id
+-nodeId (id to the entry in the "nodes" table)
+-remoteSensorId (id used by the client for this sensor)
+-description
+-state (0 = not triggered, 1 = triggered)
+-lastStateUpdated (unix timestamp)
+-alertDelay
+
+---
+
+Used for a triggered sensor alert (will be deleted after it is processed).
+
+table sensorAlerts
+-id
+-nodeId (id to the entry in the "nodes" table)
+-sensorId (id to the entry in the "sensors" table)
+-timeReceived (unix timestamp)
+
+---
+
+Used for each alert that is managed by a client. It has to be notified by the server when a sensor alert has triggered.
+
+table alerts
+-id
+-nodeId (id to the entry in the "nodes" table)
+-remoteAlertId (id used by the client for this alert)
+-description
+
+---
+
+Used for the registered alert levels (you can think of an alert level as an category) for alert clients.
+
+table alertsAlertLevels
+-id
+-alertId (id to the entry in the "alerts" table)
+-alertLevel
+
+---
+
+Used for the registered alert levels (you can think of an alert level as an category) for sensor clients.
+
+table sensorsAlertLevels
+-id
+-sensorId (id to the entry in the "sensors" table)
+-alertLevel
+
+---
+
+Used for all registered manager clients.
+
+table managers
+-id
+-nodeId (id to the entry in the "nodes" table)
+-description
