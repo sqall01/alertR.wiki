@@ -6,20 +6,26 @@ In this document the database layout is shown for version 0.222.
 
 Table of Contents
 ======
-[Infrastructure - Basics](#infrastructure_basics) 
-* [sensor](#infrastructure_basics_sensor) 
-* [alert](#infrastructure_basics_alert) 
-* [manager](#infrastructure_basics_manager) 
+[Database Layout - Server](#database_layout_server) 
+* [Internals](#database_layout_server_internals) 
+* [Options](#database_layout_server_options) 
+* [Nodes](#database_layout_server_nodes) 
+* [Sensors](#database_layout_server_sensors) 
+* [SensorAlerts](#database_layout_server_sensor_alerts) 
+* [Alerts](#database_layout_server_alerts) 
+* [AlertsAlertLevels](#database_layout_server_alerts_alert_levels) 
+* [SensorsAlertLevels](#database_layout_server_sensors_alert_levels)
+* [Managers](#database_layout_server_managers) 
 
-[Infrastructure - Details](#infrastructure_details) 
 
-
+<a name="database_layout_server"/>
 Database Layout - Server
 ======
 
 In the following the database layout of the alertR server is described.
 
 
+<a name="database_layout_server_internals"/>
 Internals
 ------
 
@@ -31,6 +37,7 @@ table: **internals**
 * value
 
 
+<a name="database_layout_server_options"/>
 Options
 ------
 
@@ -42,6 +49,7 @@ table **options**
 * value
 
 
+<a name="database_layout_server_nodes"/>
 Nodes
 ------
 
@@ -54,62 +62,80 @@ table **nodes**
 * nodeType (sensor, alert, manager)
 * connected (0 = no, 1 = yes)
 
----
+
+<a name="database_layout_server_sensors"/>
+Sensors
+------
 
 Used for each sensor watched by a client.
 
-table sensors
--id
--nodeId (id to the entry in the "nodes" table)
--remoteSensorId (id used by the client for this sensor)
--description
--state (0 = not triggered, 1 = triggered)
--lastStateUpdated (unix timestamp)
--alertDelay
+table **sensors**
+* id
+* nodeId (id to the entry in the _nodes_ table)
+* remoteSensorId (id used by the client for this sensor)
+* description
+* state (0 = not triggered, 1 = triggered)
+* lastStateUpdated (unix timestamp)
+* alertDelay
 
----
+
+<a name="database_layout_server_sensor_alerts"/>
+SensorAlerts
+------
 
 Used for a triggered sensor alert (will be deleted after it is processed).
 
-table sensorAlerts
--id
--nodeId (id to the entry in the "nodes" table)
--sensorId (id to the entry in the "sensors" table)
--timeReceived (unix timestamp)
+table **sensorAlerts**
+* id
+* nodeId (id to the entry in the _nodes_ table)
+* sensorId (id to the entry in the _sensors_ table)
+* timeReceived (unix timestamp)
 
----
+
+<a name="database_layout_server_alerts"/>
+Alerts
+------
 
 Used for each alert that is managed by a client. It has to be notified by the server when a sensor alert has triggered.
 
-table alerts
--id
--nodeId (id to the entry in the "nodes" table)
--remoteAlertId (id used by the client for this alert)
--description
+table **alerts**
+* id
+* nodeId (id to the entry in the _nodes_ table)
+* remoteAlertId (id used by the client for this alert)
+* description
 
----
+
+<a name="database_layout_server_alerts_alert_levels"/>
+AlertsAlertLevels
+------
 
 Used for the registered alert levels (you can think of an alert level as an category) for alert clients.
 
-table alertsAlertLevels
--id
--alertId (id to the entry in the "alerts" table)
--alertLevel
+table **alertsAlertLevels**
+* id
+* alertId (id to the entry in the _alerts_ table)
+* alertLevel
 
----
+
+<a name="database_layout_server_sensors_alert_levels"/>
+SensorsAlertLevels
+------
 
 Used for the registered alert levels (you can think of an alert level as an category) for sensor clients.
 
-table sensorsAlertLevels
--id
--sensorId (id to the entry in the "sensors" table)
--alertLevel
+table **sensorsAlertLevels**
+* id
+* sensorId (id to the entry in the _sensors_ table)
+* alertLevel
 
----
+
+<a name="database_layout_server_managers"/>
+Managers
+------
 
 Used for all registered manager clients.
 
-table managers
--id
--nodeId (id to the entry in the "nodes" table)
--description
+table **managers**
+* id
+* nodeId (id to the entry in the _nodes_ table)
+* description
