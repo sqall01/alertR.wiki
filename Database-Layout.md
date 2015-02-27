@@ -1,7 +1,7 @@
 Database Layout
 ======
 
-In this document the database layout is shown for version 0.222.
+In this document the database layout is shown for version 0.223.
 
 
 Table of Contents
@@ -90,6 +90,7 @@ table **sensorAlerts**
 * nodeId (id to the entry in the _nodes_ table)
 * sensorId (id to the entry in the _sensors_ table)
 * timeReceived (unix timestamp)
+* dataJson (json string that represents the data that was sent by the sensor)
 
 
 <a name="database_layout_server_alerts"/>

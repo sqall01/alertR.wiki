@@ -1,7 +1,7 @@
 Protocol
 ======
 
-In this document the protocol schematics for version 0.222 are shown.
+In this document the protocol schematics for version 0.223 are shown.
 
 
 Table of Contents
@@ -295,6 +295,13 @@ c->s:	json(
 					type = "request"
 					clientSensorId = clientSensorId
 					state = state (0 or 1)
+
+					dataTransfer = (true or false)
+
+					(only send/processed when dataTransfer = true)
+					data = dict(
+						message = "message string" (optional, message that for example can be displayed by notification alert clients)
+					)
 				)
 			)
 		)
@@ -652,11 +659,18 @@ s->c:	json(
 					description = description
 					rulesActivated = (true or false)
 
-					(only send/processed when rulesActivated = true)
+					(only send/processed when rulesActivated = false)
 					sensorId = sensorId 
 
-					(only send/processed when rulesActivated = true)
+					(only send/processed when rulesActivated = false)
 					state = state (0 or 1)
+
+					dataTransfer = (true or false, always false when rulesActivated = true)
+
+					(only send/processed when dataTransfer = true)
+					data = dict(
+						message = "message string" (optional, message that for example can be displayed by notification alert clients)
+					)
 				)
 			)
 		)
@@ -823,11 +837,18 @@ s->c:	json(
 					description = description
 					rulesActivated = (true or false)
 
-					(only send/processed when rulesActivated = true)
+					(only send/processed when rulesActivated = false)
 					sensorId = sensorId 
 
-					(only send/processed when rulesActivated = true)
+					(only send/processed when rulesActivated = false)
 					state = state (0 or 1)
+
+					dataTransfer = (true or false, always false when rulesActivated = true)
+
+					(only send/processed when dataTransfer = true)
+					data = dict(
+						message = "message string" (optional, message that for example can be displayed by notification alert clients)
+					)
 				)
 			)
 		)
