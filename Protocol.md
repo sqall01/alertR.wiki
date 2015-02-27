@@ -26,6 +26,8 @@ Table of Contents
  * [Communication Initialization (Second Part)](#protocol_schematics_alert_init)
  * [Sensor Alert Triggered](#protocol_schematics_alert_sensoralert)
  * [Sensor Alerts Deactivated](#protocol_schematics_alert_sensoralertsoff)
+* [Sensor: FIFO](#protocol_schematics_fifo_sensor)
+ * [State Change Of Sensor](#protocol_schematics_fifo_sensor_statechange) 
 
 
 <a name="protocol_schematics"/>
@@ -910,4 +912,39 @@ c->s:	json(
 				)
 			)
 		)
+```
+
+
+<a name="protocol_schematics_fifo_sensor"/>
+Sensor: FIFO
+------
+
+
+<a name="protocol_schematics_fifo_sensor_statechange"/>
+### State Change Of Sensor
+
+The state of the sensor is set to either 0 or 1. Optional data can be sent with a triggered sensor alert. Note, that only a sensor alert message (not a state change message) can carry additional data.
+
+```python
+
+json(
+	dict(
+		message = "statechange"
+		payload = dict(
+			state = state (0 or 1)
+
+			dataTransfer = (true or false)
+
+			(only send/processed when dataTransfer = true)
+			data = dict(
+				message = "message string" (optional, message that for example can be displayed by notification alert clients)
+			)
+		)
+	)
+)
+
+example on a bash shell (sets state of the sensor to 1):
+
+sqall@pc:~/alertR/sensorClientFIFO$ echo '{"message": "statechange", "payload": {"state": 1, "dataTransfer": true, "data": {"message": "test"}}}' > sensor0fifo
+
 ```
