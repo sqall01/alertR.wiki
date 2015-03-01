@@ -15,6 +15,7 @@ Table of Contents
 * [alertR Mobile Manager - Server - Manger Client Mobile](#alertr_mobile_manager_server_manager_client_mobile)
 * [alertR Mobile Manager - Server - Web](#alertr_mobile_manager_server_web)
 * [alertR Alert Client XBMC](#alertr_alert_client_xbmc)
+* [alertR Sensor Client FIFO](#alertr_sensor_client_fifo)
 
 
 <a name="example_configuration_basic"/>
@@ -1908,7 +1909,7 @@ someUser@raspberrypi:~/alertRsensorFifo/config# vim config.xml
 
 #################### asterisk script ####################
 
-This script has to be called by asterisk and needs as the first (and only) argument the caller id of the caller.
+# This script has to be called by asterisk and needs as the first (and only) argument the caller id of the caller.
 
 
 someUser@raspberrypi:~/alertRsensorFifo/scripts# vim asterisk_alertr.sh
