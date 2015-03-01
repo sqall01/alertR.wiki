@@ -110,6 +110,7 @@ alert_pi, password4
 manager_mobile, password5
 manager_keypad, password6
 alert_xbmc, password7
+sensor_fifo, password8
 
 
 #################### generate self signed certificate ####################
@@ -1764,4 +1765,196 @@ someUser@xbmc:~/alertClientXBMC/config# vim config.xml
 	</alerts>
 
 </config>
+```
+
+
+
+
+
+
+
+
+
+
+
+<a name="alertr_sensor_client_fifo"/>
+alertR Sensor Client FIFO
+------
+
+```bash
+#################### configure autostart ####################
+
+root@raspberrypi:/etc/init.d# chmod 775 alertRsensorFifo.sh 
+root@raspberrypi:/etc/init.d# vim alertRsensorFifo.sh 
+#!/bin/sh
+### BEGIN INIT INFO
+# Provides:          alertRsensorFifo.py
+# Required-Start:    $all
+# Should-Start:      $all
+# Required-Stop:     $remote_fs $syslog $network
+# Default-Start:     2 3 4 5
+# Default-Stop:      0 1 6
+# Short-Description: h4des.org alertRclient daemon start/stop script
+# Description:       Start/Stop script for the h4des.org alertRclient daemon
+### END INIT INFO
+
+set -e
+
+# change USER to the user which runs the alertRclient
+USER=someUser
+# change DAEMON to the path to run the alertRclient
+DAEMON=/home/someUser/alertRsensorFifo/alertRclient.py
+
+NAME=alertRclient.py
+PIDFILE=/var/run/$NAME.pid
+DAEMON_OPTS=""
+
+export PATH="${PATH:+$PATH:}/usr/sbin:/sbin"
+
+case "$1" in
+        start)
+                echo -n "Starting daemon: "$NAME
+                start-stop-daemon --start --quiet -b --make-pidfile \
+                        --pidfile $PIDFILE --chuid $USER --exec $DAEMON -- $DAEMON_OPTS
+                echo "."
+        ;;
+        stop)
+                echo -n "Stopping daemon: "$NAME
+                start-stop-daemon --stop --pidfile $PIDFILE --verbose \
+                        --retry=TERM/30/KILL/5
+                echo "."
+        ;;
+        *)
+                echo "Usage: "$1" {start|stop}"
+                exit 1
+        ;;
+esac
+
+exit 0
+
+---
+
+root@raspberrypi:/etc/init.d# update-rc.d alertRsensorFifo.sh defaults
+
+
+#################### configure alertR ####################
+
+someUser@raspberrypi:~/alertRsensorFifo/config# vim config.xml
+
+<?xml version="1.0"?>
+
+<config version="0.222">
+
+	<general>
+
+		<log
+			file="/home/someUser/alertRsensorFifo/logfile.log"
+			level="INFO" />
+
+		<server
+			host="alertR.h4des.org"
+			port="6666"
+			caFile="/home/someUser/alertRsensorFifo/server.crt" />
+
+		<client
+			certificateRequired="False"
+			certFile="none"
+			keyFile="none" />
+
+		<credentials
+			username="sensor_fifo"
+			password="password8" />
+
+	</general>
+
+
+	<smtp>
+
+		<general
+			activated="True"
+			fromAddr="alertR@h4des.org"
+			toAddr="mainProblemAddress@someaddress.org" />
+
+		<server
+			host="127.0.0.1"
+			port="25" />
+
+	</smtp>
+
+
+	<sensors>
+
+		<sensor>
+
+			<general
+				id="0"
+				description="asterisk incoming"
+				alertDelay="0"
+				triggerAlert="True"
+				triggerState="1" />
+
+			<alertLevel>0</alertLevel>
+
+			<fifo
+				umask="0000"
+				fifoFile="/home/someUser/alertRsensorFifo/config/asterisk_incoming_sensor.fifo" />
+
+		</sensor>
+
+	</sensors>
+
+</config>
+
+
+#################### asterisk script ####################
+
+This script has to be called by asterisk and needs as the first (and only) argument the caller id of the caller.
+
+
+someUser@raspberrypi:~/alertRsensorFifo/scripts# vim asterisk_alertr.sh
+
+#!/bin/bash
+
+sensorFIFO="/home/someUser/alertRsensorFifo/config/asterisk_incoming_sensor.fifo"
+
+
+firstPart='{"message": "statechange", "payload": {"state": 1, "dataTransfer": true, "data": {"message": "Incoming call from '
+lastPart='"}}}'
+
+
+resetMessage='{"message": "statechange", "payload": {"state": 0, "dataTransfer": false}}'
+
+
+# check for the needed argument
+if [ "$#" -ne 1 ]; then
+	echo "Illegal number of arguments."
+	exit 0
+fi
+
+# create trigger message
+message=$firstPart$1$lastPart
+
+# send trigger message to alerR FIFO
+echo $message > $sensorFIFO
+
+# wait 2 seconds before setting state of sensor back to normal
+sleep 2
+
+# send reset message to alertR FIFO
+echo $resetMessage > $sensorFIFO
+
+
+#################### example: change state of FIFO sensor ####################
+
+# set state of the sensor to 0
+
+echo '{"message": "statechange", "payload": {"state": 0, "dataTransfer": false}}' > sensor.fifo
+
+# set state of the sensor to 1
+
+echo '{"message": "statechange", "payload": {"state": 1, "dataTransfer": false}}' > sensor.fifo
+
+# set state of the sensor to 1 and also send a data message with the sensor alert
+
+echo '{"message": "statechange", "payload": {"state": 1, "dataTransfer": true, "data": {"message": "some message"}}}' > sensor.fifo
 ```
