@@ -16,4 +16,4 @@ To make the meaning of the version string clearer, here are some examples:
 
 * If your alertR instance has the version 0.225-5 and the newest version in the repository is 0.226-0, you also have to update your used configuration file before you can start this alertR instance again.
 
-* If your alertR infrastructure has the version 0.225 and the newest version in the repository is 0.300, the protocol has changed (and the used configuration file). This means in order to update one of your alertR instances, you have to update all your alertR instances to have a working system again (and also have to update the used configuration file).
+* If your alertR instance has the version 0.225-4 and the newest version in the repository is 0.300-0, the protocol has changed (and the used configuration file). This means in order to update this alertR instance, you have to update all your alertR instances to have a working system again (and also have to update the used configuration file).
