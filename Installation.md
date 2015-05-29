@@ -19,7 +19,7 @@ Since version 0.225, alertR brings its own installation script. It can be used t
 
 * Install the needed dependencies for the alertR instance you want to download. For this you can list all available alertR instances by executing "python alertRinstaller.py -l". This will give you a list of dependencies that have to be satisfied before the chosen alertR instance can be installed.
 
-* Download the chosen alertR instance with the install script. This is done by executing "python alertRinstaller.py -i <chosen alertR instance> -t <target directory>". For example, if you want to install the "alertR Sensor Client Ping" to the directory "/home/alertr/client/ping" you have to execute "python alertRinstaller.py -i sensorClientPing -t /home/alertr/client/ping". Follow any further instructions given by the installation script.
+* Download the chosen alertR instance with the install script. This is done by executing "python alertRinstaller.py -i &lt;chosen alertR instance&gt; -t &lt;target directory&gt;". For example, if you want to install the "alertR Sensor Client Ping" to the directory "/home/alertr/client/ping" you have to execute "python alertRinstaller.py -i sensorClientPing -t /home/alertr/client/ping". Follow any further instructions given by the installation script.
 
 * Configure the downloaded alertR instance. All configuration files are located in the "config/" directory of the alertR instance. A template configuration file with detailed comments will explain you how to configure the alertR instance. If you want an example of a basic alertR system configuration, you can take a look at the [Example Configuration](https://github.com/sqall01/alertR/wiki/Example-Configuration) entry for further details.
 
