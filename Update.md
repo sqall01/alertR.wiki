@@ -24,7 +24,7 @@ Since version 0.225, the update process is divided into four steps:
 
 * Stop your local alertR instance (for example via init.d script if you have installed it).
 * Execute "python alertRupdate.py -u" and follow the given instructions.
-* If needed, update your local configuration file and, if needed, update all your other alertR instances. The script will warn you before starting the update process if you have to update your local configuration file and/or have to update all your other alertR instances (see the [Versioning](https://github.com/sqall01/alertR/wiki/Versioning) entry for further information).
+* If needed, update your local configuration file and, if needed, update all your other alertR instances. The script will warn you before starting the update process if you have to update your local configuration file and/or you have to update all your other alertR instances (see the [Versioning](https://github.com/sqall01/alertR/wiki/Versioning) entry for further information).
 * Start your updated local alertR instance.
 
 After you have performed these four steps, your local alertR instance is updated to the newest version provided by this repository.
