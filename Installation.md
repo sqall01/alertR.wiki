@@ -13,7 +13,7 @@ Installing alertR
 How to install an alertR instance?
 ------
 
-Since version 0.225, alertR brings its own installation script. It can be used to download an arbitrary alertR instance from this repository. The whole installation process is divided into three four:
+Since version 0.225, alertR brings its own installation script. It can be used to download an arbitrary alertR instance from this repository. The whole installation process is divided into five steps:
 
 * Download the alertR install script from the repository ([alertRinstall.py](https://github.com/sqall01/alertR/blob/master/alertRinstaller.py)).
 
