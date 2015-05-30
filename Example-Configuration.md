@@ -1,12 +1,12 @@
 Example Configuration
 ======
 
-In this document I give a simple basic configuration example of the alertR server and some components. You can use it to configure alertR at your home (or wherever you want to use it).
+In this document, we give a simple basic configuration example of the alertR server and some components. You can use it to configure alertR at your home (or wherever you want to use it).
 
 
 Table of Contents
 ======
-[Example Configuration - Basic](#example_configuration_basic)  
+[Basic Example Configuration](#example_configuration_basic)  
 * [alertR Server](#alertr_server)
 * [alertR Sensor Client Ping](#alertr_sensor_client_ping)
 * [alertR Sensor Client Raspberry Pi](#alertr_sensor_client_raspberry_pi)
@@ -20,7 +20,7 @@ Table of Contents
 
 
 <a name="example_configuration_basic"/>
-Example Configuration - Basic
+Basic Example Configuration
 ======
 
 In this basic configuration example we only use a simple self generated certificate for the server. No self generated CA or signing is needed. The clients are configured to not offer a certificate for there authentication. This is a simple configuration that can be used in a home environment which is not reachable from the Internet.
@@ -54,11 +54,14 @@ pi@raspberrypi:~$ python alertRinstaller.py -i server -t server/
 
 #################### configure autostart ####################
 
+root@raspberrypi:/etc/init.d# cp /home/pi/server/init.d_example/alertRserver.sh ./
+root@raspberrypi:/etc/init.d# chown root:root alertRserver.sh
 root@raspberrypi:/etc/init.d# chmod 775 alertRserver.sh
 root@raspberrypi:/etc/init.d# alertRserver.sh
+
 #!/bin/sh
 ### BEGIN INIT INFO
-# Provides:          alertRserver.py
+# Provides:          alertRserver
 # Required-Start:    $all
 # Should-Start:      $all
 # Required-Stop:     $remote_fs $syslog $network
@@ -75,32 +78,7 @@ USER=pi
 # change DAEMON to the path to run the alertRserver
 DAEMON=/home/pi/server/alertRserver.py
 
-NAME=alertRserver.py
-PIDFILE=/var/run/$NAME.pid
-DAEMON_OPTS=""
-
-export PATH="${PATH:+$PATH:}/usr/sbin:/sbin"
-
-case "$1" in
-        start)
-                echo -n "Starting daemon: "$NAME
-                start-stop-daemon --start --quiet -b --make-pidfile \
-                        --pidfile $PIDFILE --chuid $USER --exec $DAEMON -- $DAEMON_OPTS
-                echo "."
-        ;;
-        stop)
-                echo -n "Stopping daemon: "$NAME
-                start-stop-daemon --stop --pidfile $PIDFILE --verbose \
-                        --retry=TERM/30/KILL/5
-                echo "."
-        ;;
-        *)
-                echo "Usage: "$1" {start|stop}"
-                exit 1
-        ;;
-esac
-
-exit 0
+[...]
 
 ---
 
@@ -487,11 +465,14 @@ someUser@raspberrypi:~$ python alertRinstaller.py -i sensorClientPing -t sensorC
 
 #################### configure autostart ####################
 
-root@raspberrypi:/etc/init.d# chmod 775 alertRclient.sh 
-root@raspberrypi:/etc/init.d# vim alertRclient.sh 
+root@raspberrypi:/etc/init.d# cp /home/someUser/sensorClientPing/init.d_example/alertRsensorPing.sh ./
+root@raspberrypi:/etc/init.d# chown root:root alertRsensorPing.sh
+root@raspberrypi:/etc/init.d# chmod 775 alertRsensorPing.sh
+root@raspberrypi:/etc/init.d# alertRsensorPing.sh
+
 #!/bin/sh
 ### BEGIN INIT INFO
-# Provides:          alertRclient.py
+# Provides:          alertRsensorPing
 # Required-Start:    $all
 # Should-Start:      $all
 # Required-Stop:     $remote_fs $syslog $network
@@ -508,36 +489,11 @@ USER=someUser
 # change DAEMON to the path to run the alertRclient
 DAEMON=/home/someUser/sensorClientPing/alertRclient.py
 
-NAME=alertRclient.py
-PIDFILE=/var/run/$NAME.pid
-DAEMON_OPTS=""
-
-export PATH="${PATH:+$PATH:}/usr/sbin:/sbin"
-
-case "$1" in
-        start)
-                echo -n "Starting daemon: "$NAME
-                start-stop-daemon --start --quiet -b --make-pidfile \
-                        --pidfile $PIDFILE --chuid $USER --exec $DAEMON -- $DAEMON_OPTS
-                echo "."
-        ;;
-        stop)
-                echo -n "Stopping daemon: "$NAME
-                start-stop-daemon --stop --pidfile $PIDFILE --verbose \
-                        --retry=TERM/30/KILL/5
-                echo "."
-        ;;
-        *)
-                echo "Usage: "$1" {start|stop}"
-                exit 1
-        ;;
-esac
-
-exit 0
+[...]
 
 ---
 
-root@raspberrypi:/etc/init.d# update-rc.d alertRclient.sh defaults
+root@raspberrypi:/etc/init.d# update-rc.d alertRsensorPing.sh defaults
 
 
 #################### configure alertR ####################
@@ -763,11 +719,14 @@ root@raspberrypi:/home/someUser# python alertRinstaller.py -i sensorClientRaspbe
 
 #################### configure autostart ####################
 
-root@raspberrypi:/etc/init.d# chmod 775 alertRclient.sh 
-root@raspberrypi:/etc/init.d# vim alertRclient.sh 
+root@raspberrypi:/etc/init.d# cp /home/someUser/sensorClientRaspberryPi/init.d_example/alertRsensorRaspberryPi.sh ./
+root@raspberrypi:/etc/init.d# chown root:root alertRsensorRaspberryPi.sh
+root@raspberrypi:/etc/init.d# chmod 775 alertRsensorRaspberryPi.sh
+root@raspberrypi:/etc/init.d# alertRsensorRaspberryPi.sh
+
 #!/bin/sh
 ### BEGIN INIT INFO
-# Provides:          alertRclient.py
+# Provides:          alertRsensorRaspberryPi
 # Required-Start:    $all
 # Should-Start:      $all
 # Required-Stop:     $remote_fs $syslog $network
@@ -784,36 +743,11 @@ USER=root # on a raspberry pi the gpios need root permissions
 # change DAEMON to the path to run the alertRclient
 DAEMON=/home/someUser/sensorClientRaspberryPi/alertRclient.py
 
-NAME=alertRclient.py
-PIDFILE=/var/run/$NAME.pid
-DAEMON_OPTS=""
-
-export PATH="${PATH:+$PATH:}/usr/sbin:/sbin"
-
-case "$1" in
-        start)
-                echo -n "Starting daemon: "$NAME
-                start-stop-daemon --start --quiet -b --make-pidfile \
-                        --pidfile $PIDFILE --chuid $USER --exec $DAEMON -- $DAEMON_OPTS
-                echo "."
-        ;;
-        stop)
-                echo -n "Stopping daemon: "$NAME
-                start-stop-daemon --stop --pidfile $PIDFILE --verbose \
-                        --retry=TERM/30/KILL/5
-                echo "."
-        ;;
-        *)
-                echo "Usage: "$1" {start|stop}"
-                exit 1
-        ;;
-esac
-
-exit 0
+[...]
 
 ---
 
-root@raspberrypi:/etc/init.d# update-rc.d alertRclient.sh defaults
+root@raspberrypi:/etc/init.d# update-rc.d alertRsensorRaspberryPi.sh defaults
 
 
 #################### configure alertR ####################
@@ -1106,11 +1040,14 @@ sqall@pc:/home/sqall# python alertRinstaller.py -i alertClientDbus -t alertrdbus
 
 #################### configure autostart ####################
 
-root@pc:/etc/init.d# chmod 775 alertRalarm.sh 
-root@pc:/etc/init.d# vim alertRalarm.sh 
+root@pc:/etc/init.d# cp /home/sqall/alertrdbus/init.d_example/alertRalertDbus.sh ./
+root@pc:/etc/init.d# chown root:root alertRalertDbus.sh
+root@pc:/etc/init.d# chmod 775 alertRalertDbus.sh
+root@pc:/etc/init.d# alertRalertDbus.sh
+
 #!/bin/sh
 ### BEGIN INIT INFO
-# Provides:          alertRclient.py
+# Provides:          alertRalertDbus
 # Required-Start:    $all
 # Should-Start:      $all
 # Required-Stop:     $remote_fs $syslog $network
@@ -1133,36 +1070,11 @@ DAEMON=/home/sqall/alertrdbus/alertRclient.py
 # but if this does not work, check which display is exported by our user
 export DISPLAY=":0.0"
 
-NAME=alertRclient.py
-PIDFILE=/var/run/$NAME.pid
-DAEMON_OPTS=""
-
-export PATH="${PATH:+$PATH:}/usr/sbin:/sbin"
-
-case "$1" in
-        start)
-                echo -n "Starting daemon: "$NAME
-                start-stop-daemon --start --quiet -b --make-pidfile \
-                        --pidfile $PIDFILE --chuid $USER --exec $DAEMON -- $DAEMON_OPTS
-                echo "."
-        ;;
-        stop)
-                echo -n "Stopping daemon: "$NAME
-                start-stop-daemon --stop --pidfile $PIDFILE --verbose \
-                        --retry=TERM/30/KILL/5
-                echo "."
-        ;;
-        *)
-                echo "Usage: "$1" {start|stop}"
-                exit 1
-        ;;
-esac
-
-exit 0
+[...]
 
 ---
 
-root@pc:/etc/init.d# update-rc.d alertRalarm.sh defaults
+root@pc:/etc/init.d# update-rc.d alertRalertDbus.sh defaults
 
 
 #################### configure alertR ####################
@@ -1257,11 +1169,14 @@ root@raspberrypi:/home/pi# python alertRinstaller.py -i alertClientRaspberryPi -
 
 #################### configure autostart ####################
 
-root@raspberrypi:/etc/init.d# chmod 775 alertRalarm.sh 
-root@raspberrypi:/etc/init.d# vim alertRalarm.sh 
+root@raspberrypi:/etc/init.d# cp /home/pi/alertClientRaspberryPi/init.d_example/alertRalertRaspberryPi.sh ./
+root@raspberrypi:/etc/init.d# chown root:root alertRalertRaspberryPi.sh
+root@raspberrypi:/etc/init.d# chmod 775 alertRalertRaspberryPi.sh
+root@raspberrypi:/etc/init.d# alertRalertRaspberryPi.sh
+
 #!/bin/sh
 ### BEGIN INIT INFO
-# Provides:          alertRalarm.py
+# Provides:          alertRalertRaspberryPi
 # Required-Start:    $all
 # Should-Start:      $all
 # Required-Stop:     $remote_fs $syslog $network
@@ -1274,40 +1189,15 @@ root@raspberrypi:/etc/init.d# vim alertRalarm.sh
 set -e
 
 # change USER to the user which runs the alertRclient
-USER=root # on a raspberry pi the gpios need root permissions
+USER=root # need root permissions to access the gpios on a raspberry pi
 # change DAEMON to the path to run the alertRclient
 DAEMON=/home/pi/alertClientRaspberryPi/alertRclient.py
 
-NAME=alertRclient.py
-PIDFILE=/var/run/$NAME.pid
-DAEMON_OPTS=""
-
-export PATH="${PATH:+$PATH:}/usr/sbin:/sbin"
-
-case "$1" in
-        start)
-                echo -n "Starting daemon: "$NAME
-                start-stop-daemon --start --quiet -b --make-pidfile \
-                        --pidfile $PIDFILE --chuid $USER --exec $DAEMON -- $DAEMON_OPTS
-                echo "."
-        ;;
-        stop)
-                echo -n "Stopping daemon: "$NAME
-                start-stop-daemon --stop --pidfile $PIDFILE --verbose \
-                        --retry=TERM/30/KILL/5
-                echo "."
-        ;;
-        *)
-                echo "Usage: "$1" {start|stop}"
-                exit 1
-        ;;
-esac
-
-exit 0
+[...]
 
 ---
 
-root@raspberrypi:/etc/init.d# update-rc.d alertRalarm.sh defaults
+root@raspberrypi:/etc/init.d# update-rc.d alertRalertRaspberryPi.sh defaults
 
 
 #################### configure alertR ####################
@@ -1404,12 +1294,14 @@ sqall@webserver:/home/sqall/alertR# python alertRinstaller.py -i managerClientMo
 
 #################### configure autostart ####################
 
-root@webserver:/etc/init.d# chmod 775 alertRManagerClientMobile.sh
-root@webserver:/etc/init.d# alertRManagerClientMobile.sh
+root@webserver:/etc/init.d# cp /home/pi/server/init.d_example/alertRManagerMobile.sh ./
+root@webserver:/etc/init.d# chown root:root alertRManagerMobile.sh
+root@webserver:/etc/init.d# chmod 775 alertRManagerMobile.sh
+root@webserver:/etc/init.d# alertRManagerMobile.sh
 
 #!/bin/sh
 ### BEGIN INIT INFO
-# Provides:          alertRManagerClientMobile
+# Provides:          alertRManagerMobile
 # Required-Start:    $all
 # Should-Start:      $all
 # Required-Stop:     $remote_fs $syslog $network
@@ -1426,36 +1318,11 @@ USER=sqall
 # change DAEMON to the path to run the alertRclient
 DAEMON=/home/sqall/alertR/managerClientMobile/alertRclient.py
 
-NAME=alertRManagerClientMobile.sh
-PIDFILE=/var/run/$NAME.pid
-DAEMON_OPTS=""
-
-export PATH="${PATH:+$PATH:}/usr/sbin:/sbin"
-
-case "$1" in
-	start)
-		echo -n "Starting daemon: "$NAME
-		start-stop-daemon --start --quiet -b --make-pidfile \
-			--pidfile $PIDFILE --chuid $USER --exec $DAEMON -- $DAEMON_OPTS
-		echo "."
-	;;
-	stop)
-		echo -n "Stopping daemon: "$NAME
-		start-stop-daemon --stop --pidfile $PIDFILE --verbose \
-			--retry=TERM/30/KILL/5
-		echo "."
-	;;
-	*)
-		echo "Usage: "$1" {start|stop}"
-		exit 1
-	;;
-esac
-
-exit 0
+[...]
 
 ---
 
-root@webserver:/etc/init.d# update-rc.d alertRManagerClientMobile.sh defaults
+root@webserver:/etc/init.d# update-rc.d alertRManagerMobile.sh defaults
 
 
 #################### preparing mysql database ####################
@@ -1740,11 +1607,14 @@ someUser@xbmc:~# python alertRinstaller.py -i alertClientXBMC -t alertClientXBMC
 
 #################### configure autostart ####################
 
-root@xbmc:/etc/init.d# chmod 775 alertRalarm.sh 
-root@xbmc:/etc/init.d# vim alertRalarm.sh 
+root@raspberrypi:/etc/init.d# cp /home/someUser/alertClientXBMC/init.d_example/alertRalertXBMC.sh ./
+root@raspberrypi:/etc/init.d# chown root:root alertRalertXBMC.sh
+root@raspberrypi:/etc/init.d# chmod 775 alertRalertXBMC.sh
+root@raspberrypi:/etc/init.d# alertRalertXBMC.sh
+
 #!/bin/sh
 ### BEGIN INIT INFO
-# Provides:          alertRalarm.py
+# Provides:          alertRalertXBMC
 # Required-Start:    $all
 # Should-Start:      $all
 # Required-Stop:     $remote_fs $syslog $network
@@ -1761,36 +1631,11 @@ USER=someUser
 # change DAEMON to the path to run the alertRclient
 DAEMON=/home/someUser/alertClientXBMC/alertRclient.py
 
-NAME=alertRclient.py
-PIDFILE=/var/run/$NAME.pid
-DAEMON_OPTS=""
-
-export PATH="${PATH:+$PATH:}/usr/sbin:/sbin"
-
-case "$1" in
-        start)
-                echo -n "Starting daemon: "$NAME
-                start-stop-daemon --start --quiet -b --make-pidfile \
-                        --pidfile $PIDFILE --chuid $USER --exec $DAEMON -- $DAEMON_OPTS
-                echo "."
-        ;;
-        stop)
-                echo -n "Stopping daemon: "$NAME
-                start-stop-daemon --stop --pidfile $PIDFILE --verbose \
-                        --retry=TERM/30/KILL/5
-                echo "."
-        ;;
-        *)
-                echo "Usage: "$1" {start|stop}"
-                exit 1
-        ;;
-esac
-
-exit 0
+[...]
 
 ---
 
-root@xbmc:/etc/init.d# update-rc.d alertRalarm.sh defaults
+root@xbmc:/etc/init.d# update-rc.d alertRalertXBMC.sh defaults
 
 
 #################### configure alertR ####################
@@ -1890,6 +1735,9 @@ someUser@xbmc:~/alertClientXBMC/config# vim config.xml
 alertR Sensor Client FIFO
 ------
 
+In this example the FIFO sensor is used to trigger an alert every time an incoming call is recognized by an asterisk server. If for example the "alertR Alert Client Dbus" or the "alertR Alert Client XBMC" handles the triggered alerts, the number of the incoming call is also displayed.
+
+
 ```bash
 #################### installation ####################
 
@@ -1902,11 +1750,14 @@ someUser@raspberrypi:~# python alertRinstaller.py -i sensorClientFIFO -t alertRs
 
 #################### configure autostart ####################
 
-root@raspberrypi:/etc/init.d# chmod 775 alertRsensorFifo.sh 
-root@raspberrypi:/etc/init.d# vim alertRsensorFifo.sh 
+root@raspberrypi:/etc/init.d# cp /home/someUser/alertRsensorFifo/init.d_example/alertRsensorFIFO.sh ./
+root@raspberrypi:/etc/init.d# chown root:root alertRsensorFIFO.sh
+root@raspberrypi:/etc/init.d# chmod 775 alertRsensorFIFO.sh
+root@raspberrypi:/etc/init.d# alertRsensorFIFO.sh
+
 #!/bin/sh
 ### BEGIN INIT INFO
-# Provides:          alertRsensorFifo.py
+# Provides:          alertRsensorFIFO
 # Required-Start:    $all
 # Should-Start:      $all
 # Required-Stop:     $remote_fs $syslog $network
@@ -1923,36 +1774,11 @@ USER=someUser
 # change DAEMON to the path to run the alertRclient
 DAEMON=/home/someUser/alertRsensorFifo/alertRclient.py
 
-NAME=alertRclient.py
-PIDFILE=/var/run/$NAME.pid
-DAEMON_OPTS=""
-
-export PATH="${PATH:+$PATH:}/usr/sbin:/sbin"
-
-case "$1" in
-        start)
-                echo -n "Starting daemon: "$NAME
-                start-stop-daemon --start --quiet -b --make-pidfile \
-                        --pidfile $PIDFILE --chuid $USER --exec $DAEMON -- $DAEMON_OPTS
-                echo "."
-        ;;
-        stop)
-                echo -n "Stopping daemon: "$NAME
-                start-stop-daemon --stop --pidfile $PIDFILE --verbose \
-                        --retry=TERM/30/KILL/5
-                echo "."
-        ;;
-        *)
-                echo "Usage: "$1" {start|stop}"
-                exit 1
-        ;;
-esac
-
-exit 0
+[...]
 
 ---
 
-root@raspberrypi:/etc/init.d# update-rc.d alertRsensorFifo.sh defaults
+root@raspberrypi:/etc/init.d# update-rc.d alertRsensorFIFO.sh defaults
 
 
 #################### configure alertR ####################
