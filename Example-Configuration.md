@@ -14,6 +14,7 @@ Table of Contents
 * [alertR Alert Client Raspberry Pi](#alertr_alert_client_raspberry_pi)
 * [alertR Mobile Manager - Server - Manger Client Mobile](#alertr_mobile_manager_server_manager_client_mobile)
 * [alertR Mobile Manager - Server - Web](#alertr_mobile_manager_server_web)
+* [alertR Manager Client Keypad](#alertr_manager_client_keypad)
 * [alertR Alert Client XBMC](#alertr_alert_client_xbmc)
 * [alertR Sensor Client FIFO](#alertr_sensor_client_fifo)
 
@@ -25,18 +26,30 @@ Example Configuration - Basic
 In this basic configuration example we only use a simple self generated certificate for the server. No self generated CA or signing is needed. The clients are configured to not offer a certificate for there authentication. This is a simple configuration that can be used in a home environment which is not reachable from the Internet.
 
 
+
+
+
 <a name="alertr_server"/>
 alertR Server
 ------
 
-```bash
-#################### install packets ####################
+In this example we use the MySQL database as storage backend for the alertR server.
 
-In this example we use the mysql database as storage backend.
+
+```bash
+#################### installation ####################
+
+root@raspberrypi:/home/pi# apt-get install python-pip
+
+root@raspberrypi:/home/pi# pip install MySQL-python
 
 ---
 
-root@raspberrypi:/home/pi# apt-get install python-mysqldb
+pi@raspberrypi:~$ mkdir server
+
+pi@raspberrypi:~$ wget https://raw.githubusercontent.com/sqall01/alertR/master/alertRinstaller.py
+
+pi@raspberrypi:~$ python alertRinstaller.py -i server -t server/
 
 
 #################### configure autostart ####################
@@ -125,6 +138,7 @@ root@raspberrypi:/home/pi/server# openssl x509 -req -days 365 -in server.csr -si
 ---
 
 Copy the server.crt to all clients that talk to the alertR server. It is needed to verify the offered certificate of the server.
+
 
 #################### configure alertR ####################
 
@@ -454,11 +468,23 @@ root@raspberrypi:/home/pi/server/config# vim config.xml
 ```
 
 
+
+
+
 <a name="alertr_sensor_client_ping"/>
 alertR Sensor Client Ping
 ------
 
 ```bash
+#################### installation ####################
+
+someUser@raspberrypi:~$ mkdir sensorClientPing
+
+someUser@raspberrypi:~$ wget https://raw.githubusercontent.com/sqall01/alertR/master/alertRinstaller.py
+
+someUser@raspberrypi:~$ python alertRinstaller.py -i sensorClientPing -t sensorClientPing/
+
+
 #################### configure autostart ####################
 
 root@raspberrypi:/etc/init.d# chmod 775 alertRclient.sh 
@@ -480,7 +506,7 @@ set -e
 # change USER to the user which runs the alertRclient
 USER=someUser
 # change DAEMON to the path to run the alertRclient
-DAEMON=/home/someUser/sensorClientWatchdog/alertRclient.py
+DAEMON=/home/someUser/sensorClientPing/alertRclient.py
 
 NAME=alertRclient.py
 PIDFILE=/var/run/$NAME.pid
@@ -516,7 +542,7 @@ root@raspberrypi:/etc/init.d# update-rc.d alertRclient.sh defaults
 
 #################### configure alertR ####################
 
-root@raspberrypi:/home/someUser/sensorClientWatchdog/config# vim config.xml
+root@raspberrypi:/home/someUser/sensorClientPing/config# vim config.xml
 
 <?xml version="1.0"?>
 
@@ -525,13 +551,13 @@ root@raspberrypi:/home/someUser/sensorClientWatchdog/config# vim config.xml
 	<general>
 
 		<log
-			file="/home/someUser/sensorClientWatchdog/logfile.log"
+			file="/home/someUser/sensorClientPing/logfile.log"
 			level="INFO" />
 
 		<server
 			host="alertR.h4des.org"
 			port="6666"
-			caFile="/home/someUser/sensorClientWatchdog/server.crt" />
+			caFile="/home/someUser/sensorClientPing/server.crt" />
 
 		<client
 			certificateRequired="False"
@@ -712,11 +738,29 @@ root@raspberrypi:/home/someUser/sensorClientWatchdog/config# vim config.xml
 ```
 
 
+
+
+
 <a name="alertr_sensor_client_raspberry_pi"/>
 alertR Sensor Client Raspberry Pi
 ------
 
 ```bash
+#################### installation ####################
+
+root@raspberrypi:/home/someUser# apt-get install python-pip
+
+root@raspberrypi:/home/someUser# pip install RPi.GPIO
+
+---
+
+root@raspberrypi:/home/someUser# mkdir sensorClientRaspberryPi
+
+root@raspberrypi:/home/someUser# wget https://raw.githubusercontent.com/sqall01/alertR/master/alertRinstaller.py
+
+root@raspberrypi:/home/someUser# python alertRinstaller.py -i sensorClientRaspberryPi -t sensorClientRaspberryPi/
+
+
 #################### configure autostart ####################
 
 root@raspberrypi:/etc/init.d# chmod 775 alertRclient.sh 
@@ -1039,14 +1083,25 @@ root@raspberrypi:/home/someUser/sensorClientRaspberryPi/config# vim config.xml
 ```
 
 
+
+
+
 <a name="alertr_alert_client_dbus"/>
 alertR Alert Client D-Bus
 ------
 
 ```bash
-#################### install packets ####################
+#################### installation ####################
 
 root@pc:/home/sqall# apt-get install python-dbus
+
+---
+
+sqall@pc:/home/sqall# mkdir alertrdbus
+
+sqall@pc:/home/sqall# wget https://raw.githubusercontent.com/sqall01/alertR/master/alertRinstaller.py
+
+sqall@pc:/home/sqall# python alertRinstaller.py -i alertClientDbus -t alertrdbus/
 
 
 #################### configure autostart ####################
@@ -1177,14 +1232,27 @@ sqall@pc:/home/sqall/alertrdbus/config# vim config.xml
 ```
 
 
+
+
+
 <a name="alertr_alert_client_raspberry_pi"/>
 alertR Alert Client Raspberry Pi
 ------
 
 ```bash
-#################### install packets ####################
+#################### installation ####################
 
-root@raspberrypi:/home/pi# apt-get install python-pip python-dev python-rpi.gpio
+root@raspberrypi:/home/pi# apt-get install python-pip
+
+root@raspberrypi:/home/pi# pip install RPi.GPIO
+
+---
+
+root@raspberrypi:/home/pi# mkdir alertClientRaspberryPi
+
+root@raspberrypi:/home/pi# wget https://raw.githubusercontent.com/sqall01/alertR/master/alertRinstaller.py
+
+root@raspberrypi:/home/pi# python alertRinstaller.py -i alertClientRaspberryPi -t alertClientRaspberryPi/
 
 
 #################### configure autostart ####################
@@ -1311,14 +1379,27 @@ root@raspberrypi:/home/pi/alertClientRaspberryPi/config# vim config.xml
 ```
 
 
+
+
+
 <a name="alertr_mobile_manager_server_manager_client_mobile"/>
 alertR Mobile Manager - Server - Manger Client Mobile
 ------
 
 ```bash
-#################### install packets ####################
+#################### installation ####################
 
-root@webserver:/home/sqall# apt-get install python-mysqldb mysql-server
+root@webserver:/home/sqall/alertR# apt-get install python-pip
+
+root@webserver:/home/sqall/alertR# pip install MySQL-python
+
+---
+
+sqall@webserver:/home/sqall/alertR# mkdir managerClientMobile
+
+sqall@webserver:/home/sqall/alertR# wget https://raw.githubusercontent.com/sqall01/alertR/master/alertRinstaller.py
+
+sqall@webserver:/home/sqall/alertR# python alertRinstaller.py -i managerClientMobile -t managerClientMobile/
 
 
 #################### configure autostart ####################
@@ -1448,16 +1529,18 @@ sqall@webserver:~/alertR/managerClientMobile/config$ vim config.xml
 ```
 
 
+
+
+
 <a name="alertr_mobile_manager_server_web"/>
 alertR Mobile Manager - Server - Web
 ------
 
+In this example we use apache as a webserver. Also we assume that you already installed/configured the manager client mobile (an example for the configuration of the manager client mobile can be found [here](#alertr_mobile_manager_server_manager_client_mobile).)
+
+
 ```bash
-#################### install packets ####################
-
-in this example we use apache as a webserver and assume that you already installed/configured the manager client mobile
-
----
+#################### installation ####################
 
 root@webserver:/home/sqall# apt-get install apache2 php5-mysql
 
@@ -1494,17 +1577,22 @@ Re-type new password: <SECRET>
 ```
 
 
+
+
+
+<a name="alertr_manager_client_keypad"/>
 alertR Manager Client Keypad
 ------
 
-```bash
-#################### used hardware ####################
+In this example, we used this monitor:
 
 TaoTronics TT-CM05 4,3 Zoll PAL/NTSC Digital MIni TFT LCD Monitor
 
-with a resolution of 320x200 and a usb keypad
+It has a resolution of 320x200. Additionally, an USB keypad is connected to the Raspberry Pi.
 
-#################### configure output ####################
+
+```bash
+#################### configure output for monitor ####################
 
 root@raspberrypi:/boot# vim config.txt
 [...]
@@ -1513,13 +1601,26 @@ sdtv_mode=2
 framebuffer_width=320
 framebuffer_height=240
 
-#################### install packets ####################
 
-root@raspberrypi:/home/pi# pip install urwid
+#################### installation ####################
+
+root@raspberrypi:/home/keypad/alertR# apt-get install python-pip
+
+root@raspberrypi:/home/keypad/alertR# pip install urwid
+
+---
+
+root@raspberrypi:/home/keypad/alertR# mkdir managerClientKeypad
+
+root@raspberrypi:/home/keypad/alertR# wget https://raw.githubusercontent.com/sqall01/alertR/master/alertRinstaller.py
+
+root@raspberrypi:/home/keypad/alertR# python alertRinstaller.py -i managerClientKeypad -t managerClientKeypad/
+
 
 #################### add user for keypad ####################
 
 root@raspberrypi:/home# adduser --disabled-password keypad
+
 
 #################### configure alertR ####################
 
@@ -1598,6 +1699,7 @@ root@raspberrypi:/home/keypad/alertR/managerClientKeypad/shellWrapper# gcc shell
 
 root@raspberrypi:/home/keypad/alertR/managerClientKeypad/shellWrapper# chown keypad:keypad shellWrapper
 
+
 #################### configure auto login for keypad ####################
 
 change shell for "keypad" user:
@@ -1619,11 +1721,23 @@ With this configuration the keypad manager will be started automatically on tty1
 ```
 
 
+
+
+
 <a name="alertr_alert_client_xbmc"/>
 alertR Alert Client XBMC
 ------
 
 ```bash
+#################### installation ####################
+
+someUser@xbmc:~# mkdir alertClientXBMC
+
+someUser@xbmc:~# wget https://raw.githubusercontent.com/sqall01/alertR/master/alertRinstaller.py
+
+someUser@xbmc:~# python alertRinstaller.py -i alertClientXBMC -t alertClientXBMC/
+
+
 #################### configure autostart ####################
 
 root@xbmc:/etc/init.d# chmod 775 alertRalarm.sh 
@@ -1772,17 +1886,20 @@ someUser@xbmc:~/alertClientXBMC/config# vim config.xml
 
 
 
-
-
-
-
-
-
 <a name="alertr_sensor_client_fifo"/>
 alertR Sensor Client FIFO
 ------
 
 ```bash
+#################### installation ####################
+
+someUser@raspberrypi:~# mkdir alertRsensorFifo
+
+someUser@raspberrypi:~# wget https://raw.githubusercontent.com/sqall01/alertR/master/alertRinstaller.py
+
+someUser@raspberrypi:~# python alertRinstaller.py -i sensorClientFIFO -t alertRsensorFifo/
+
+
 #################### configure autostart ####################
 
 root@raspberrypi:/etc/init.d# chmod 775 alertRsensorFifo.sh 
@@ -1909,8 +2026,9 @@ someUser@raspberrypi:~/alertRsensorFifo/config# vim config.xml
 
 #################### asterisk script ####################
 
-# This script has to be called by asterisk and needs as the first (and only) argument the caller id of the caller.
+This script has to be called by asterisk and needs as the first (and only) argument the caller id of the caller.
 
+---
 
 someUser@raspberrypi:~/alertRsensorFifo/scripts# vim asterisk_alertr.sh
 
