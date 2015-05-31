@@ -124,7 +124,7 @@ root@raspberrypi:/home/pi/server/config# vim config.xml
 
 <?xml version="1.0"?>
 
-<config version="0.222">
+<config version="0.225">
 
 	<general>
 
@@ -156,6 +156,22 @@ root@raspberrypi:/home/pi/server/config# vim config.xml
 			port="25" />
 
 	</smtp>
+
+
+	<update>
+
+		<general
+			activated="True"
+			interval="86400"
+			emailNotification="True" />
+
+		<server
+			host="raw.githubusercontent.com"
+			port="443"
+			location="/sqall01/alertR/master/"
+			caFile="/etc/ssl/certs/DigiCert_High_Assurance_EV_Root_CA.pem" />
+
+	</update>
 
 
 	<storage>
@@ -502,7 +518,7 @@ root@raspberrypi:/home/someUser/sensorClientPing/config# vim config.xml
 
 <?xml version="1.0"?>
 
-<config version="0.222">
+<config version="0.225">
 
 	<general>
 
@@ -539,6 +555,22 @@ root@raspberrypi:/home/someUser/sensorClientPing/config# vim config.xml
 			port="25" />
 
 	</smtp>
+
+
+	<update>
+
+		<general
+			activated="True"
+			interval="86400"
+			emailNotification="True" />
+
+		<server
+			host="raw.githubusercontent.com"
+			port="443"
+			location="/sqall01/alertR/master/"
+			caFile="/etc/ssl/certs/DigiCert_High_Assurance_EV_Root_CA.pem" />
+
+	</update>
 
 
 	<sensors>
@@ -756,7 +788,7 @@ root@raspberrypi:/home/someUser/sensorClientRaspberryPi/config# vim config.xml
 
 <?xml version="1.0"?>
 
-<config version="0.222">
+<config version="0.225">
 
 	<general>
 
@@ -793,6 +825,22 @@ root@raspberrypi:/home/someUser/sensorClientRaspberryPi/config# vim config.xml
 			port="25" />
 
 	</smtp>
+
+
+	<update>
+
+		<general
+			activated="True"
+			interval="86400"
+			emailNotification="True" />
+
+		<server
+			host="raw.githubusercontent.com"
+			port="443"
+			location="/sqall01/alertR/master/"
+			caFile="/etc/ssl/certs/DigiCert_High_Assurance_EV_Root_CA.pem" />
+
+	</update>
 
 
 	<sensors>
@@ -1083,7 +1131,7 @@ sqall@pc:/home/sqall/alertrdbus/config# vim config.xml
 
 <?xml version="1.0"?>
 
-<config version="0.222">
+<config version="0.225">
 
 	<general>
 
@@ -1120,6 +1168,22 @@ sqall@pc:/home/sqall/alertrdbus/config# vim config.xml
 			port="25" />
 
 	</smtp>
+
+
+	<update>
+
+		<general
+			activated="True"
+			interval="86400"
+			emailNotification="False" />
+
+		<server
+			host="raw.githubusercontent.com"
+			port="443"
+			location="/sqall01/alertR/master/"
+			caFile="/etc/ssl/certs/DigiCert_High_Assurance_EV_Root_CA.pem" />
+
+	</update>
 
 
 	<alerts>
@@ -1206,7 +1270,7 @@ root@raspberrypi:/home/pi/alertClientRaspberryPi/config# vim config.xml
 
 <?xml version="1.0"?>
 
-<config version="0.222">
+<config version="0.225">
 
 	<general>
 
@@ -1243,6 +1307,22 @@ root@raspberrypi:/home/pi/alertClientRaspberryPi/config# vim config.xml
 			port="25" />
 
 	</smtp>
+
+
+	<update>
+
+		<general
+			activated="True"
+			interval="86400"
+			emailNotification="True" />
+
+		<server
+			host="raw.githubusercontent.com"
+			port="443"
+			location="/sqall01/alertR/master/"
+			caFile="/etc/ssl/certs/DigiCert_High_Assurance_EV_Root_CA.pem" />
+
+	</update>
 
 
 	<alerts>
@@ -1338,7 +1418,7 @@ sqall@webserver:~/alertR/managerClientMobile/config$ vim config.xml
 
 <?xml version="1.0"?>
 
-<config version="0.222">
+<config version="0.225">
 
 	<general>
 
@@ -1375,6 +1455,22 @@ sqall@webserver:~/alertR/managerClientMobile/config$ vim config.xml
 			port="25" />
 
 	</smtp>
+
+
+	<update>
+
+		<general
+			activated="True"
+			interval="86400"
+			emailNotification="True" />
+
+		<server
+			host="raw.githubusercontent.com"
+			port="443"
+			location="/sqall01/alertR/master/"
+			caFile="/etc/ssl/certs/DigiCert_High_Assurance_EV_Root_CA.pem" />
+
+	</update>
 
 
 	<manager>
@@ -1495,7 +1591,7 @@ root@raspberrypi:/home/keypad/alertR/managerClientKeypad/config# vim config.xml
 
 <?xml version="1.0"?>
 
-<config version="0.222">
+<config version="0.225">
 
 	<general>
 
@@ -1532,6 +1628,22 @@ root@raspberrypi:/home/keypad/alertR/managerClientKeypad/config# vim config.xml
 			port="25" />
 
 	</smtp>
+
+
+	<update>
+
+		<general
+			activated="True"
+			interval="86400"
+			emailNotification="True" />
+
+		<server
+			host="raw.githubusercontent.com"
+			port="443"
+			location="/sqall01/alertR/master/"
+			caFile="/etc/ssl/certs/DigiCert_High_Assurance_EV_Root_CA.pem" />
+
+	</update>
 
 
 	<manager>
@@ -1644,7 +1756,7 @@ someUser@xbmc:~/alertClientXBMC/config# vim config.xml
 
 <?xml version="1.0"?>
 
-<config version="0.222">
+<config version="0.225">
 
 	<general>
 
@@ -1681,6 +1793,22 @@ someUser@xbmc:~/alertClientXBMC/config# vim config.xml
 			port="25" />
 
 	</smtp>
+
+
+	<update>
+
+		<general
+			activated="True"
+			interval="86400"
+			emailNotification="True" />
+
+		<server
+			host="raw.githubusercontent.com"
+			port="443"
+			location="/sqall01/alertR/master/"
+			caFile="/etc/ssl/certs/DigiCert_High_Assurance_EV_Root_CA.pem" />
+
+	</update>
 
 
 	<alerts>
@@ -1787,7 +1915,7 @@ someUser@raspberrypi:~/alertRsensorFifo/config# vim config.xml
 
 <?xml version="1.0"?>
 
-<config version="0.222">
+<config version="0.225">
 
 	<general>
 
@@ -1824,6 +1952,22 @@ someUser@raspberrypi:~/alertRsensorFifo/config# vim config.xml
 			port="25" />
 
 	</smtp>
+
+
+	<update>
+
+		<general
+			activated="True"
+			interval="86400"
+			emailNotification="True" />
+
+		<server
+			host="raw.githubusercontent.com"
+			port="443"
+			location="/sqall01/alertR/master/"
+			caFile="/etc/ssl/certs/DigiCert_High_Assurance_EV_Root_CA.pem" />
+
+	</update>
 
 
 	<sensors>
