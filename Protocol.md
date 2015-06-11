@@ -1,7 +1,7 @@
 Protocol
 ======
 
-In this document the protocol schematics for version 0.223 are shown.
+In this document the protocol schematics for version 0.300 are shown.
 
 
 Table of Contents
@@ -72,6 +72,7 @@ c->s:	json(
 				payload = dict(
 					type = "request"
 					version = x.y
+					rev = z
 					username = username
 					password = password
 				)
@@ -85,6 +86,7 @@ s->c:	json(
 					type = "response"
 					result = "ok"
 					version = x.y
+					rev = z
 				)
 			)
 		)
