@@ -1,7 +1,7 @@
 Database Layout
 ======
 
-In this document the database layout is shown for version 0.223.
+In this document the database layout is shown for version 0.300.
 
 
 Table of Contents
@@ -61,6 +61,8 @@ table **nodes**
 * username (username used by the client; is also the unique identifier of the client)
 * nodeType (sensor, alert, manager)
 * connected (0 = no, 1 = yes)
+* version
+* rev
 
 
 <a name="database_layout_server_sensors"/>
