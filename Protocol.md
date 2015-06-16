@@ -167,6 +167,7 @@ c->s:	json(
 					type = "request"
 					hostname = hostname
 					nodeType = "sensor"
+					instance = <instance name, i.e. sensorClientPing>
 					sensors = list(
 						dict(
 							clientSensorId = clientSensorId
@@ -393,6 +394,7 @@ c->s:	json(
 					type = "request"
 					hostname = hostname
 					nodeType = "manager"
+					instance = <instance name, i.e. managerClientConsole>
 					manager = dict(
 						description = description
 					)
@@ -764,6 +766,7 @@ c->s:	json(
 					type = "request"
 					hostname = hostname
 					nodeType = "alert"
+					instance = <instance name, i.e. alertClientDbus>
 					alerts = list(
 						dict(
 							clientAlertId = clientAlertId
