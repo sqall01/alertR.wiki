@@ -60,6 +60,7 @@ table **nodes**
 * hostname (hostname of the client)
 * username (username used by the client; is also the unique identifier of the client)
 * nodeType (sensor, alert, manager)
+* instance (i.e., alertClientDbus or sensorClientFIFO)
 * connected (0 = no, 1 = yes)
 * version
 * rev
