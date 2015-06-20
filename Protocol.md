@@ -464,7 +464,10 @@ s->c:	json(
 							nodeId = nodeId
 							hostname = hostname
 							nodeType = nodeType
+							instance = instance TODO
 							connected = connected
+							version = version TODO
+							rev = rev TODO
 						),
 						dict(
 							nodeId = nodeId
