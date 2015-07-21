@@ -464,10 +464,10 @@ s->c:	json(
 							nodeId = nodeId
 							hostname = hostname
 							nodeType = nodeType
-							instance = instance TODO
+							instance = instance
 							connected = connected
-							version = version TODO
-							rev = rev TODO
+							version = version
+							rev = rev
 						),
 						dict(
 							nodeId = nodeId
@@ -668,10 +668,10 @@ s->c:	json(
 					description = description
 					rulesActivated = (true or false)
 
-					(only send/processed when rulesActivated = false)
+					(when rulesActivated = true => always set to -1)
 					sensorId = sensorId 
 
-					(only send/processed when rulesActivated = false)
+					(when rulesActivated = true => always set to 1)
 					state = state (0 or 1)
 
 					dataTransfer = (true or false, always false when rulesActivated = true)
@@ -847,10 +847,10 @@ s->c:	json(
 					description = description
 					rulesActivated = (true or false)
 
-					(only send/processed when rulesActivated = false)
+					(when rulesActivated = true => always set to -1)
 					sensorId = sensorId 
 
-					(only send/processed when rulesActivated = false)
+					(when rulesActivated = true => always set to 1)
 					state = state (0 or 1)
 
 					dataTransfer = (true or false, always false when rulesActivated = true)
