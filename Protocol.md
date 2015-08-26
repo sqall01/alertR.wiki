@@ -27,7 +27,9 @@ Table of Contents
  * [Sensor Alert Triggered](#protocol_schematics_alert_sensoralert)
  * [Sensor Alerts Deactivated](#protocol_schematics_alert_sensoralertsoff)
 * [Sensor: FIFO](#protocol_schematics_fifo_sensor)
- * [State Change Of Sensor](#protocol_schematics_fifo_sensor_statechange) 
+ * [State Change Of Sensor](#protocol_schematics_fifo_sensor_statechange)
+* [Manager Client Database](#protocol_schematics_manager_database)
+ * [Option Change](#protocol_schematics_manager_database_option)
 
 
 <a name="protocol_schematics"/>
@@ -955,4 +957,32 @@ example on a bash shell (sets state of the sensor to 1):
 
 sqall@pc:~/alertR/sensorClientFIFO$ echo '{"message": "statechange", "payload": {"state": 1, "dataTransfer": true, "data": {"message": "test"}}}' > sensor0fifo
 
+```
+
+
+<a name="protocol_schematics_manager_database"/>
+Manager Client Database
+------
+
+
+<a name="protocol_schematics_manager_database_option"/>
+### Option Change
+
+When the alertR Manager Client Database receives this message, it forwards
+the option change message to the server. Note, the only option that
+is used at the moment is the "alertSystemActive" option with the value
+0 or 1.
+
+```python
+
+json(
+	dict(
+		message = "option"
+		payload = dict(
+			optionType = type
+			value = value
+			timeDelay = timeDelay
+		)
+	)
+)
 ```
