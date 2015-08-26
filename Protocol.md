@@ -929,6 +929,9 @@ c->s:	json(
 Sensor: FIFO
 ------
 
+The following describes the protocol that is used by the FIFO file of the
+alertR Sensor Client FIFO.
+
 
 <a name="protocol_schematics_fifo_sensor_statechange"/>
 ### State Change Of Sensor
@@ -963,6 +966,9 @@ sqall@pc:~/alertR/sensorClientFIFO$ echo '{"message": "statechange", "payload": 
 <a name="protocol_schematics_manager_database"/>
 Manager Client Database
 ------
+
+The following describes the protocol that is used by the UNIX TCP socket
+server of the alertR Manager Client Database.
 
 
 <a name="protocol_schematics_manager_database_option"/>
