@@ -968,7 +968,7 @@ Manager Client Database
 ------
 
 The following describes the protocol that is used by the UNIX TCP socket
-server of the alertR Manager Client Database.
+server of the alertR Manager Client Database. In this case, "s" (server) is the alertR Manager Client Database and "c" (client) is any entity that connects to the local UNIX TCP socket server of the alertR Manager Client Database.
 
 
 <a name="protocol_schematics_manager_database_option"/>
@@ -981,14 +981,24 @@ is used at the moment is the "alertSystemActive" option with the value
 
 ```python
 
-json(
-	dict(
-		message = "option"
-		payload = dict(
-			optionType = type
-			value = value
-			timeDelay = timeDelay
+c->s: 	json(
+			dict(
+				message = "option"
+				payload = dict(
+					optionType = type
+					value = value
+					timeDelay = timeDelay
+				)
+			)
 		)
-	)
-)
+s->c:	json(
+			dict(
+				serverTime = <unixtimestamp of client localtime>
+				message = "option"
+				payload = dict(
+					type = "response"
+					result = "ok"
+				)
+			)
+		)
 ```
