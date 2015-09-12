@@ -25,9 +25,11 @@ In this document the protocol schematics for version 0.300 are shown.
  * [Communication Initialization (Second Part)](#protocol_schematics_alert_init)
  * [Sensor Alert Triggered](#protocol_schematics_alert_sensoralert)
  * [Sensor Alerts Deactivated](#protocol_schematics_alert_sensoralertsoff)
-[Sensor: FIFO](#protocol_schematics_fifo_sensor)
+
+[Protocol Schematics Sensor: FIFO](#protocol_schematics_fifo_sensor)
 * [State Change Of Sensor](#protocol_schematics_fifo_sensor_statechange)
-[Manager Client Database](#protocol_schematics_manager_database)
+
+[Protocol Schematics Manager Client Database](#protocol_schematics_manager_database)
 * [Option Change](#protocol_schematics_manager_database_option)
 
 
@@ -957,7 +959,7 @@ sqall@pc:~/alertR/sensorClientFIFO$ echo '{"message": "statechange", "payload": 
 
 
 <a name="protocol_schematics_manager_database"/>
-# Manager Client Database
+# Protocol Schematics Manager Client Database
 
 The following describes the protocol that is used by the UNIX TCP socket
 server of the alertR Manager Client Database. In this case, "s" (server) is the alertR Manager Client Database and "c" (client) is any entity that connects to the local UNIX TCP socket server of the alertR Manager Client Database.
