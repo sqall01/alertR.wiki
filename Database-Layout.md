@@ -472,13 +472,13 @@ table **eventsChangeNode**
 * id
 * eventId (id to the entry in the _events_ table)
 * oldHostname
-* oldNodeType
-* oldInstance
+* oldNodeType (sensor, alert, manager)
+* oldInstance (i.e., alertClientDbus or sensorClientFIFO)
 * oldVersion
 * oldRev
 * newHostname
-* newNodeType
-* newInstance
+* newNodeType (sensor, alert, manager)
+* newInstance (i.e., alertClientDbus or sensorClientFIFO)
 * newVersion
 * newRev
 
@@ -530,8 +530,8 @@ table **eventsDeleteNode**
 * id
 * eventId (id to the entry in the _events_ table)
 * hostname
-* nodeType
-* instance
+* nodeType (sensor, alert, manager)
+* instance (i.e., alertClientDbus or sensorClientFIFO)
 
 
 <a name="database_layout_db_manager_events_delete_sensor"/>
