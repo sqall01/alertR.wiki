@@ -26,10 +26,10 @@ In this document the protocol schematics for version 0.300 are shown.
  * [Sensor Alert Triggered](#protocol_schematics_alert_sensoralert)
  * [Sensor Alerts Deactivated](#protocol_schematics_alert_sensoralertsoff)
 
-[Protocol Schematics: Sensor Client FIFO](#protocol_schematics_fifo_sensor)
+[Protocol Schematics: alertR Sensor Client FIFO](#protocol_schematics_fifo_sensor)
 * [State Change Of Sensor](#protocol_schematics_fifo_sensor_statechange)
 
-[Protocol Schematics: Manager Client Database](#protocol_schematics_manager_database)
+[Protocol Schematics: alertR Manager Client Database](#protocol_schematics_manager_database)
 * [Option Change](#protocol_schematics_manager_database_option)
 
 
@@ -922,7 +922,7 @@ c->s:	json(
 
 
 <a name="protocol_schematics_fifo_sensor"/>
-# Protocol Schematics: Sensor Client FIFO
+# Protocol Schematics: alertR Sensor Client FIFO
 
 The following describes the protocol that is used by the FIFO file of the
 alertR Sensor Client FIFO.
@@ -951,7 +951,11 @@ json(
 	)
 )
 
+```
+
 example on a bash shell (sets state of the sensor to 1):
+
+```bash
 
 sqall@pc:~/alertR/sensorClientFIFO$ echo '{"message": "statechange", "payload": {"state": 1, "dataTransfer": true, "data": {"message": "test"}}}' > sensor0fifo
 
@@ -959,7 +963,7 @@ sqall@pc:~/alertR/sensorClientFIFO$ echo '{"message": "statechange", "payload": 
 
 
 <a name="protocol_schematics_manager_database"/>
-# Protocol Schematics: Manager Client Database
+# Protocol Schematics: alertR Manager Client Database
 
 The following describes the protocol that is used by the UNIX TCP socket
 server of the alertR Manager Client Database. In this case, "s" (server) is the alertR Manager Client Database and "c" (client) is any entity that connects to the local UNIX TCP socket server of the alertR Manager Client Database.
