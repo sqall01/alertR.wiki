@@ -26,7 +26,7 @@ In this document the protocol schematics for version 0.300 are shown.
  * [Sensor Alert Triggered](#protocol_schematics_alert_sensoralert)
  * [Sensor Alerts Deactivated](#protocol_schematics_alert_sensoralertsoff)
 
-[Protocol Schematics Sensor: FIFO](#protocol_schematics_fifo_sensor)
+[Protocol Schematics Sensor Client FIFO](#protocol_schematics_fifo_sensor)
 * [State Change Of Sensor](#protocol_schematics_fifo_sensor_statechange)
 
 [Protocol Schematics Manager Client Database](#protocol_schematics_manager_database)
@@ -922,7 +922,7 @@ c->s:	json(
 
 
 <a name="protocol_schematics_fifo_sensor"/>
-# Protocol Schematics Sensor: FIFO
+# Protocol Schematics Sensor Client FIFO
 
 The following describes the protocol that is used by the FIFO file of the
 alertR Sensor Client FIFO.
