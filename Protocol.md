@@ -1,12 +1,11 @@
-Protocol
-======
+# Protocol
 
 In this document the protocol schematics for version 0.300 are shown.
 
 
-Table of Contents
-======
-[Protocol Schematics](#protocol_schematics) 
+# Table of Contents
+
+[Protocol Schematics alertR System](#protocol_schematics_alertr) 
 * [Client: All (General)](#protocol_schematics_all)
  * [Error Response](#protocol_schematics_all_error)
  * [Communication Initialization (First Part)](#protocol_schematics_all_init)
@@ -26,22 +25,20 @@ Table of Contents
  * [Communication Initialization (Second Part)](#protocol_schematics_alert_init)
  * [Sensor Alert Triggered](#protocol_schematics_alert_sensoralert)
  * [Sensor Alerts Deactivated](#protocol_schematics_alert_sensoralertsoff)
-* [Sensor: FIFO](#protocol_schematics_fifo_sensor)
- * [State Change Of Sensor](#protocol_schematics_fifo_sensor_statechange)
-* [Manager Client Database](#protocol_schematics_manager_database)
- * [Option Change](#protocol_schematics_manager_database_option)
+[Sensor: FIFO](#protocol_schematics_fifo_sensor)
+* [State Change Of Sensor](#protocol_schematics_fifo_sensor_statechange)
+[Manager Client Database](#protocol_schematics_manager_database)
+* [Option Change](#protocol_schematics_manager_database_option)
 
 
-<a name="protocol_schematics"/>
-Protocol Schematics
-======
+<a name="protocol_schematics_alertr"/>
+# Protocol Schematics alertR System
 
 The RTS/CTS messages are inspired from the WiFi standards. The used connection between client and server are a shared channel. Every side can start the communication any time. This means server and client can collide when they start to communicate with each other. In order to prevent this, the communication initiator has to request the channel (RTS - request-to-send) and the other side has to grant the channel (CTS - clear-to-send). When both parties collide during the RTS/CTS messages, each one backoffs a random time between 0 and 1 second. This assures that only one party will get the channel at a given time.
 
 
 <a name="protocol_schematics_all"/>
-Client: All (General)
-------
+## Client: All (General)
 
 
 <a name="protocol_schematics_all_error"/>
@@ -147,8 +144,7 @@ s->c:	json(
 
 
 <a name="protocol_schematics_sensor"/>
-Client: Sensor
-------
+## Client: Sensor
 
 
 <a name="protocol_schematics_sensor_init"/>
@@ -376,8 +372,7 @@ s->c:	json(
 
 
 <a name="protocol_schematics_manager"/>
-Client: Manager
-------
+## Client: Manager
 
 
 <a name="protocol_schematics_manager_init"/>
@@ -749,8 +744,7 @@ c->s:	json(
 
 
 <a name="protocol_schematics_alert"/>
-Client: Alert
-------
+## Client: Alert
 
 
 <a name="protocol_schematics_alert_init"/>
@@ -926,8 +920,7 @@ c->s:	json(
 
 
 <a name="protocol_schematics_fifo_sensor"/>
-Sensor: FIFO
-------
+# Protocol Schematics Sensor: FIFO
 
 The following describes the protocol that is used by the FIFO file of the
 alertR Sensor Client FIFO.
@@ -964,8 +957,7 @@ sqall@pc:~/alertR/sensorClientFIFO$ echo '{"message": "statechange", "payload": 
 
 
 <a name="protocol_schematics_manager_database"/>
-Manager Client Database
-------
+# Manager Client Database
 
 The following describes the protocol that is used by the UNIX TCP socket
 server of the alertR Manager Client Database. In this case, "s" (server) is the alertR Manager Client Database and "c" (client) is any entity that connects to the local UNIX TCP socket server of the alertR Manager Client Database.
