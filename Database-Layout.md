@@ -5,7 +5,7 @@ In this document the database layout is shown for version 0.300.
 
 # Table of Contents
 
-[Database Layout - Server](#database_layout_server) 
+[Database Layout - alertR Server](#database_layout_server) 
 * [Internals](#database_layout_server_internals) 
 * [Options](#database_layout_server_options) 
 * [Nodes](#database_layout_server_nodes) 
@@ -14,11 +14,44 @@ In this document the database layout is shown for version 0.300.
 * [SensorAlerts](#database_layout_server_sensor_alerts) 
 * [Alerts](#database_layout_server_alerts) 
 * [AlertsAlertLevels](#database_layout_server_alerts_alert_levels) 
-* [Managers](#database_layout_server_managers) 
+* [Managers](#database_layout_server_managers)
+
+[Database Layout - alertR Manger Client Database](#database_layout_db_manager)
+* [Internals](#database_layout_db_manager_internals)
+* [Options](#database_layout_db_manager_options)
+* [Nodes](#database_layout_db_manager_nodes)
+* [Sensors](#database_layout_db_manager_sensors)
+* [SensorsAlertLevels](#database_layout_db_manager_sensors_alert_levels)
+* [SensorAlerts](#database_layout_db_manager_sensor_alerts)
+* [SensorAlertsAlertLevels](#database_layout_db_manager_sensor_alerts_alert_levels)
+* [Alerts](#database_layout_db_manager_alerts)
+* [AlertsAlertLevels](#database_layout_db_manager_alerts_alert_levels)
+* [Managers](#database_layout_db_manager_managers)
+* [AlertLevels](#database_layout_db_manager_alert_levels)
+* [Events](#database_layout_db_manager_events)
+* [EventsSensorAlert](#database_layout_db_manager_events_sensor_alert)
+* [EventsStateChange](#database_layout_db_manager_events_state_change)
+* [EventsConnectedChange](#database_layout_db_manager_events_connected_change)
+* [EventsSensorTimeOut](#database_layout_db_manager_events_sensor_timeout)
+* [EventsNewVersion](#database_layout_db_manager_events_new_version)
+* [EventsNewOption](#database_layout_db_manager_events_new_option)
+* [EventsNewNode](#database_layout_db_manager_events_new_node)
+* [EventsNewSensor](#database_layout_db_manager_events_new_sensor)
+* [EventsNewAlert](#database_layout_db_manager_events_new_alert)
+* [EventsNewManager](#database_layout_db_manager_events_new_manager)
+* [EventsChangeOption](#database_layout_db_manager_events_change_option)
+* [EventsChangeNode](#database_layout_db_manager_events_change_node)
+* [EventsChangeSensor](#database_layout_db_manager_events_change_sensor)
+* [EventsChangeAlert](#database_layout_db_manager_events_change_alert)
+* [EventsChangeManager](#database_layout_db_manager_events_change_manager)
+* [EventsDeleteNode](#database_layout_db_manager_events_delete_node)
+* [EventsDeleteSensor](#database_layout_db_manager_events_delete_sensor)
+* [EventsDeleteAlert](#database_layout_db_manager_events_delete_alert)
+* [EventsDeleteManager](#database_layout_db_manager_events_delete_manager)
 
 
 <a name="database_layout_server"/>
-# Database Layout - Server
+# Database Layout - alertR Server
 
 In the following the database layout of the alertR server is described.
 
@@ -71,7 +104,7 @@ table **sensors**
 * nodeId (id to the entry in the _nodes_ table)
 * remoteSensorId (id used by the client for this sensor)
 * description
-* state (0 = not triggered, 1 = triggered)
+* state (0 = normal, 1 = triggered)
 * lastStateUpdated (unix timestamp)
 * alertDelay
 
@@ -79,7 +112,7 @@ table **sensors**
 <a name="database_layout_server_sensors_alert_levels"/>
 ## SensorsAlertLevels
 
-Used for the registered alert levels (you can think of an alert level as an category) for sensor clients.
+Used for the registered alert levels (you can think of an alert level as an category) for sensors.
 
 table **sensorsAlertLevels**
 * id
@@ -96,7 +129,7 @@ table **sensorAlerts**
 * id
 * nodeId (id to the entry in the _nodes_ table)
 * sensorId (id to the entry in the _sensors_ table)
-* state (0 = not triggered, 1 = triggered)
+* state (0 = normal, 1 = triggered)
 * timeReceived (unix timestamp)
 * dataJson (json string that represents the data that was sent by the sensor)
 
@@ -116,7 +149,7 @@ table **alerts**
 <a name="database_layout_server_alerts_alert_levels"/>
 ## AlertsAlertLevels
 
-Used for the registered alert levels (you can think of an alert level as an category) for alert clients.
+Used for the registered alert levels (you can think of an alert level as an category) for registered alerts.
 
 table **alertsAlertLevels**
 * id
@@ -132,4 +165,403 @@ Used for all registered manager clients.
 table **managers**
 * id
 * nodeId (id to the entry in the _nodes_ table)
+* description
+
+
+<a name="database_layout_db_manager"/>
+# Database Layout - alertR Manger Client Database
+
+In the following the database layout of the alertR Manger Client Database is described.
+
+
+<a name="database_layout_db_manager_internals"/>
+## Internals
+
+Used for internal settings/options/values that should not be changed from the outside.
+
+table: **internals**
+* id
+* type
+* value
+
+
+<a name="database_layout_db_manager_options"/>
+## Options
+
+Used for options of the alert system (at the moment only if active or not).
+
+table **options**
+* id
+* type
+* value
+
+
+<a name="database_layout_db_manager_nodes"/>
+## Nodes
+
+Used for each client that connects to the server.
+
+table **nodes**
+* id
+* hostname (hostname of the client)
+* nodeType (sensor, alert, manager)
+* instance (i.e., alertClientDbus or sensorClientFIFO)
+* connected (0 = no, 1 = yes)
+* version
+* rev
+* newestVersion (the newest version that is available in the configured repository)
+* newestRev (the newest revision that is available in the configured repository)
+
+
+<a name="database_layout_db_manager_sensors"/>
+## Sensors
+
+Used for each sensor watched by a client.
+
+table **sensors**
+* id
+* nodeId (id to the entry in the _nodes_ table)
+* description
+* state (0 = normal, 1 = triggered)
+* lastStateUpdated (unix timestamp)
+* alertDelay
+
+
+<a name="database_layout_db_manager_sensors_alert_levels"/>
+## SensorsAlertLevels
+
+Used for the registered alert levels (you can think of an alert level as an category) for sensors.
+
+table **sensorsAlertLevels**
+* id
+* sensorId (id to the entry in the _sensors_ table)
+* alertLevel
+
+
+<a name="database_layout_db_manager_sensor_alerts"/>
+## SensorAlerts
+
+Used for a triggered sensor alert (will be stored for the time given in the configuration file).
+
+table **sensorAlerts**
+* id
+* sensorId (id to the entry in the _sensors_ table)
+* state (0 = normal, 1 = triggered)
+* description
+* timeReceived (unix timestamp)
+* dataJson (json string that represents the data that was sent by the sensor)
+
+
+<a name="database_layout_db_manager_sensor_alerts_alert_levels"/>
+## SensorAlertsAlertLevels
+
+Used for the alert levels that are triggered by the sensor alert.
+
+table **sensorAlertsAlertLevels**
+* id
+* sensorAlertId (id to the entry in the _sensorAlerts_ table)
+* alertLevel (0 = normal, 1 = triggered)
+
+
+<a name="database_layout_db_manager_alerts"/>
+## Alerts
+
+Used for each alert that is managed by a client.
+
+table **alerts**
+* id
+* nodeId (id to the entry in the _nodes_ table)
+* description
+
+
+<a name="database_layout_db_manager_alerts_alert_levels"/>
+## AlertsAlertLevels
+
+Used for the registered alert levels (you can think of an alert level as an category) for registered alerts.
+
+table **alertsAlertLevels**
+* id
+* alertId (id to the entry in the _alerts_ table)
+* alertLevel
+
+
+<a name="database_layout_db_manager_managers"/>
+## Managers
+
+Used for all registered manager clients.
+
+table **managers**
+* id
+* nodeId (id to the entry in the _nodes_ table)
+* description
+
+
+<a name="database_layout_db_manager_alert_levels"/>
+## AlertLevels
+
+Used for all registered manager clients.
+
+table **alertLevels**
+* alertLevel
+* name
+* triggerAlways (sets if this alert level always triggers a sensor alert) (0 = no, 1 = yes)
+* smtpActivated (sets if an eMail notification should be sent) (0 = no, 1 = yes)
+* toAddr (the address to which the eMail notification is sent to)
+
+
+<a name="database_layout_db_manager_events"/>
+## Events
+
+Used to store all received events.
+
+table **events**
+* id
+* timeOccurred (unix timestamp)
+* type (type of the event)
+
+
+<a name="database_layout_db_manager_events_sensor_alert"/>
+## EventsSensorAlert
+
+Used to store all sensor alert events.
+
+table **eventsSensorAlert**
+* id
+* eventId (id to the entry in the _events_ table)
+* description
+* state (0 = normal, 1 = triggered)
+
+
+<a name="database_layout_db_manager_events_state_change"/>
+## EventsStateChange
+
+Used to store all state change events.
+
+table **eventsStateChange**
+* id
+* eventId (id to the entry in the _events_ table)
+* hostname
+* description
+* state (0 = normal, 1 = triggered)
+
+
+<a name="database_layout_db_manager_events_connected_change"/>
+## EventsConnectedChange
+
+Used to store all connected change events.
+
+table **eventsConnectedChange**
+* id
+* eventId (id to the entry in the _events_ table)
+* hostname
+* nodeType (sensor, alert, manager)
+* instance (i.e., alertClientDbus or sensorClientFIFO)
+* connected (0 = no, 1 = yes)
+
+
+<a name="database_layout_db_manager_events_sensor_timeout"/>
+## EventsSensorTimeOut
+
+Used to store all sensor time out events.
+
+table **eventsSensorTimeOut**
+* id
+* eventId (id to the entry in the _events_ table)
+* hostname
+* description
+* state (0 = normal, 1 = triggered)
+
+
+<a name="database_layout_db_manager_events_new_version"/>
+## EventsNewVersion
+
+Used to store all new version available events.
+
+table **eventsNewVersion**
+* id
+* eventId (id to the entry in the _events_ table)
+* usedVersion
+* usedRev
+* newVersion
+* newRev
+* instance (i.e., alertClientDbus or sensorClientFIFO)
+* hostname
+
+
+<a name="database_layout_db_manager_events_new_option"/>
+## EventsNewOption
+
+Used to store all new option appeared events.
+
+table **eventsNewOption**
+* id
+* eventId (id to the entry in the _events_ table)
+* type
+* value
+
+
+<a name="database_layout_db_manager_events_new_node"/>
+## EventsNewNode
+
+Used to store all new node appeared events.
+
+table **eventsNewNode**
+* id
+* eventId (id to the entry in the _events_ table)
+* hostname
+* nodeType (sensor, alert, manager)
+* instance (i.e., alertClientDbus or sensorClientFIFO)
+
+
+<a name="database_layout_db_manager_events_new_sensor"/>
+## EventsNewSensor
+
+Used to store all new sensor appeared events.
+
+table **eventsNewSensor**
+* id
+* eventId (id to the entry in the _events_ table)
+* hostname
+* description
+* state (0 = normal, 1 = triggered)
+
+
+<a name="database_layout_db_manager_events_new_alert"/>
+## EventsNewAlert
+
+Used to store all new alert appeared events.
+
+table **eventsNewAlert**
+* id
+* eventId (id to the entry in the _events_ table)
+* hostname
+* description
+
+
+<a name="database_layout_db_manager_events_new_manager"/>
+## EventsNewManager
+
+Used to store all new manager appeared events.
+
+table **eventsNewManager**
+* id
+* eventId (id to the entry in the _events_ table)
+* hostname
+* description
+
+
+<a name="database_layout_db_manager_events_change_option"/>
+## EventsChangeOption
+
+Used to store all option change events.
+
+table **eventsChangeOption**
+* id
+* eventId (id to the entry in the _events_ table)
+* type
+* oldValue
+* newValue
+
+
+<a name="database_layout_db_manager_events_change_node"/>
+## EventsChangeNode
+
+Used to store all node change events.
+
+table **eventsChangeNode**
+* id
+* eventId (id to the entry in the _events_ table)
+* oldHostname
+* oldNodeType
+* oldInstance
+* oldVersion
+* oldRev
+* newHostname
+* newNodeType
+* newInstance
+* newVersion
+* newRev
+
+
+<a name="database_layout_db_manager_events_change_sensor"/>
+## EventsChangeSensor
+
+Used to store all sensor change events.
+
+table **eventsChangeSensor**
+* id
+* eventId (id to the entry in the _events_ table)
+* oldAlertDelay
+* oldDescription
+* newAlertDelay
+* newDescription
+
+
+<a name="database_layout_db_manager_events_change_alert"/>
+## EventsChangeAlert
+
+Used to store all alert change events.
+
+table **eventsChangeAlert**
+* id
+* eventId (id to the entry in the _events_ table)
+* oldDescription
+* newDescription
+
+
+<a name="database_layout_db_manager_events_change_manager"/>
+## EventsChangeManager
+
+Used to store all manager change events.
+
+table **eventsChangeManager**
+* id
+* eventId (id to the entry in the _events_ table)
+* oldDescription
+* newDescription
+
+
+<a name="database_layout_db_manager_events_delete_node"/>
+## EventsDeleteNode
+
+Used to store all node delete events.
+
+table **eventsDeleteNode**
+* id
+* eventId (id to the entry in the _events_ table)
+* hostname
+* nodeType
+* instance
+
+
+<a name="database_layout_db_manager_events_delete_sensor"/>
+## EventsDeleteSensor
+
+Used to store all sensor delete events.
+
+table **eventsDeleteSensor**
+* id
+* eventId (id to the entry in the _events_ table)
+* description
+
+
+<a name="database_layout_db_manager_events_delete_alert"/>
+## EventsDeleteAlert
+
+Used to store all alert delete events.
+
+table **eventsDeleteAlert**
+* id
+* eventId (id to the entry in the _events_ table)
+* description
+
+
+<a name="database_layout_db_manager_events_delete_manager"/>
+## EventsDeleteManager
+
+Used to store all manager delete events.
+
+table **eventsDeleteManager**
+* id
+* eventId (id to the entry in the _events_ table)
 * description
