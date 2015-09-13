@@ -12,8 +12,8 @@ Table of Contents
 * [alertR Sensor Client Raspberry Pi](#alertr_sensor_client_raspberry_pi)
 * [alertR Alert Client D-Bus](#alertr_alert_client_dbus)
 * [alertR Alert Client Raspberry Pi](#alertr_alert_client_raspberry_pi)
-* [alertR Mobile Manager - Server - Manger Client Mobile](#alertr_mobile_manager_server_manager_client_mobile)
-* [alertR Mobile Manager - Server - Web](#alertr_mobile_manager_server_web)
+* [alertR Manger Client Database](#alertr_manager_client_database)
+* [alertR Web Mobile Manager](#alertr_web_mobile_manager)
 * [alertR Manager Client Keypad](#alertr_manager_client_keypad)
 * [alertR Alert Client XBMC](#alertr_alert_client_xbmc)
 * [alertR Sensor Client FIFO](#alertr_sensor_client_fifo)
@@ -23,7 +23,9 @@ Table of Contents
 Basic Example Configuration
 ======
 
-In this basic configuration example we only use a simple self generated certificate for the server. No self generated CA or signing is needed. The clients are configured to not offer a certificate for there authentication. This is a simple configuration that can be used in a home environment which is not reachable from the Internet.
+In this basic configuration example we only use a simple self-generated certificate for the server. No self-generated CA or signing is needed. The clients are configured to not offer a certificate for there authentication. This is a simple configuration that can be used in a home environment which is not reachable from the Internet.
+
+The example is written for version 0.300.
 
 
 
@@ -95,14 +97,15 @@ mysql> GRANT ALL ON alertr.* TO 'alertr'@'localhost';
 #################### add user credentials ####################
 
 root@raspberrypi:/home/pi/server/config# vim users.csv
-sensor_ping, password1
-sensor_pi, password2
-alert_dbus, password3
-alert_pi, password4
-manager_mobile, password5
-manager_keypad, password6
-alert_xbmc, password7
-sensor_fifo, password8
+
+sensor_ping, password1, sensor, sensorClientPing
+sensor_pi, password2, sensor, sensorClientRaspberryPi
+alert_dbus, password3, alert, alertClientDbus
+alert_pi, password4, alert, alertClientRaspberryPi
+manager_mobile, password5, manager, managerClientDatabase
+manager_keypad, password6, manager, managerClientKeypad
+alert_xbmc, password7, alert, alertClientXBMC
+sensor_fifo, password8, sensor, sensorClientFIFO
 
 
 #################### generate self signed certificate ####################
@@ -124,7 +127,7 @@ root@raspberrypi:/home/pi/server/config# vim config.xml
 
 <?xml version="1.0"?>
 
-<config version="0.225">
+<config version="0.300">
 
 	<general>
 
@@ -140,6 +143,9 @@ root@raspberrypi:/home/pi/server/config# vim config.xml
 		<client
 			useClientCertificates="False"
 			clientCAFile="not processed" />
+
+		<survey
+			participate="True" />
 
 	</general>
 
@@ -200,7 +206,9 @@ root@raspberrypi:/home/pi/server/config# vim config.xml
 			<general
 				level="0"
 				name="global notification"
-				triggerAlways="True" />
+				triggerAlways="True"
+				triggerAlertTriggered="True"
+				triggerAlertNormal="True" />
 
 			<smtp
 				emailAlert="False"
@@ -220,7 +228,9 @@ root@raspberrypi:/home/pi/server/config# vim config.xml
 			<general
 				level="1"
 				name="xbmc pause"
-				triggerAlways="True" />
+				triggerAlways="True"
+				triggerAlertTriggered="True"
+				triggerAlertNormal="False" />
 
 			<smtp
 				emailAlert="False"
@@ -240,7 +250,9 @@ root@raspberrypi:/home/pi/server/config# vim config.xml
 			<general
 				level="2"
 				name="eMail notification (only activated)"
-				triggerAlways="False" />
+				triggerAlways="False"
+				triggerAlertTriggered="True"
+				triggerAlertNormal="False" />
 
 			<smtp
 				emailAlert="True"
@@ -260,7 +272,9 @@ root@raspberrypi:/home/pi/server/config# vim config.xml
 			<general
 				level="3"
 				name="eMail notification (always)"
-				triggerAlways="True" />
+				triggerAlways="True"
+				triggerAlertTriggered="True"
+				triggerAlertNormal="False" />
 
 			<smtp
 				emailAlert="True"
@@ -280,7 +294,9 @@ root@raspberrypi:/home/pi/server/config# vim config.xml
 			<general
 				level="4"
 				name="eMail notification (always/private)"
-				triggerAlways="True" />
+				triggerAlways="True"
+				triggerAlertTriggered="True"
+				triggerAlertNormal="False" />
 
 			<smtp
 				emailAlert="True"
@@ -300,7 +316,9 @@ root@raspberrypi:/home/pi/server/config# vim config.xml
 			<general
 				level="5"
 				name="sirens (only activated)"
-				triggerAlways="False" />
+				triggerAlways="False"
+				triggerAlertTriggered="True"
+				triggerAlertNormal="False" />
 
 			<smtp
 				emailAlert="False"
@@ -320,7 +338,9 @@ root@raspberrypi:/home/pi/server/config# vim config.xml
 			<general
 				level="6"
 				name="sirens (always)"
-				triggerAlways="True" />
+				triggerAlways="True"
+				triggerAlertTriggered="True"
+				triggerAlertNormal="False" />
 
 			<smtp
 				emailAlert="False"
@@ -342,7 +362,9 @@ root@raspberrypi:/home/pi/server/config# vim config.xml
 			<general
 				level="7"
 				name="morning start of xbmc"
-				triggerAlways="True" />
+				triggerAlways="True"
+				triggerAlertTriggered="True"
+				triggerAlertNormal="False" />
 
 			<smtp
 				emailAlert="False"
@@ -518,7 +540,7 @@ root@raspberrypi:/home/someUser/sensorClientPing/config# vim config.xml
 
 <?xml version="1.0"?>
 
-<config version="0.225">
+<config version="0.300">
 
 	<general>
 
@@ -582,6 +604,7 @@ root@raspberrypi:/home/someUser/sensorClientPing/config# vim config.xml
 				description="fileserver reachable"
 				alertDelay="0"
 				triggerAlert="True"
+				triggerAlertNormal="True"
 				triggerState="1" />
 
 			<alertLevel>0</alertLevel>
@@ -603,6 +626,7 @@ root@raspberrypi:/home/someUser/sensorClientPing/config# vim config.xml
 				description="firewall reachable"
 				alertDelay="0"
 				triggerAlert="True"
+				triggerAlertNormal="True"
 				triggerState="1" />
 
 			<alertLevel>0</alertLevel>
@@ -624,6 +648,7 @@ root@raspberrypi:/home/someUser/sensorClientPing/config# vim config.xml
 				description="sensor reachable"
 				alertDelay="0"
 				triggerAlert="True"
+				triggerAlertNormal="True"
 				triggerState="1" />
 
 			<alertLevel>0</alertLevel>
@@ -645,6 +670,7 @@ root@raspberrypi:/home/someUser/sensorClientPing/config# vim config.xml
 				description="sensor2 reachable"
 				alertDelay="0"
 				triggerAlert="True"
+				triggerAlertNormal="True"
 				triggerState="1" />
 
 			<alertLevel>0</alertLevel>
@@ -666,6 +692,7 @@ root@raspberrypi:/home/someUser/sensorClientPing/config# vim config.xml
 				description="pi reachable"
 				alertDelay="0"
 				triggerAlert="True"
+				triggerAlertNormal="True"
 				triggerState="1" />
 
 			<alertLevel>0</alertLevel>
@@ -687,6 +714,7 @@ root@raspberrypi:/home/someUser/sensorClientPing/config# vim config.xml
 				description="printer reachable"
 				alertDelay="0"
 				triggerAlert="True"
+				triggerAlertNormal="True"
 				triggerState="1" />
 
 			<alertLevel>0</alertLevel>
@@ -708,6 +736,7 @@ root@raspberrypi:/home/someUser/sensorClientPing/config# vim config.xml
 				description="xbmc reachable"
 				alertDelay="0"
 				triggerAlert="True"
+				triggerAlertNormal="True"
 				triggerState="1" />
 
 			<alertLevel>0</alertLevel>
@@ -788,7 +817,7 @@ root@raspberrypi:/home/someUser/sensorClientRaspberryPi/config# vim config.xml
 
 <?xml version="1.0"?>
 
-<config version="0.225">
+<config version="0.300">
 
 	<general>
 
@@ -849,9 +878,10 @@ root@raspberrypi:/home/someUser/sensorClientRaspberryPi/config# vim config.xml
 
 			<general
 				id="0"
-				description="front door (notification)"
+				description="front door (direct)"
 				alertDelay="0"
 				triggerAlert="True"
+				triggerAlertNormal="True"
 				triggerState="1" />
 
 			<alertLevel>0</alertLevel>
@@ -872,9 +902,10 @@ root@raspberrypi:/home/someUser/sensorClientRaspberryPi/config# vim config.xml
 
 			<general
 				id="1"
-				description="front door (alarm)"
+				description="front door (delayed)"
 				alertDelay="30"
 				triggerAlert="True"
+				triggerAlertNormal="False"
 				triggerState="1" />
 
 			<alertLevel>2</alertLevel>
@@ -899,6 +930,7 @@ root@raspberrypi:/home/someUser/sensorClientRaspberryPi/config# vim config.xml
 				description="living room window left bottom"
 				alertDelay="0"
 				triggerAlert="True"
+				triggerAlertNormal="True"
 				triggerState="1" />
 
 			<alertLevel>0</alertLevel>
@@ -924,6 +956,7 @@ root@raspberrypi:/home/someUser/sensorClientRaspberryPi/config# vim config.xml
 				description="living room window right top"
 				alertDelay="0"
 				triggerAlert="False"
+				triggerAlertNormal="False"
 				triggerState="1" />
 
 			<alertLevel>2</alertLevel>
@@ -948,6 +981,7 @@ root@raspberrypi:/home/someUser/sensorClientRaspberryPi/config# vim config.xml
 				description="living room window left top"
 				alertDelay="0"
 				triggerAlert="False"
+				triggerAlertNormal="False"
 				triggerState="1" />
 
 			<alertLevel>2</alertLevel>
@@ -972,6 +1006,7 @@ root@raspberrypi:/home/someUser/sensorClientRaspberryPi/config# vim config.xml
 				description="living room window right bottom"
 				alertDelay="0"
 				triggerAlert="True"
+				triggerAlertNormal="True"
 				triggerState="1" />
 
 			<alertLevel>0</alertLevel>
@@ -997,6 +1032,7 @@ root@raspberrypi:/home/someUser/sensorClientRaspberryPi/config# vim config.xml
 				description="door bell"
 				alertDelay="0"
 				triggerAlert="True"
+				triggerAlertNormal="False"
 				triggerState="1" />
 
 			<alertLevel>0</alertLevel>
@@ -1021,6 +1057,7 @@ root@raspberrypi:/home/someUser/sensorClientRaspberryPi/config# vim config.xml
 				description="motion sensor office"
 				alertDelay="0"
 				triggerAlert="True"
+				triggerAlertNormal="False"
 				triggerState="1" />
 
 			<alertLevel>7</alertLevel>
@@ -1044,6 +1081,7 @@ root@raspberrypi:/home/someUser/sensorClientRaspberryPi/config# vim config.xml
 				description="motion sensor corridor"
 				alertDelay="0"
 				triggerAlert="True"
+				triggerAlertNormal="False"
 				triggerState="1" />
 
 			<alertLevel>7</alertLevel>
@@ -1131,7 +1169,7 @@ sqall@pc:/home/sqall/alertrdbus/config# vim config.xml
 
 <?xml version="1.0"?>
 
-<config version="0.225">
+<config version="0.300">
 
 	<general>
 
@@ -1198,7 +1236,8 @@ sqall@pc:/home/sqall/alertrdbus/config# vim config.xml
 
 			<dbus
 				displayTime="10000"
-				triggerDelay="2" />
+				triggerDelay="2"
+				displayReceivedMessage="True" />
 
 		</alert>
 
@@ -1270,7 +1309,7 @@ root@raspberrypi:/home/pi/alertClientRaspberryPi/config# vim config.xml
 
 <?xml version="1.0"?>
 
-<config version="0.225">
+<config version="0.300">
 
 	<general>
 
@@ -1352,8 +1391,8 @@ root@raspberrypi:/home/pi/alertClientRaspberryPi/config# vim config.xml
 
 
 
-<a name="alertr_mobile_manager_server_manager_client_mobile"/>
-alertR Mobile Manager - Server - Manger Client Mobile
+<a name="alertr_manager_client_database" />
+alertR Manger Client Database
 ------
 
 ```bash
@@ -1365,23 +1404,23 @@ root@webserver:/home/sqall/alertR# pip install MySQL-python
 
 ---
 
-sqall@webserver:/home/sqall/alertR# mkdir managerClientMobile
+sqall@webserver:/home/sqall/alertR# mkdir managerClientDatabase
 
 sqall@webserver:/home/sqall/alertR# wget https://raw.githubusercontent.com/sqall01/alertR/master/alertRinstaller.py
 
-sqall@webserver:/home/sqall/alertR# python alertRinstaller.py -i managerClientMobile -t managerClientMobile/
+sqall@webserver:/home/sqall/alertR# python alertRinstaller.py -i managerClientDatabase -t managerClientDatabase/
 
 
 #################### configure autostart ####################
 
-root@webserver:/etc/init.d# cp /home/pi/server/init.d_example/alertRManagerMobile.sh ./
-root@webserver:/etc/init.d# chown root:root alertRManagerMobile.sh
-root@webserver:/etc/init.d# chmod 775 alertRManagerMobile.sh
-root@webserver:/etc/init.d# alertRManagerMobile.sh
+root@webserver:/etc/init.d# cp /home/pi/server/init.d_example/alertRmanagerDatabase.sh ./
+root@webserver:/etc/init.d# chown root:root alertRmanagerDatabase.sh
+root@webserver:/etc/init.d# chmod 775 alertRmanagerDatabase.sh
+root@webserver:/etc/init.d# alertRmanagerDatabase.sh
 
 #!/bin/sh
 ### BEGIN INIT INFO
-# Provides:          alertRManagerMobile
+# Provides:          alertRmanagerDatabase
 # Required-Start:    $all
 # Should-Start:      $all
 # Required-Stop:     $remote_fs $syslog $network
@@ -1396,13 +1435,13 @@ set -e
 # change USER to the user which runs the alertRclient
 USER=sqall
 # change DAEMON to the path to run the alertRclient
-DAEMON=/home/sqall/alertR/managerClientMobile/alertRclient.py
+DAEMON=/home/sqall/alertR/alertRmanagerDatabase/alertRclient.py
 
 [...]
 
 ---
 
-root@webserver:/etc/init.d# update-rc.d alertRManagerMobile.sh defaults
+root@webserver:/etc/init.d# update-rc.d alertRmanagerDatabase.sh defaults
 
 
 #################### preparing mysql database ####################
@@ -1414,22 +1453,22 @@ mysql> GRANT ALL ON alertr_mobile_manager.* TO 'alertr_mobile'@'localhost';
 
 #################### configure alertR ####################
 
-sqall@webserver:~/alertR/managerClientMobile/config$ vim config.xml
+sqall@webserver:~/alertR/alertRmanagerDatabase/config$ vim config.xml
 
 <?xml version="1.0"?>
 
-<config version="0.225">
+<config version="0.300">
 
 	<general>
 
 		<log
-			file="/home/sqall/alertR/managerClientMobile/logfile.log"
+			file="/home/sqall/alertR/alertRmanagerDatabase/logfile.log"
 			level="INFO" />
 
 		<server
 			host="alertR.h4des.org"
 			port="6666"
-			caFile="/home/sqall/alertR/managerClientMobile/server.crt" />
+			caFile="/home/sqall/alertR/alertRmanagerDatabase/server.crt" />
 
 		<client
 			certificateRequired="False"
@@ -1476,7 +1515,7 @@ sqall@webserver:~/alertR/managerClientMobile/config$ vim config.xml
 	<manager>
 
 		<general
-			description="mobile manager" />
+			description="database manager" />
 
 		<storage 
 			method="mysql"
@@ -1485,6 +1524,14 @@ sqall@webserver:~/alertR/managerClientMobile/config$ vim config.xml
 			database="alertr_mobile"
 			username="alertr_mobile"
 			password="<SECRET>" />
+
+		<server
+			activated="True"
+			unixSocketFile="/home/sqall/alertR/alertRmanagerDatabase/config/localsocket" />
+
+		<options
+			sensorAlertLifeSpan="7"
+			eventsLifeSpan="7" />
 
 	</manager>
 
@@ -1495,17 +1542,22 @@ sqall@webserver:~/alertR/managerClientMobile/config$ vim config.xml
 
 
 
-<a name="alertr_mobile_manager_server_web"/>
-alertR Mobile Manager - Server - Web
+<a name="alertr_web_mobile_manager"/>
+alertR Web Mobile Manager
 ------
 
-In this example we use apache as a webserver. Also we assume that you already installed/configured the manager client mobile (an example for the configuration of the manager client mobile can be found [here](#alertr_mobile_manager_server_manager_client_mobile).)
+In this example we use Apache as webserver. We assume that you already installed/configured the alertR Manager Client Database (an example for the configuration of the manager client mobile can be found [here](#alertr_manager_client_database).) Also, the webserver is installed on the same host as the database manager to have a direct access to the local UNIX socket server of the database manager.
+
+How to configure Apache to serve a web page via HTTPS is not shown and can easily be looked up in various online tutorials.
 
 
 ```bash
 #################### installation ####################
 
-root@webserver:/home/sqall# apt-get install apache2 php5-mysql
+root@webserver:/home/sqall# apt-get install subversion apache2 php5-mysql
+
+sqall@webserver:/var/www/ svn co https://github.com/sqall01/alertR/trunk/webMobileManager/server
+sqall@webserver:/var/www/ mv server alertr
 
 
 #################### configure web page ####################
@@ -1520,7 +1572,12 @@ $configMysqlUsername = "alertr_mobile";
 $configMysqlPassword = "<SECRET>";
 $configMysqlServer = "localhost";
 $configMysqlPort = 3306;
-$configUnixSocket = "/home/sqall/alertR/managerClientMobile/config/localsocket";
+
+$configUnixSocketActive = true;
+$configUnixSocketPath = "/home/sqall/alertR/alertRmanagerDatabase/config/localsocket";
+
+$configWebSSL = True;
+$configWebAuth = True;
 
 ?>
 
@@ -1591,7 +1648,7 @@ root@raspberrypi:/home/keypad/alertR/managerClientKeypad/config# vim config.xml
 
 <?xml version="1.0"?>
 
-<config version="0.225">
+<config version="0.300">
 
 	<general>
 
@@ -1756,7 +1813,7 @@ someUser@xbmc:~/alertClientXBMC/config# vim config.xml
 
 <?xml version="1.0"?>
 
-<config version="0.225">
+<config version="0.300">
 
 	<general>
 
@@ -1827,7 +1884,8 @@ someUser@xbmc:~/alertClientXBMC/config# vim config.xml
 				triggerDelay="10"
 				pausePlayer="True"
 				showMessage="False"
-				displayTime="10000" />
+				displayTime="10000"
+				displayReceivedMessage="False" />
 
 		</alert>
 
@@ -1846,7 +1904,8 @@ someUser@xbmc:~/alertClientXBMC/config# vim config.xml
 				triggerDelay="2"
 				pausePlayer="False"
 				showMessage="True"
-				displayTime="10000" />
+				displayTime="10000"
+				displayReceivedMessage="True" />
 
 		</alert>
 
@@ -1915,7 +1974,7 @@ someUser@raspberrypi:~/alertRsensorFifo/config# vim config.xml
 
 <?xml version="1.0"?>
 
-<config version="0.225">
+<config version="0.300">
 
 	<general>
 
@@ -1979,6 +2038,7 @@ someUser@raspberrypi:~/alertRsensorFifo/config# vim config.xml
 				description="asterisk incoming"
 				alertDelay="0"
 				triggerAlert="True"
+				triggerAlertTriggered="False"
 				triggerState="1" />
 
 			<alertLevel>0</alertLevel>
