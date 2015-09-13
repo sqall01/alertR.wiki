@@ -1738,23 +1738,24 @@ root@raspberrypi:/home/keypad/alertR/managerClientKeypad/shellWrapper# chown key
 
 #################### configure auto login for keypad ####################
 
-change shell for "keypad" user:
+# change shell for "keypad" user:
 root@raspberrypi:/home/keypad# vim /etc/passwd
 [...]
 keypad:x:1001:1004:,,,:/home/keypad:/home/keypad/alertR/managerClientKeypad/shellWrapper/shellWrapper
 
-configure the system such that "keypad" automatically logs in on tty1:
+# configure the system such that "keypad" automatically logs in on tty1:
 
 root@raspberrypi:/etc# vim inittab
 
-change line:
+# change line:
 1:2345:respawn:/sbin/getty --noclear 38400 tty1
 
-to:
+# to:
 1:2345:respawn:/sbin/getty --autologin keypad --noclear 38400 tty1
+```
 
 With this configuration the keypad manager will be started automatically on tty1 when the host is started. Because of the shell wrapper, the user "keypad" has no shell to fall back and will log out when someone presses ctrl+c or the keypad manager shuts down unexpectedly. Because the tty1 is configured to log in as the user "keypad", the keypad manager will be instantly started again. Therefore we build a kind of "kiosk-mode" for the keypad manager.
-```
+
 
 
 
