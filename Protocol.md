@@ -1,6 +1,6 @@
 # Protocol
 
-In this document the protocol schematics for version 0.300 are shown.
+In this document the protocol schematics for version 0.400 are shown.
 
 
 # Table of Contents
@@ -467,12 +467,17 @@ s->c:	json(
 							connected = connected
 							version = version
 							rev = rev
+							username = username
 						),
 						dict(
 							nodeId = nodeId
 							hostname = hostname
 							nodeType = nodeType
+							instance = instance
 							connected = connected
+							version = version
+							rev = rev
+							username = username
 						),
 						[...]
 					)			
@@ -489,6 +494,8 @@ s->c:	json(
 							description = description
 							lastStateUpdated = lastStateUpdated
 							state = state (0 or 1)
+							remoteSensorId = (id used by the client
+								for this sensor)
 						),
 						dict(
 							nodeId = nodeId
@@ -502,6 +509,8 @@ s->c:	json(
 							description = description
 							lastStateUpdated = lastStateUpdated
 							state = state (0 or 1)
+							remoteSensorId = (id used by the client
+								for this sensor)
 						),
 						[...]
 					)
@@ -528,6 +537,8 @@ s->c:	json(
 								alertLevel2,
 								[...]
 							)
+							remoteAlertId = (id used by the client
+								for this alert)
 						),
 						dict(
 							nodeId = nodeId
@@ -538,6 +549,8 @@ s->c:	json(
 								alertLevel2,
 								[...]
 							)
+							remoteAlertId = (id used by the client
+								for this alert)
 						),
 						[...]
 					)
