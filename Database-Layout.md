@@ -221,6 +221,7 @@ Used for each sensor watched by a client.
 table **sensors**
 * id
 * nodeId (id to the entry in the _nodes_ table)
+* remoteSensorId (id used by the client for this sensor)
 * description
 * state (0 = normal, 1 = triggered)
 * lastStateUpdated (unix timestamp)
@@ -271,6 +272,7 @@ Used for each alert that is managed by a client.
 table **alerts**
 * id
 * nodeId (id to the entry in the _nodes_ table)
+* remoteAlertId (id used by the client for this alert)
 * description
 
 
@@ -476,11 +478,13 @@ table **eventsChangeNode**
 * oldInstance (i.e., alertClientDbus or sensorClientFIFO)
 * oldVersion
 * oldRev
+* oldUsername
 * newHostname
 * newNodeType (sensor, alert, manager)
 * newInstance (i.e., alertClientDbus or sensorClientFIFO)
 * newVersion
 * newRev
+* newUsername
 
 
 <a name="database_layout_db_manager_events_change_sensor"/>
@@ -493,8 +497,10 @@ table **eventsChangeSensor**
 * eventId (id to the entry in the _events_ table)
 * oldAlertDelay
 * oldDescription
+* oldRemoteSensorId (id used by the client for this sensor)
 * newAlertDelay
 * newDescription
+* newRemoteSensorId (id used by the client for this sensor)
 
 
 <a name="database_layout_db_manager_events_change_alert"/>
@@ -506,7 +512,9 @@ table **eventsChangeAlert**
 * id
 * eventId (id to the entry in the _events_ table)
 * oldDescription
+* oldRemoteAlertId (id used by the client for this alert)
 * newDescription
+* newRemoteAlertId (id used by the client for this alert)
 
 
 <a name="database_layout_db_manager_events_change_manager"/>
