@@ -112,7 +112,7 @@ table **sensors**
 <a name="database_layout_server_sensors_alert_levels"/>
 ## SensorsAlertLevels
 
-Used for the registered alert levels (you can think of an alert level as an category) for sensors.
+Used for the registered alert levels (you can think of an alert level as a group) for sensors.
 
 table **sensorsAlertLevels**
 * id
@@ -149,7 +149,7 @@ table **alerts**
 <a name="database_layout_server_alerts_alert_levels"/>
 ## AlertsAlertLevels
 
-Used for the registered alert levels (you can think of an alert level as an category) for registered alerts.
+Used for the registered alert levels (you can think of an alert level as a group) for registered alerts.
 
 table **alertsAlertLevels**
 * id
@@ -231,7 +231,7 @@ table **sensors**
 <a name="database_layout_db_manager_sensors_alert_levels"/>
 ## SensorsAlertLevels
 
-Used for the registered alert levels (you can think of an alert level as an category) for sensors.
+Used for the registered alert levels (you can think of an alert level as a group) for sensors.
 
 table **sensorsAlertLevels**
 * id
@@ -279,7 +279,7 @@ table **alerts**
 <a name="database_layout_db_manager_alerts_alert_levels"/>
 ## AlertsAlertLevels
 
-Used for the registered alert levels (you can think of an alert level as an category) for registered alerts.
+Used for the registered alert levels (you can think of an alert level as a group) for registered alerts.
 
 table **alertsAlertLevels**
 * id

@@ -67,7 +67,7 @@ A more detailed infrastructure overview is shown in this image:
 
 ![alertR infrastructure detail](https://github.com/sqall01/alertR/blob/master/docs/alertR_infrastructure_detail.jpg)
 
-In this image you can see that sensors and alerts have something configured which is called _alertLevel_. An _alertLevel_ can be seen as a logical group or categorization of sensors and alerts. Each _alertLevel_ is configured on the server side and all sensors and alerts on the client side are a member of at least one _alertLevel_. When a sensor triggers the client informs the server about it. Then the server looks up which _alertLevel_ belongs to this triggered sensor and notifies all alerts which also belong to this _alertLevel_.
+In this image you can see that sensors and alerts have something configured which is called _alertLevel_. An _alertLevel_ can be seen as a logical group or categorization of sensors and alerts. Each _alertLevel_ is configured on the server side and all sensors and alerts on the client side are a member of at least one _alertLevel_. When a sensor triggers, the client informs the server about it. Then the server looks up which _alertLevel_ belongs to this triggered sensor and notifies all alerts which also belong to this _alertLevel_.
 
 But let us understand the details behind _alertLevels_ with the help of the example in the image above. The server has configured two _alertLevels_.
 
