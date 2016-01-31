@@ -559,16 +559,12 @@ s->c:	json(
 							alertLevel = alertLevel
 							name = name
 							triggerAlways = triggerAlways (0 or 1)
-							smtpActivated = smtpActivated (0 or 1)
-							toAddr = toAddr
 							rulesActivated = (true or false)
 						),
 						dict(
 							alertLevel = alertLevel
 							name = name
 							triggerAlways = triggerAlways (0 or 1)
-							smtpActivated = smtpActivated (0 or 1)
-							toAddr = toAddr
 							rulesActivated = (true or false)
 						),
 						[...]
