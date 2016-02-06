@@ -303,10 +303,22 @@ c->s:	json(
 
 					dataTransfer = (true or false)
 
-					(only send/processed when dataTransfer = true)
+					# Only send/processed when dataTransfer = true.
 					data = dict(
-						message = "message string" (optional, message that for example can be displayed by notification alert clients)
+						# Optional: message that for example can be displayed
+						# by notification alert clients.
+						message = "message string" 
 					)
+
+					# Flag indicates if this sensor alert also changes
+					# the state the sensor has. For example, a timeout sensor
+					# could watch multiple hosts and has the state "triggered"
+					# when at least one host has timed out. When one host
+					# connects back and still at least one host is timed out,
+					# the sensor can issue a sensor alert for the "normal"
+					# state of the host that connected back, but the sensor
+					# can still has the state "triggered".
+					changeState = (true or false)
 				)
 			)
 		)
@@ -676,18 +688,31 @@ s->c:	json(
 					description = description
 					rulesActivated = (true or false)
 
-					(when rulesActivated = true => always set to -1)
+					# When rulesActivated = true => always set to -1
 					sensorId = sensorId 
 
-					(when rulesActivated = true => always set to 1)
+					# When rulesActivated = true => always set to 1
 					state = state (0 or 1)
 
-					dataTransfer = (true or false, always false when rulesActivated = true)
+					# When rulesActivated = true => always set to false
+					dataTransfer = (true or false)
 
-					(only send/processed when dataTransfer = true)
+					# Only send/processed when dataTransfer = true.
 					data = dict(
-						message = "message string" (optional, message that for example can be displayed by notification alert clients)
+						# Optional: message that for example can be displayed
+						# by notification alert clients.
+						message = "message string"
 					)
+
+					# Flag indicates if this sensor alert also changes
+					# the state the sensor has. For example, a timeout sensor
+					# could watch multiple hosts and has the state "triggered"
+					# when at least one host has timed out. When one host
+					# connects back and still at least one host is timed out,
+					# the sensor can issue a sensor alert for the "normal"
+					# state of the host that connected back, but the sensor
+					# can still has the state "triggered".
+					changeState = (true or false)
 				)
 			)
 		)
@@ -854,18 +879,31 @@ s->c:	json(
 					description = description
 					rulesActivated = (true or false)
 
-					(when rulesActivated = true => always set to -1)
+					# When rulesActivated = true => always set to -1
 					sensorId = sensorId 
 
-					(when rulesActivated = true => always set to 1)
+					# When rulesActivated = true => always set to 1
 					state = state (0 or 1)
 
-					dataTransfer = (true or false, always false when rulesActivated = true)
+					# When rulesActivated = true => always set to false
+					dataTransfer = (true or false)
 
-					(only send/processed when dataTransfer = true)
+					# Only send/processed when dataTransfer = true.
 					data = dict(
-						message = "message string" (optional, message that for example can be displayed by notification alert clients)
+						# Optional: message that for example can be displayed
+						# by notification alert clients.
+						message = "message string"
 					)
+
+					# Flag indicates if this sensor alert also changes
+					# the state the sensor has. For example, a timeout sensor
+					# could watch multiple hosts and has the state "triggered"
+					# when at least one host has timed out. When one host
+					# connects back and still at least one host is timed out,
+					# the sensor can issue a sensor alert for the "normal"
+					# state of the host that connected back, but the sensor
+					# can still has the state "triggered".
+					changeState = (true or false)
 				)
 			)
 		)
@@ -952,9 +990,11 @@ json(
 
 			dataTransfer = (true or false)
 
-			(only send/processed when dataTransfer = true)
+			# Only send/processed when dataTransfer = true.
 			data = dict(
-				message = "message string" (optional, message that for example can be displayed by notification alert clients)
+				# Optional: message that for example can be displayed
+				# by notification alert clients.
+				message = "message string"
 			)
 		)
 	)
