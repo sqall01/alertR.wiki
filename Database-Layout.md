@@ -132,6 +132,7 @@ table **sensorAlerts**
 * state (0 = normal, 1 = triggered)
 * timeReceived (unix timestamp)
 * dataJson (json string that represents the data that was sent by the sensor)
+* changeState (0 = false, 1 = true)
 
 
 <a name="database_layout_server_alerts"/>
