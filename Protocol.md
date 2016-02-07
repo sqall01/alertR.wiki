@@ -688,13 +688,13 @@ s->c:	json(
 					description = description
 					rulesActivated = (true or false)
 
-					# When rulesActivated = true => always set to -1
+					# If rulesActivated = true => always set to -1
 					sensorId = sensorId 
 
-					# When rulesActivated = true => always set to 1
+					# If rulesActivated = true => always set to 1
 					state = state (0 or 1)
 
-					# When rulesActivated = true => always set to false
+					# If rulesActivated = true => always set to false
 					dataTransfer = (true or false)
 
 					# Only send/processed when dataTransfer = true.
@@ -712,6 +712,7 @@ s->c:	json(
 					# the sensor can issue a sensor alert for the "normal"
 					# state of the host that connected back, but the sensor
 					# can still has the state "triggered".
+					# When rulesActivated = true => always set to false
 					changeState = (true or false)
 				)
 			)
@@ -879,13 +880,13 @@ s->c:	json(
 					description = description
 					rulesActivated = (true or false)
 
-					# When rulesActivated = true => always set to -1
+					# If rulesActivated = true => always set to -1
 					sensorId = sensorId 
 
-					# When rulesActivated = true => always set to 1
+					# If rulesActivated = true => always set to 1
 					state = state (0 or 1)
 
-					# When rulesActivated = true => always set to false
+					# If rulesActivated = true => always set to false
 					dataTransfer = (true or false)
 
 					# Only send/processed when dataTransfer = true.
