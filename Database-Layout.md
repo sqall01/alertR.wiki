@@ -92,6 +92,7 @@ table **nodes**
 * connected (0 = no, 1 = yes)
 * version
 * rev
+* persistent (0 = no, 1 = yes)
 
 
 <a name="database_layout_server_sensors"/>

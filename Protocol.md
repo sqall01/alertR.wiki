@@ -100,7 +100,7 @@ s->c:	json(
 <a name="protocol_schematics_ping"/>
 ### Ping Request
 
-A client Ping request that is sent by the server.
+A client Ping request that is sent to the server.
 
 ```python
 c->s:	json(
@@ -168,6 +168,12 @@ c->s:	json(
 					hostname = hostname
 					nodeType = "sensor"
 					instance = <instance name, i.e. sensorClientPing>
+
+					# Flag indicates if this client has constantly a connection
+					# to the server or is allowed to go offline
+					# (NOTE: sensor clients are always considered "persistent")
+					persistent = (true or false)
+
 					sensors = list(
 						dict(
 							clientSensorId = clientSensorId
@@ -406,6 +412,12 @@ c->s:	json(
 					hostname = hostname
 					nodeType = "manager"
 					instance = <instance name, i.e. managerClientConsole>
+
+					# Flag indicates if this client has constantly a connection
+					# to the server or is allowed to go offline
+					# (NOTE: sensor clients are always considered "persistent")
+					persistent = (true or false)
+
 					manager = dict(
 						description = description
 					)
@@ -480,6 +492,7 @@ s->c:	json(
 							version = version
 							rev = rev
 							username = username
+							persistent = (true or false)
 						),
 						dict(
 							nodeId = nodeId
@@ -490,6 +503,7 @@ s->c:	json(
 							version = version
 							rev = rev
 							username = username
+							persistent = (true or false)
 						),
 						[...]
 					)			
@@ -803,6 +817,12 @@ c->s:	json(
 					hostname = hostname
 					nodeType = "alert"
 					instance = <instance name, i.e. alertClientDbus>
+
+					# Flag indicates if this client has constantly a connection
+					# to the server or is allowed to go offline
+					# (NOTE: sensor clients are always considered "persistent")
+					persistent = (true or false)
+
 					alerts = list(
 						dict(
 							clientAlertId = clientAlertId
