@@ -172,7 +172,7 @@ c->s:	json(
 					# Flag indicates if this client has constantly a connection
 					# to the server or is allowed to go offline
 					# (NOTE: sensor clients are always considered "persistent")
-					persistent = (true or false)
+					persistent = (0 or 1)
 
 					sensors = list(
 						dict(
@@ -416,7 +416,7 @@ c->s:	json(
 					# Flag indicates if this client has constantly a connection
 					# to the server or is allowed to go offline
 					# (NOTE: sensor clients are always considered "persistent")
-					persistent = (true or false)
+					persistent = (0 or 1)
 
 					manager = dict(
 						description = description
@@ -492,7 +492,7 @@ s->c:	json(
 							version = version
 							rev = rev
 							username = username
-							persistent = (true or false)
+							persistent = (0 or 1)
 						),
 						dict(
 							nodeId = nodeId
@@ -503,7 +503,7 @@ s->c:	json(
 							version = version
 							rev = rev
 							username = username
-							persistent = (true or false)
+							persistent = (0 or 1)
 						),
 						[...]
 					)			
@@ -821,7 +821,7 @@ c->s:	json(
 					# Flag indicates if this client has constantly a connection
 					# to the server or is allowed to go offline
 					# (NOTE: sensor clients are always considered "persistent")
-					persistent = (true or false)
+					persistent = (0 or 1)
 
 					alerts = list(
 						dict(
