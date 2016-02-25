@@ -1,17 +1,14 @@
-Installation
-======
+# Installation
 
 In this document the installation process of an alertR instance is described.
 
 
 <a name="installing_alertr"/>
-Installing alertR
-======
+# Installing alertR
 
 
 <a name="installing_alertr_install"/>
-How to install an alertR instance?
-------
+## How to install an alertR instance?
 
 Since version 0.225, alertR brings its own installation script. It can be used to download an arbitrary alertR instance from this repository. The whole installation process is divided into five steps:
 

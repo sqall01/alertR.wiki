@@ -1,12 +1,10 @@
-Example Configuration
-======
+# Example Configuration
 
 In this document, we give a simple basic configuration example of the alertR server and some components. You can use it to configure alertR at your home (or wherever you want to use it).
 
 
-Table of Contents
-======
-[Basic Example Configuration](#example_configuration_basic)  
+# Table of Contents
+[Basic Example Configuration](#example_configuration_basic)
 * [alertR Server](#alertr_server)
 * [alertR Sensor Client Ping](#alertr_sensor_client_ping)
 * [alertR Sensor Client Raspberry Pi](#alertr_sensor_client_raspberry_pi)
@@ -20,8 +18,7 @@ Table of Contents
 
 
 <a name="example_configuration_basic"/>
-Basic Example Configuration
-======
+# Basic Example Configuration
 
 In this basic configuration example we only use a simple self-generated certificate for the server. No self-generated CA or signing is needed. The clients are configured to not offer a certificate for there authentication. This is a simple configuration that can be used in a home environment which is not reachable from the Internet.
 
@@ -32,8 +29,7 @@ The example is written for version 0.300.
 
 
 <a name="alertr_server"/>
-alertR Server
-------
+## alertR Server
 
 In this example we use the MySQL database as storage backend for the alertR server.
 
@@ -376,7 +372,7 @@ root@raspberrypi:/home/pi/server/config# vim config.xml
 				<rule
 					order="0"
 					maxTimeAfterPrev="0.0"
-					minTimeAfterPrev="0.0" 
+					minTimeAfterPrev="0.0"
 					counterActivated="False"
 					counterLimit="0"
 					counterWaitTime="0" >
@@ -391,7 +387,7 @@ root@raspberrypi:/home/pi/server/config# vim config.xml
 				<rule
 					order="1"
 					maxTimeAfterPrev="5.0"
-					minTimeAfterPrev="0.0" 
+					minTimeAfterPrev="0.0"
 					counterActivated="False"
 					counterLimit="0"
 					counterWaitTime="0" >
@@ -406,7 +402,7 @@ root@raspberrypi:/home/pi/server/config# vim config.xml
 				<rule
 					order="2"
 					maxTimeAfterPrev="5.0"
-					minTimeAfterPrev="0.0" 
+					minTimeAfterPrev="0.0"
 					counterActivated="False"
 					counterLimit="0"
 					counterWaitTime="0" >
@@ -443,7 +439,7 @@ root@raspberrypi:/home/pi/server/config# vim config.xml
 				<rule
 					order="3"
 					maxTimeAfterPrev="5.0"
-					minTimeAfterPrev="0.0" 
+					minTimeAfterPrev="0.0"
 					counterActivated="True"
 					counterLimit="1"
 					counterWaitTime="79200" >
@@ -488,8 +484,7 @@ root@raspberrypi:/home/pi/server/config# vim config.xml
 
 
 <a name="alertr_sensor_client_ping"/>
-alertR Sensor Client Ping
-------
+## alertR Sensor Client Ping
 
 ```bash
 #################### installation ####################
@@ -759,8 +754,7 @@ root@raspberrypi:/home/someUser/sensorClientPing/config# vim config.xml
 
 
 <a name="alertr_sensor_client_raspberry_pi"/>
-alertR Sensor Client Raspberry Pi
-------
+## alertR Sensor Client Raspberry Pi
 
 ```bash
 #################### installation ####################
@@ -1107,8 +1101,7 @@ root@raspberrypi:/home/someUser/sensorClientRaspberryPi/config# vim config.xml
 
 
 <a name="alertr_alert_client_dbus"/>
-alertR Alert Client D-Bus
-------
+## alertR Alert Client D-Bus
 
 ```bash
 #################### installation ####################
@@ -1251,8 +1244,7 @@ sqall@pc:/home/sqall/alertrdbus/config# vim config.xml
 
 
 <a name="alertr_alert_client_raspberry_pi"/>
-alertR Alert Client Raspberry Pi
-------
+## alertR Alert Client Raspberry Pi
 
 ```bash
 #################### installation ####################
@@ -1392,8 +1384,7 @@ root@raspberrypi:/home/pi/alertClientRaspberryPi/config# vim config.xml
 
 
 <a name="alertr_manager_client_database" />
-alertR Manger Client Database
-------
+## alertR Manger Client Database
 
 ```bash
 #################### installation ####################
@@ -1517,7 +1508,7 @@ sqall@webserver:~/alertR/alertRmanagerDatabase/config$ vim config.xml
 		<general
 			description="database manager" />
 
-		<storage 
+		<storage
 			method="mysql"
 			server="127.0.0.1"
 			port="3306"
@@ -1543,8 +1534,7 @@ sqall@webserver:~/alertR/alertRmanagerDatabase/config$ vim config.xml
 
 
 <a name="alertr_web_mobile_manager"/>
-alertR Web Mobile Manager
-------
+## alertR Web Mobile Manager
 
 In this example we use Apache as webserver. We assume that you already installed/configured the alertR Manager Client Database (an example for the configuration of the manager client mobile can be found [here](#alertr_manager_client_database).) Also, the webserver is installed on the same host as the database manager to have a direct access to the local UNIX socket server of the database manager.
 
@@ -1601,8 +1591,7 @@ Re-type new password: <SECRET>
 
 
 <a name="alertr_manager_client_keypad"/>
-alertR Manager Client Keypad
-------
+## alertR Manager Client Keypad
 
 In this example, we used this monitor:
 
@@ -1762,8 +1751,7 @@ With this configuration the keypad manager will be started automatically on tty1
 
 
 <a name="alertr_alert_client_xbmc"/>
-alertR Alert Client XBMC
-------
+## alertR Alert Client XBMC
 
 ```bash
 #################### installation ####################
@@ -1920,8 +1908,7 @@ someUser@xbmc:~/alertClientXBMC/config# vim config.xml
 
 
 <a name="alertr_sensor_client_fifo"/>
-alertR Sensor Client FIFO
-------
+## alertR Sensor Client FIFO
 
 In this example the FIFO sensor is used to trigger an alert every time an incoming call is recognized by an asterisk server. If for example the "alertR Alert Client Dbus" or the "alertR Alert Client XBMC" handles the triggered alerts, the number of the incoming call is also displayed.
 

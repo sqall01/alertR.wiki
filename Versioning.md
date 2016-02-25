@@ -1,5 +1,4 @@
-Versioning
-======
+# Versioning
 
 Since version 0.225, the version string is compounded like the following: "x.xyy-z".
 

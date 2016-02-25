@@ -1,22 +1,19 @@
-Infrastructure
-======
+# Infrastructure
 
 In this document I give a simple overview about the alertR infrastructure.
 
 
-Table of Contents
-======
-[Infrastructure - Basics](#infrastructure_basics) 
-* [sensor](#infrastructure_basics_sensor) 
-* [alert](#infrastructure_basics_alert) 
-* [manager](#infrastructure_basics_manager) 
+# Table of Contents
+[Infrastructure - Basics](#infrastructure_basics)
+* [sensor](#infrastructure_basics_sensor)
+* [alert](#infrastructure_basics_alert)
+* [manager](#infrastructure_basics_manager)
 
-[Infrastructure - Details](#infrastructure_details) 
+[Infrastructure - Details](#infrastructure_details)
 
 
 <a name="infrastructure_basics"/>
-Infrastructure - Basics
-======
+# Infrastructure - Basics
 
 alertR uses a client/server based infrastructure. The server contains all the logic and is informed by the clients of the state of the sensors. When a sensor is triggered, the server decides what to do next.
 
@@ -31,10 +28,9 @@ At the moment there are 3 types of clients in a general alertR infrastructure:
 
 
 <a name="infrastructure_basics_sensor"/>
-sensor
-------
+## sensor
 
-The _sensor_ client is a client that manages one or more sensors. The sensor can be anything from a Raspberry Pi GPIO pin to a command that is executed and its result is checked. It does not matter. Important for alertR is that the sensor can be abstracted to either be a 1 (triggered) or a 0 (not triggered). When the sensor can be put into these states, it can be used by alertR (for example an incoming phone call which can be triggered via an Asterisk server). 
+The _sensor_ client is a client that manages one or more sensors. The sensor can be anything from a Raspberry Pi GPIO pin to a command that is executed and its result is checked. It does not matter. Important for alertR is that the sensor can be abstracted to either be a 1 (triggered) or a 0 (not triggered). When the sensor can be put into these states, it can be used by alertR (for example an incoming phone call which can be triggered via an Asterisk server).
 
 To keep the server as simple as possible the _sensor_ client has to decide if the sensor has triggered or not. This means that the server only gets the information about a triggered/not triggered sensor and not the details about the sensor state like temperature values or what ever the sensor observes.
 
@@ -42,8 +38,7 @@ The image above shows some examples for what a sensor can be. For example it can
 
 
 <a name="infrastructure_basics_alert"/>
-alert
-------
+## alert
 
 The _alert_ client is a client that gets informed by the server if a sensor has triggered and an alarm should be raised. It can be seen as the "executer" of alertR. The client can have one or more alerts that it can activate. An alert can be anything from a Raspberry Pi GPIO which is set to high and turns on a siren to making a call via an Asterisk server.
 
@@ -51,8 +46,7 @@ In the image above there are some examples for alerts. A D-Bus notification can 
 
 
 <a name="infrastructure_basics_manager"/>
-manager
-------
+## manager
 
 The _manager_ client is a client that gets informed about the state of the alertR system. It is used to give an overview about the current state of the alerting system and all its sensors. Also the client is used to switch the activation state the alerting system.
 
@@ -60,8 +54,7 @@ Again the image above shows some examples for a _manager_ client. A web access p
 
 
 <a name="infrastructure_details"/>
-Infrastructure - Details
-======
+# Infrastructure - Details
 
 A more detailed infrastructure overview is shown in this image:
 
