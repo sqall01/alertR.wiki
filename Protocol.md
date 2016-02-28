@@ -69,7 +69,13 @@ A client initializes communication to the server (all clients).
 c->s:	json(
 			dict(
 				clientTime = <unixtimestamp of client localtime>
-				message = "authentication"
+
+				# Size refers to the next message send by the initator
+				# to the receiver (in this case the registration
+				# "c->s" message).
+				size = <size of message in Bytes>
+
+				message = "initialization"
 				payload = dict(
 					type = "request"
 					version = x.y
@@ -82,7 +88,7 @@ c->s:	json(
 s->c:	json(
 			dict(
 				serverTime = <unixtimestamp of server localtime>
-				message = "authentication"
+				message = "initialization"
 				payload = dict(
 					type = "response"
 					result = "ok"
@@ -106,6 +112,11 @@ A client Ping request that is sent to the server.
 c->s:	json(
 			dict(
 				clientTime = <unixtimestamp of client localtime>
+
+				# Size refers to the next message send by the initator
+				# to the receiver (in this case the next "c->s" message).
+				size = <size of message in Bytes>
+
 				message = "ping"
 				payload = dict(
 					type = "rts"
@@ -162,7 +173,7 @@ The client initializes the communication to the server.
 c->s:	json(
 			dict(
 				clientTime = <unixtimestamp of client localtime>
-				message = "registration"
+				message = "initialization"
 				payload = dict(
 					type = "request"
 					hostname = hostname
@@ -203,7 +214,7 @@ c->s:	json(
 s->c:	json(
 			dict(
 				serverTime = <unixtimestamp of server localtime>
-				message = "registration"
+				message = "initialization"
 				payload = dict(
 					type = "response"
 					result = "ok"
@@ -222,6 +233,11 @@ The client sends a complete sensor status update.
 c->s:	json(
 			dict(
 				clientTime = <unixtimestamp of client localtime>
+
+				# Size refers to the next message send by the initator
+				# to the receiver (in this case the next "c->s" message).
+				size = <size of message in Bytes>
+
 				message = "status"
 				payload = dict(
 					type = "rts"
@@ -281,6 +297,11 @@ The client sends the notification to the server that a sensor alert has been tri
 c->s:	json(
 			dict(
 				clientTime = <unixtimestamp of client localtime>
+
+				# Size refers to the next message send by the initator
+				# to the receiver (in this case the next "c->s" message).
+				size = <size of message in Bytes>
+
 				message = "sensoralert"
 				payload = dict(
 					type = "rts"
@@ -350,6 +371,11 @@ The client sends the notification to the server that the state of a sensor has c
 c->s:	json(
 			dict(
 				clientTime = <unixtimestamp of client localtime>
+
+				# Size refers to the next message send by the initator
+				# to the receiver (in this case the next "c->s" message).
+				size = <size of message in Bytes>
+
 				message = "statechange"
 				payload = dict(
 					type = "rts"
@@ -406,7 +432,7 @@ s->c:	json(
 c->s:	json(
 			dict(
 				clientTime = <unixtimestamp of client localtime>
-				message = "registration"
+				message = "initialization"
 				payload = dict(
 					type = "request"
 					hostname = hostname
@@ -427,7 +453,7 @@ c->s:	json(
 s->c:	json(
 			dict(
 				serverTime = <unixtimestamp of server localtime>
-				message = "registration"
+				message = "initialization"
 				payload = dict(
 					type = "response"
 					result = "ok"
@@ -448,6 +474,11 @@ A complete alert system state update is sent from the server to the client.
 s->c:	json(
 			dict(
 				serverTime = <unixtimestamp of server localtime>
+
+				# Size refers to the next message send by the initator
+				# to the receiver (in this case the next "s->c" message).
+				size = <size of message in Bytes>
+
 				message = "status"
 				payload = dict(
 					type = "rts"
@@ -620,6 +651,11 @@ The client sends an option change to the server.
 c->s:	json(
 			dict(
 				clientTime = <unixtimestamp of client localtime>
+
+				# Size refers to the next message send by the initator
+				# to the receiver (in this case the next "c->s" message).
+				size = <size of message in Bytes>
+
 				message = "option"
 				payload = dict(
 					type = "rts"
@@ -671,6 +707,11 @@ The server sends the notification to the client that a sensor alert has been tri
 s->c:	json(
 			dict(
 				serverTime = <unixtimestamp of server localtime>
+
+				# Size refers to the next message send by the initator
+				# to the receiver (in this case the next "s->c" message).
+				size = <size of message in Bytes>
+
 				message = "sensoralert"
 				payload = dict(
 					type = "rts"
@@ -753,6 +794,11 @@ The server sends the notification to the client that the state of a sensor has c
 s->c:	json(
 			dict(
 				serverTime = <unixtimestamp of server localtime>
+
+				# Size refers to the next message send by the initator
+				# to the receiver (in this case the next "s->c" message).
+				size = <size of message in Bytes>
+
 				message = "statechange"
 				payload = dict(
 					type = "rts"
@@ -811,7 +857,7 @@ The client initializes the communication to the server.
 c->s:	json(
 			dict(
 				clientTime = <unixtimestamp of client localtime>
-				message = "registration"
+				message = "initialization"
 				payload = dict(
 					type = "request"
 					hostname = hostname
@@ -850,7 +896,7 @@ c->s:	json(
 s->c:	json(
 			dict(
 				serverTime = <unixtimestamp of server localtime>
-				message = "registration"
+				message = "initialization"
 				payload = dict(
 					type = "response"
 					result = "ok"
@@ -869,6 +915,11 @@ The server sends the notification to the client that a sensor alert has been tri
 s->c:	json(
 			dict(
 				serverTime = <unixtimestamp of server localtime>
+
+				# Size refers to the next message send by the initator
+				# to the receiver (in this case the next "s->c" message).
+				size = <size of message in Bytes>
+
 				message = "sensoralert"
 				payload = dict(
 					type = "rts"
@@ -950,6 +1001,11 @@ The server sends to the client that all sensor alerts were deactivated.
 s->c:	json(
 			dict(
 				serverTime = <unixtimestamp of server localtime>
+
+				# Size refers to the next message send by the initator
+				# to the receiver (in this case the next "s->c" message).
+				size = <size of message in Bytes>
+				
 				message = "sensoralertsoff"
 				payload = dict(
 					type = "rts"
