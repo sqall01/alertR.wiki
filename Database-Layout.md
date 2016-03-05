@@ -11,6 +11,8 @@ In this document the database layout is shown for version 0.300.
 * [Nodes](#database_layout_server_nodes) 
 * [Sensors](#database_layout_server_sensors)
 * [SensorsAlertLevels](#database_layout_server_sensors_alert_levels)
+* [SensorsDataInt](#database_layout_server_sensors_data_int)
+* [SensorsDataFloat](#database_layout_server_sensors_data_float)
 * [SensorAlerts](#database_layout_server_sensor_alerts) 
 * [Alerts](#database_layout_server_alerts) 
 * [AlertsAlertLevels](#database_layout_server_alerts_alert_levels) 
@@ -108,6 +110,7 @@ table **sensors**
 * state (0 = normal, 1 = triggered)
 * lastStateUpdated (unix timestamp)
 * alertDelay
+* dataType (gives the type of data the sensor holds and consequentially where to find it: 0 = none, 1 = int, 2 = float)
 
 
 <a name="database_layout_server_sensors_alert_levels"/>
@@ -119,6 +122,28 @@ table **sensorsAlertLevels**
 * id
 * sensorId (id to the entry in the _sensors_ table)
 * alertLevel
+
+
+<a name="database_layout_server_sensors_data_int"/>
+## SensorsDataInt
+
+Used to store the integer data of the corresponding sensor.
+
+table **sensorsDataInt**
+* id
+* sensorId (id to the entry in the _sensors_ table, unique)
+* data
+
+
+<a name="database_layout_server_sensors_data_float"/>
+## SensorsDataFloat
+
+Used to store the floating point data of the corresponding sensor.
+
+table **sensorsDataFloat**
+* id
+* sensorId (id to the entry in the _sensors_ table, unique)
+* data
 
 
 <a name="database_layout_server_sensor_alerts"/>
