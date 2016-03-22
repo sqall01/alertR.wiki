@@ -5,22 +5,22 @@ In this document the protocol schematics for version 0.400 are shown.
 
 # Table of Contents
 
-[Protocol Schematics: alertR System](#protocol_schematics_alertr) 
+[Protocol Schematics: alertR System](#protocol_schematics_alertr)
 * [Client: All (General)](#protocol_schematics_all)
  * [Error Response](#protocol_schematics_all_error)
  * [Communication Initialization (First Part)](#protocol_schematics_all_init)
  * [Ping Request](#protocol_schematics_ping)
-* [Client: Sensor](#protocol_schematics_sensor) 
+* [Client: Sensor](#protocol_schematics_sensor)
  * [Communication Initialization (Second Part)](#protocol_schematics_sensor_init)
  * [Sensor Status Update](#protocol_schematics_sensor_update)
  * [Sensor Alert Triggered](#protocol_schematics_sensor_sensoralert)
  * [State Change Of Sensor](#protocol_schematics_sensor_statechange)
 * [Client: Manager](#protocol_schematics_manager)
- * [Communication Initialization (Second Part)](#protocol_schematics_manager_init) 
- * [Alert System State Update](#protocol_schematics_manager_update) 
- * [Option Change](#protocol_schematics_manager_option) 
+ * [Communication Initialization (Second Part)](#protocol_schematics_manager_init)
+ * [Alert System State Update](#protocol_schematics_manager_update)
+ * [Option Change](#protocol_schematics_manager_option)
  * [Sensor Alert Triggered](#protocol_schematics_manager_sensoralert)
- * [State Change Of Sensor](#protocol_schematics_manager_statechange) 
+ * [State Change Of Sensor](#protocol_schematics_manager_statechange)
 * [Client: Alert](#protocol_schematics_alert)
  * [Communication Initialization (Second Part)](#protocol_schematics_alert_init)
  * [Sensor Alert Triggered](#protocol_schematics_alert_sensoralert)
@@ -99,7 +99,7 @@ s->c:	json(
 		)
 
 # second registration
-# for the details of the registration part of the communication look in the section of each client 
+# for the details of the registration part of the communication look in the section of each client
 ```
 
 
@@ -195,6 +195,12 @@ c->s:	json(
 								[...]
 							)
 							description = description
+							state = state (0 or 1)
+
+							# Gives the type of the carried data.
+							# If type is "none", data field is not set.
+							dataType = (0 = none, 1 = int, 2 = float)
+							data = <int/float> (not processed if type "none")
 						),
 						dict(
 							clientSensorId = clientSensorId
@@ -205,6 +211,12 @@ c->s:	json(
 								[...]
 							)
 							description = description
+							state = state (0 or 1)
+
+							# Gives the type of the carried data.
+							# If type is "none", data field is not set.
+							dataType = (0 = none, 1 = int, 2 = float)
+							data = <int/float> (not processed if type "none")
 						),
 						[...]
 					)
@@ -265,10 +277,20 @@ c->s:	json(
 						dict(
 							clientSensorId = clientSensorId
 							state = state (0 or 1)
+
+							# Gives the type of the carried data.
+							# If type is "none", data field is not set.
+							dataType = (0 = none, 1 = int, 2 = float)
+							data = <int/float> (not processed if type "none")
 						),
 						dict(
 							clientSensorId = clientSensorId
 							state = state (0 or 1)
+
+							# Gives the type of the carried data.
+							# If type is "none", data field is not set.
+							dataType = (0 = none, 1 = int, 2 = float)
+							data = <int/float> (not processed if type "none")
 						),
 						[...]
 					)
@@ -328,13 +350,13 @@ c->s:	json(
 					clientSensorId = clientSensorId
 					state = state (0 or 1)
 
-					dataTransfer = (true or false)
+					hasOptionalData = (true or false)
 
-					# Only send/processed when dataTransfer = true.
-					data = dict(
+					# Only send/processed when hasOptionalData = true.
+					optionalData = dict(
 						# Optional: message that for example can be displayed
 						# by notification alert clients.
-						message = "message string" 
+						message = "message string"
 					)
 
 					# Flag indicates if this sensor alert also changes
@@ -401,6 +423,11 @@ c->s:	json(
 					type = "request"
 					clientSensorId = clientSensorId
 					state = state (0 or 1)
+
+					# Gives the type of the carried data.
+					# If type is "none", data field is not set.
+					dataType = (0 = none, 1 = int, 2 = float)
+					data = <int/float> (not processed if type "none")
 				)
 			)
 		)
@@ -537,7 +564,7 @@ s->c:	json(
 							persistent = (0 or 1)
 						),
 						[...]
-					)			
+					)
 					sensors = list(
 						dict(
 							nodeId = nodeId
@@ -553,6 +580,11 @@ s->c:	json(
 							state = state (0 or 1)
 							remoteSensorId = (id used by the client
 								for this sensor)
+
+							# Gives the type of the carried data.
+							# If type is "none", data field is not set.
+							dataType = (0 = none, 1 = int, 2 = float)
+							data = <int/float> (not processed if type "none")
 						),
 						dict(
 							nodeId = nodeId
@@ -568,6 +600,11 @@ s->c:	json(
 							state = state (0 or 1)
 							remoteSensorId = (id used by the client
 								for this sensor)
+
+							# Gives the type of the carried data.
+							# If type is "none", data field is not set.
+							dataType = (0 = none, 1 = int, 2 = float)
+							data = <int/float> (not processed if type "none")
 						),
 						[...]
 					)
@@ -744,16 +781,16 @@ s->c:	json(
 					rulesActivated = (true or false)
 
 					# If rulesActivated = true => always set to -1
-					sensorId = sensorId 
+					sensorId = sensorId
 
 					# If rulesActivated = true => always set to 1
 					state = state (0 or 1)
 
 					# If rulesActivated = true => always set to false
-					dataTransfer = (true or false)
+					hasOptionalData = (true or false)
 
-					# Only send/processed when dataTransfer = true.
-					data = dict(
+					# Only send/processed when hasOptionalData = true.
+					optionalData = dict(
 						# Optional: message that for example can be displayed
 						# by notification alert clients.
 						message = "message string"
@@ -824,6 +861,11 @@ s->c:	json(
 					type = "request"
 					sensorId = sensorId
 					state = state (0 or 1)
+
+					# Gives the type of the carried data.
+					# If type is "none", data field is not set.
+					dataType = (0 = none, 1 = int, 2 = float)
+					data = <int/float> (not processed if type "none")
 				)
 			)
 		)
@@ -952,16 +994,16 @@ s->c:	json(
 					rulesActivated = (true or false)
 
 					# If rulesActivated = true => always set to -1
-					sensorId = sensorId 
+					sensorId = sensorId
 
 					# If rulesActivated = true => always set to 1
 					state = state (0 or 1)
 
 					# If rulesActivated = true => always set to false
-					dataTransfer = (true or false)
+					hasOptionalData = (true or false)
 
-					# Only send/processed when dataTransfer = true.
-					data = dict(
+					# Only send/processed when hasOptionalData = true.
+					optionalData = dict(
 						# Optional: message that for example can be displayed
 						# by notification alert clients.
 						message = "message string"
@@ -1005,7 +1047,7 @@ s->c:	json(
 				# Size refers to the next message send by the initator
 				# to the receiver (in this case the next "s->c" message).
 				size = <size of message in Bytes>
-				
+
 				message = "sensoralertsoff"
 				payload = dict(
 					type = "rts"
@@ -1065,10 +1107,10 @@ json(
 		payload = dict(
 			state = state (0 or 1)
 
-			dataTransfer = (true or false)
+			hasOptionalData = (true or false)
 
-			# Only send/processed when dataTransfer = true.
-			data = dict(
+			# Only send/processed when hasOptionalData = true.
+			optionalData = dict(
 				# Optional: message that for example can be displayed
 				# by notification alert clients.
 				message = "message string"
@@ -1083,7 +1125,7 @@ example on a bash shell (sets state of the sensor to 1):
 
 ```bash
 
-sqall@pc:~/alertR/sensorClientFIFO$ echo '{"message": "statechange", "payload": {"state": 1, "dataTransfer": true, "data": {"message": "test"}}}' > sensor0fifo
+sqall@pc:~/alertR/sensorClientFIFO$ echo '{"message": "statechange", "payload": {"state": 1, "hasOptionalData": true, "optionalData": {"message": "test"}}}' > sensor0fifo
 
 ```
 
