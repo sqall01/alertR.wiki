@@ -157,7 +157,7 @@ table **sensorAlerts**
 * sensorId (id to the entry in the _sensors_ table)
 * state (0 = normal, 1 = triggered)
 * timeReceived (unix timestamp)
-* dataJson (json string that represents the data that was sent by the sensor)
+* dataJson (json string that represents the optional data that was sent by the sensor during an alert)
 * changeState (0 = false, 1 = true)
 
 
@@ -277,7 +277,7 @@ table **sensorAlerts**
 * state (0 = normal, 1 = triggered)
 * description
 * timeReceived (unix timestamp)
-* dataJson (json string that represents the data that was sent by the sensor)
+* dataJson (json string that represents the optional data that was sent by the sensor during an alert)
 
 
 <a name="database_layout_db_manager_sensor_alerts_alert_levels"/>
