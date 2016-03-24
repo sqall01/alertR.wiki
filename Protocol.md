@@ -359,6 +359,21 @@ c->s:	json(
 						message = "message string"
 					)
 
+					# Gives the type of the carried data.
+					# If type is "none", data field is not set.
+					dataType = (0 = none, 1 = int, 2 = float)
+					data = <int/float> (not processed if type "none")
+
+					# Flag indicates if this sensor alert also holds
+					# the data the sensor has. For example, the data send
+					# with this alarm message could be the data that triggered
+					# the alarm, but not necessarily the data the sensor
+					# currently holds. Therefore, this flag indicates
+					# if the data contained by this message is also the
+					# current data of the sensor and can be used for example
+					# to update the data the sensor has.
+					hasCurrentData = (true or false)
+
 					# Flag indicates if this sensor alert also changes
 					# the state the sensor has. For example, a timeout sensor
 					# could watch multiple hosts and has the state "triggered"
