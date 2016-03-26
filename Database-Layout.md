@@ -13,7 +13,9 @@ In this document the database layout is shown for version 0.300.
 * [SensorsAlertLevels](#database_layout_server_sensors_alert_levels)
 * [SensorsDataInt](#database_layout_server_sensors_data_int)
 * [SensorsDataFloat](#database_layout_server_sensors_data_float)
-* [SensorAlerts](#database_layout_server_sensor_alerts) 
+* [SensorAlerts](#database_layout_server_sensor_alerts)
+* [SensorAlertsDataInt](#database_layout_server_sensor_alerts_data_int)
+* [SensorAlertsDataFloat](#database_layout_server_sensor_alerts_data_float)
 * [Alerts](#database_layout_server_alerts) 
 * [AlertsAlertLevels](#database_layout_server_alerts_alert_levels) 
 * [Managers](#database_layout_server_managers)
@@ -159,6 +161,30 @@ table **sensorAlerts**
 * timeReceived (unix timestamp)
 * dataJson (json string that represents the optional data that was sent by the sensor during an alert)
 * changeState (0 = false, 1 = true)
+* hasLatestData (0 = false, 1 = true)
+* dataType (gives the type of data the sensor alert holds and consequentially where to find it: 0 = none, 1 = int, 2 = float)
+
+
+<a name="database_layout_server_sensor_alerts_data_int"/>
+## SensorAlertsDataInt
+
+Used to store the integer data of the corresponding sensor alert.
+
+table **sensorAlertsDataInt**
+* id
+* sensorAlertId (id to the entry in the _sensorAlerts_ table, unique)
+* data
+
+
+<a name="database_layout_server_sensor_alerts_data_float"/>
+## SensorAlertsDataFloat
+
+Used to store the floating point data of the corresponding sensor alert.
+
+table **sensorAlertsDataFloat**
+* id
+* sensorAlertId (id to the entry in the _sensorAlerts_ table, unique)
+* data
 
 
 <a name="database_layout_server_alerts"/>
