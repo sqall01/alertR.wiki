@@ -372,7 +372,7 @@ c->s:	json(
 					# if the data contained by this message is also the
 					# current data of the sensor and can be used for example
 					# to update the data the sensor has.
-					hasCurrentData = (true or false)
+					hasLatestData = (true or false)
 
 					# Flag indicates if this sensor alert also changes
 					# the state the sensor has. For example, a timeout sensor
