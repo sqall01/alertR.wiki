@@ -795,13 +795,13 @@ s->c:	json(
 					description = description
 					rulesActivated = (true or false)
 
-					# If rulesActivated = true => always set to -1
+					# If rulesActivated = true => always set to -1.
 					sensorId = sensorId
 
-					# If rulesActivated = true => always set to 1
+					# If rulesActivated = true => always set to 1.
 					state = state (0 or 1)
 
-					# If rulesActivated = true => always set to false
+					# If rulesActivated = true => always set to false.
 					hasOptionalData = (true or false)
 
 					# Only send/processed when hasOptionalData = true.
@@ -811,6 +811,23 @@ s->c:	json(
 						message = "message string"
 					)
 
+					# Gives the type of the carried data.
+					# If type is "none", data field is not set.
+					# When rulesActivated = true => always set to "none".
+					dataType = (0 = none, 1 = int, 2 = float)
+					data = <int/float> (not processed if type "none")
+
+					# Flag indicates if this sensor alert also holds
+					# the data the sensor has. For example, the data send
+					# with this alarm message could be the data that triggered
+					# the alarm, but not necessarily the data the sensor
+					# currently holds. Therefore, this flag indicates
+					# if the data contained by this message is also the
+					# current data of the sensor and can be used for example
+					# to update the data the sensor has.
+					# When rulesActivated = true => always set to false.
+					hasLatestData = (true or false)
+
 					# Flag indicates if this sensor alert also changes
 					# the state the sensor has. For example, a timeout sensor
 					# could watch multiple hosts and has the state "triggered"
@@ -819,7 +836,7 @@ s->c:	json(
 					# the sensor can issue a sensor alert for the "normal"
 					# state of the host that connected back, but the sensor
 					# can still has the state "triggered".
-					# When rulesActivated = true => always set to false
+					# When rulesActivated = true => always set to false.
 					changeState = (true or false)
 				)
 			)
@@ -1008,13 +1025,13 @@ s->c:	json(
 					description = description
 					rulesActivated = (true or false)
 
-					# If rulesActivated = true => always set to -1
+					# If rulesActivated = true => always set to -1.
 					sensorId = sensorId
 
-					# If rulesActivated = true => always set to 1
+					# If rulesActivated = true => always set to 1.
 					state = state (0 or 1)
 
-					# If rulesActivated = true => always set to false
+					# If rulesActivated = true => always set to false.
 					hasOptionalData = (true or false)
 
 					# Only send/processed when hasOptionalData = true.
@@ -1024,6 +1041,23 @@ s->c:	json(
 						message = "message string"
 					)
 
+					# Gives the type of the carried data.
+					# If type is "none", data field is not set.
+					# When rulesActivated = true => always set to "none".
+					dataType = (0 = none, 1 = int, 2 = float)
+					data = <int/float> (not processed if type "none")
+
+					# Flag indicates if this sensor alert also holds
+					# the data the sensor has. For example, the data send
+					# with this alarm message could be the data that triggered
+					# the alarm, but not necessarily the data the sensor
+					# currently holds. Therefore, this flag indicates
+					# if the data contained by this message is also the
+					# current data of the sensor and can be used for example
+					# to update the data the sensor has.
+					# When rulesActivated = true => always set to false.
+					hasLatestData = (true or false)
+
 					# Flag indicates if this sensor alert also changes
 					# the state the sensor has. For example, a timeout sensor
 					# could watch multiple hosts and has the state "triggered"
@@ -1032,6 +1066,7 @@ s->c:	json(
 					# the sensor can issue a sensor alert for the "normal"
 					# state of the host that connected back, but the sensor
 					# can still has the state "triggered".
+					# When rulesActivated = true => always set to false.
 					changeState = (true or false)
 				)
 			)
