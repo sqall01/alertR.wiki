@@ -290,9 +290,8 @@ table **sensors**
 Used for the registered alert levels (you can think of an alert level as a group) for sensors.
 
 table **sensorsAlertLevels**
-* id
-* sensorId (id to the entry in the _sensors_ table)
-* alertLevel
+* sensorId (id to the entry in the _sensors_ table, primary key)
+* alertLevel (primary key)
 
 
 <a name="database_layout_db_manager_sensors_data_int"/>
@@ -301,8 +300,7 @@ table **sensorsAlertLevels**
 Used to store the integer data of the corresponding sensor.
 
 table **sensorsDataInt**
-* id
-* sensorId (id to the entry in the _sensors_ table, unique)
+* sensorId (id to the entry in the _sensors_ table, unique, primary key)
 * data
 
 
@@ -312,8 +310,7 @@ table **sensorsDataInt**
 Used to store the floating point data of the corresponding sensor.
 
 table **sensorsDataFloat**
-* id
-* sensorId (id to the entry in the _sensors_ table, unique)
+* sensorId (id to the entry in the _sensors_ table, unique, primary key)
 * data
 
 
