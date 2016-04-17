@@ -235,7 +235,7 @@ In the following the database layout of the alertR Manger Client Database is des
 Used for internal settings/options/values that should not be changed from the outside.
 
 table: **internals**
-* id
+* id (primary key)
 * type
 * value
 
@@ -246,7 +246,7 @@ table: **internals**
 Used for options of the alert system (at the moment only if active or not).
 
 table **options**
-* id
+* id (primary key)
 * type
 * value
 
@@ -257,7 +257,7 @@ table **options**
 Used for each client that connects to the server.
 
 table **nodes**
-* id
+* id (primary key)
 * hostname (hostname of the client)
 * nodeType (sensor, alert, manager)
 * instance (i.e., alertClientDbus or sensorClientFIFO)
@@ -274,7 +274,7 @@ table **nodes**
 Used for each sensor watched by a client.
 
 table **sensors**
-* id
+* id (primary key)
 * nodeId (id to the entry in the _nodes_ table)
 * remoteSensorId (id used by the client for this sensor)
 * description
@@ -320,7 +320,7 @@ table **sensorsDataFloat**
 Used for a triggered sensor alert (will be stored for the time given in the configuration file).
 
 table **sensorAlerts**
-* id
+* id (primary key)
 * sensorId (id to the entry in the _sensors_ table)
 * state (0 = normal, 1 = triggered)
 * description
@@ -334,9 +334,8 @@ table **sensorAlerts**
 Used for the alert levels that are triggered by the sensor alert.
 
 table **sensorAlertsAlertLevels**
-* id
-* sensorAlertId (id to the entry in the _sensorAlerts_ table)
-* alertLevel (0 = normal, 1 = triggered)
+* sensorAlertId (id to the entry in the _sensorAlerts_ table, primary key)
+* alertLevel (primary key)
 
 
 <a name="database_layout_db_manager_alerts"/>
@@ -345,7 +344,7 @@ table **sensorAlertsAlertLevels**
 Used for each alert that is managed by a client.
 
 table **alerts**
-* id
+* id (primary key)
 * nodeId (id to the entry in the _nodes_ table)
 * remoteAlertId (id used by the client for this alert)
 * description
@@ -357,9 +356,8 @@ table **alerts**
 Used for the registered alert levels (you can think of an alert level as a group) for registered alerts.
 
 table **alertsAlertLevels**
-* id
-* alertId (id to the entry in the _alerts_ table)
-* alertLevel
+* alertId (id to the entry in the _alerts_ table, primary key)
+* alertLevel (primary key)
 
 
 <a name="database_layout_db_manager_managers"/>
@@ -368,7 +366,7 @@ table **alertsAlertLevels**
 Used for all registered manager clients.
 
 table **managers**
-* id
+* id (primary key)
 * nodeId (id to the entry in the _nodes_ table)
 * description
 
@@ -379,7 +377,7 @@ table **managers**
 Used for all registered manager clients.
 
 table **alertLevels**
-* alertLevel
+* alertLevel (primary key)
 * name
 * triggerAlways (sets if this alert level always triggers a sensor alert) (0 = no, 1 = yes)
 * smtpActivated (sets if an eMail notification should be sent) (0 = no, 1 = yes)
@@ -392,7 +390,7 @@ table **alertLevels**
 Used to store all received events.
 
 table **events**
-* id
+* id (primary key)
 * timeOccurred (unix timestamp)
 * type (type of the event)
 
@@ -403,8 +401,7 @@ table **events**
 Used to store all sensor alert events.
 
 table **eventsSensorAlert**
-* id
-* eventId (id to the entry in the _events_ table)
+* eventId (id to the entry in the _events_ table, primary key)
 * description
 * state (0 = normal, 1 = triggered)
 
@@ -415,8 +412,7 @@ table **eventsSensorAlert**
 Used to store all state change events.
 
 table **eventsStateChange**
-* id
-* eventId (id to the entry in the _events_ table)
+* eventId (id to the entry in the _events_ table, primary key)
 * hostname
 * description
 * state (0 = normal, 1 = triggered)
@@ -428,8 +424,7 @@ table **eventsStateChange**
 Used to store all connected change events.
 
 table **eventsConnectedChange**
-* id
-* eventId (id to the entry in the _events_ table)
+* eventId (id to the entry in the _events_ table, primary key)
 * hostname
 * nodeType (sensor, alert, manager)
 * instance (i.e., alertClientDbus or sensorClientFIFO)
@@ -442,8 +437,7 @@ table **eventsConnectedChange**
 Used to store all sensor time out events.
 
 table **eventsSensorTimeOut**
-* id
-* eventId (id to the entry in the _events_ table)
+* eventId (id to the entry in the _events_ table, primary key)
 * hostname
 * description
 * state (0 = normal, 1 = triggered)
@@ -455,8 +449,7 @@ table **eventsSensorTimeOut**
 Used to store all new version available events.
 
 table **eventsNewVersion**
-* id
-* eventId (id to the entry in the _events_ table)
+* eventId (id to the entry in the _events_ table, primary key)
 * usedVersion
 * usedRev
 * newVersion
@@ -483,8 +476,7 @@ table **eventsNewOption**
 Used to store all new node appeared events.
 
 table **eventsNewNode**
-* id
-* eventId (id to the entry in the _events_ table)
+* eventId (id to the entry in the _events_ table, primary key)
 * hostname
 * nodeType (sensor, alert, manager)
 * instance (i.e., alertClientDbus or sensorClientFIFO)
@@ -496,8 +488,7 @@ table **eventsNewNode**
 Used to store all new sensor appeared events.
 
 table **eventsNewSensor**
-* id
-* eventId (id to the entry in the _events_ table)
+* eventId (id to the entry in the _events_ table, primary key)
 * hostname
 * description
 * state (0 = normal, 1 = triggered)
@@ -509,8 +500,7 @@ table **eventsNewSensor**
 Used to store all new alert appeared events.
 
 table **eventsNewAlert**
-* id
-* eventId (id to the entry in the _events_ table)
+* eventId (id to the entry in the _events_ table, primary key)
 * hostname
 * description
 
@@ -521,8 +511,7 @@ table **eventsNewAlert**
 Used to store all new manager appeared events.
 
 table **eventsNewManager**
-* id
-* eventId (id to the entry in the _events_ table)
+* eventId (id to the entry in the _events_ table, primary key)
 * hostname
 * description
 
@@ -533,8 +522,7 @@ table **eventsNewManager**
 Used to store all option change events.
 
 table **eventsChangeOption**
-* id
-* eventId (id to the entry in the _events_ table)
+* eventId (id to the entry in the _events_ table, primary key)
 * type
 * oldValue
 * newValue
@@ -546,8 +534,7 @@ table **eventsChangeOption**
 Used to store all node change events.
 
 table **eventsChangeNode**
-* id
-* eventId (id to the entry in the _events_ table)
+* eventId (id to the entry in the _events_ table, primary key)
 * oldHostname
 * oldNodeType (sensor, alert, manager)
 * oldInstance (i.e., alertClientDbus or sensorClientFIFO)
@@ -568,8 +555,7 @@ table **eventsChangeNode**
 Used to store all sensor change events.
 
 table **eventsChangeSensor**
-* id
-* eventId (id to the entry in the _events_ table)
+* eventId (id to the entry in the _events_ table, primary key)
 * oldAlertDelay
 * oldDescription
 * oldRemoteSensorId (id used by the client for this sensor)
@@ -584,8 +570,7 @@ table **eventsChangeSensor**
 Used to store all alert change events.
 
 table **eventsChangeAlert**
-* id
-* eventId (id to the entry in the _events_ table)
+* eventId (id to the entry in the _events_ table, primary key)
 * oldDescription
 * oldRemoteAlertId (id used by the client for this alert)
 * newDescription
@@ -598,8 +583,7 @@ table **eventsChangeAlert**
 Used to store all manager change events.
 
 table **eventsChangeManager**
-* id
-* eventId (id to the entry in the _events_ table)
+* eventId (id to the entry in the _events_ table, primary key)
 * oldDescription
 * newDescription
 
@@ -610,8 +594,7 @@ table **eventsChangeManager**
 Used to store all node delete events.
 
 table **eventsDeleteNode**
-* id
-* eventId (id to the entry in the _events_ table)
+* eventId (id to the entry in the _events_ table, primary key)
 * hostname
 * nodeType (sensor, alert, manager)
 * instance (i.e., alertClientDbus or sensorClientFIFO)
@@ -623,8 +606,7 @@ table **eventsDeleteNode**
 Used to store all sensor delete events.
 
 table **eventsDeleteSensor**
-* id
-* eventId (id to the entry in the _events_ table)
+* eventId (id to the entry in the _events_ table, primary key)
 * description
 
 
@@ -634,8 +616,7 @@ table **eventsDeleteSensor**
 Used to store all alert delete events.
 
 table **eventsDeleteAlert**
-* id
-* eventId (id to the entry in the _events_ table)
+* eventId (id to the entry in the _events_ table, primary key)
 * description
 
 
@@ -645,6 +626,5 @@ table **eventsDeleteAlert**
 Used to store all manager delete events.
 
 table **eventsDeleteManager**
-* id
-* eventId (id to the entry in the _events_ table)
+* eventId (id to the entry in the _events_ table, primary key)
 * description
