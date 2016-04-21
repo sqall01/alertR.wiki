@@ -54,6 +54,8 @@ In this document the database layout is shown for version 0.300.
 * [EventsDeleteSensor](#database_layout_db_manager_events_delete_sensor)
 * [EventsDeleteAlert](#database_layout_db_manager_events_delete_alert)
 * [EventsDeleteManager](#database_layout_db_manager_events_delete_manager)
+* [EventsDataInt](#database_layout_db_manager_events_data_int)
+* [EventsDataFloat](#database_layout_db_manager_events_data_float)
 
 
 <a name="database_layout_server"/>
@@ -628,3 +630,23 @@ Used to store all manager delete events.
 table **eventsDeleteManager**
 * eventId (id to the entry in the _events_ table, primary key)
 * description
+
+
+<a name="database_layout_db_manager_events_data_int"/>
+## EventsDataInt
+
+Used to store the integer data of the corresponding event.
+
+table **eventsDataInt**
+* eventId (id to the entry in the _events_ table, unique, primary key)
+* data
+
+
+<a name="database_layout_db_manager_events_data_float"/>
+## EventsDataFloat
+
+Used to store the floating point data of the corresponding event.
+
+table **eventsDataFloat**
+* eventId (id to the entry in the _events_ table, unique, primary key)
+* data
