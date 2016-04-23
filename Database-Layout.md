@@ -30,6 +30,8 @@ In this document the database layout is shown for version 0.300.
 * [SensorsDataFloat](#database_layout_db_manager_sensors_data_float)
 * [SensorAlerts](#database_layout_db_manager_sensor_alerts)
 * [SensorAlertsAlertLevels](#database_layout_db_manager_sensor_alerts_alert_levels)
+* [SensorAlertsDataInt](#database_layout_db_manager_sensor_alerts_data_int)
+* [SensorAlertsDataFloat](#database_layout_db_manager_sensor_alerts_data_float)
 * [Alerts](#database_layout_db_manager_alerts)
 * [AlertsAlertLevels](#database_layout_db_manager_alerts_alert_levels)
 * [Managers](#database_layout_db_manager_managers)
@@ -338,6 +340,26 @@ Used for the alert levels that are triggered by the sensor alert.
 table **sensorAlertsAlertLevels**
 * sensorAlertId (id to the entry in the _sensorAlerts_ table, primary key)
 * alertLevel (primary key)
+
+
+<a name="database_layout_db_manager_sensor_alerts_data_int"/>
+## SensorAlertsDataInt
+
+Used to store the integer data of the corresponding sensor.
+
+table **sensorAlertsDataInt**
+* sensorAlertId (id to the entry in the _sensorAlerts_ table, unique, primary key)
+* data
+
+
+<a name="database_layout_db_manager_sensor_alerts_data_float"/>
+## SensorAlertsDataFloat
+
+Used to store the floating point data of the corresponding sensor.
+
+table **sensorAlertsDataFloat**
+* sensorAlertId (id to the entry in the _sensorAlerts_ table, unique, primary key)
+* data
 
 
 <a name="database_layout_db_manager_alerts"/>
