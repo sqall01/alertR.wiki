@@ -330,6 +330,7 @@ table **sensorAlerts**
 * description
 * timeReceived (unix timestamp)
 * dataJson (json string that represents the optional data that was sent by the sensor during an alert)
+* dataType (gives the type of data the sensor alert holds and consequentially where to find it: 0 = none, 1 = int, 2 = float)
 
 
 <a name="database_layout_db_manager_sensor_alerts_alert_levels"/>
@@ -428,6 +429,7 @@ table **eventsSensorAlert**
 * eventId (id to the entry in the _events_ table, primary key)
 * description
 * state (0 = normal, 1 = triggered)
+* dataType (gives the type of data the sensor alert holds and consequentially where to find it: 0 = none, 1 = int, 2 = float)
 
 
 <a name="database_layout_db_manager_events_state_change"/>
@@ -440,6 +442,7 @@ table **eventsStateChange**
 * hostname
 * description
 * state (0 = normal, 1 = triggered)
+* dataType (gives the type of data the sensor holds and consequentially where to find it: 0 = none, 1 = int, 2 = float)
 
 
 <a name="database_layout_db_manager_events_connected_change"/>
