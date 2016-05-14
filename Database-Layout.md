@@ -1,6 +1,6 @@
 # Database Layout
 
-In this document the database layout is shown for version 0.300.
+In this document the database layout is shown for version 0.400.
 
 
 # Table of Contents
@@ -72,7 +72,7 @@ In the following the database layout of the alertR server is described.
 Used for internal settings/options/values that should not be changed from the outside.
 
 table: **internals**
-* id
+* id (primary key)
 * type
 * value
 
@@ -83,7 +83,7 @@ table: **internals**
 Used for options of the alert system (at the moment only if active or not).
 
 table **options**
-* id
+* id (primary key)
 * type
 * value
 
@@ -94,7 +94,7 @@ table **options**
 Used for each client that connects to the server.
 
 table **nodes**
-* id
+* id (primary key)
 * hostname (hostname of the client)
 * username (username used by the client; is also the unique identifier of the client)
 * nodeType (sensor, alert, manager)
@@ -111,7 +111,7 @@ table **nodes**
 Used for each sensor watched by a client.
 
 table **sensors**
-* id
+* id (primary key)
 * nodeId (id to the entry in the _nodes_ table)
 * remoteSensorId (id used by the client for this sensor)
 * description
@@ -127,9 +127,8 @@ table **sensors**
 Used for the registered alert levels (you can think of an alert level as a group) for sensors.
 
 table **sensorsAlertLevels**
-* id
-* sensorId (id to the entry in the _sensors_ table)
-* alertLevel
+* sensorId (id to the entry in the _sensors_ table, primary key)
+* alertLevel (primary key)
 
 
 <a name="database_layout_server_sensors_data_int"/>
@@ -138,8 +137,7 @@ table **sensorsAlertLevels**
 Used to store the integer data of the corresponding sensor.
 
 table **sensorsDataInt**
-* id
-* sensorId (id to the entry in the _sensors_ table, unique)
+* sensorId (id to the entry in the _sensors_ table, primary key)
 * data
 
 
@@ -149,8 +147,7 @@ table **sensorsDataInt**
 Used to store the floating point data of the corresponding sensor.
 
 table **sensorsDataFloat**
-* id
-* sensorId (id to the entry in the _sensors_ table, unique)
+* sensorId (id to the entry in the _sensors_ table, primary key)
 * data
 
 
@@ -160,7 +157,7 @@ table **sensorsDataFloat**
 Used for a triggered sensor alert (will be deleted after it is processed).
 
 table **sensorAlerts**
-* id
+* id (primary key)
 * nodeId (id to the entry in the _nodes_ table)
 * sensorId (id to the entry in the _sensors_ table)
 * state (0 = normal, 1 = triggered)
@@ -177,8 +174,7 @@ table **sensorAlerts**
 Used to store the integer data of the corresponding sensor alert.
 
 table **sensorAlertsDataInt**
-* id
-* sensorAlertId (id to the entry in the _sensorAlerts_ table, unique)
+* sensorAlertId (id to the entry in the _sensorAlerts_ table, primary key)
 * data
 
 
@@ -188,8 +184,7 @@ table **sensorAlertsDataInt**
 Used to store the floating point data of the corresponding sensor alert.
 
 table **sensorAlertsDataFloat**
-* id
-* sensorAlertId (id to the entry in the _sensorAlerts_ table, unique)
+* sensorAlertId (id to the entry in the _sensorAlerts_ table, primary key)
 * data
 
 
@@ -199,7 +194,7 @@ table **sensorAlertsDataFloat**
 Used for each alert that is managed by a client. It has to be notified by the server when a sensor alert has triggered.
 
 table **alerts**
-* id
+* id (primary key)
 * nodeId (id to the entry in the _nodes_ table)
 * remoteAlertId (id used by the client for this alert)
 * description
@@ -211,9 +206,8 @@ table **alerts**
 Used for the registered alert levels (you can think of an alert level as a group) for registered alerts.
 
 table **alertsAlertLevels**
-* id
-* alertId (id to the entry in the _alerts_ table)
-* alertLevel
+* alertId (id to the entry in the _alerts_ table, primary key)
+* alertLevel (primary key)
 
 
 <a name="database_layout_server_managers"/>
@@ -222,7 +216,7 @@ table **alertsAlertLevels**
 Used for all registered manager clients.
 
 table **managers**
-* id
+* id (primary key)
 * nodeId (id to the entry in the _nodes_ table)
 * description
 
