@@ -7,24 +7,24 @@ In this document the protocol schematics for version 0.400 are shown.
 
 [Protocol Schematics: alertR System](#protocol_schematics_alertr)
 * [Client: All (General)](#protocol_schematics_all)
- * [Error Response](#protocol_schematics_all_error)
- * [Communication Initialization (First Part)](#protocol_schematics_all_init)
- * [Ping Request](#protocol_schematics_ping)
+  * [Error Response](#protocol_schematics_all_error)
+  * [Communication Initialization (First Part)](#protocol_schematics_all_init)
+  * [Ping Request](#protocol_schematics_ping)
 * [Client: Sensor](#protocol_schematics_sensor)
- * [Communication Initialization (Second Part)](#protocol_schematics_sensor_init)
- * [Sensor Status Update](#protocol_schematics_sensor_update)
- * [Sensor Alert Triggered](#protocol_schematics_sensor_sensoralert)
- * [State Change Of Sensor](#protocol_schematics_sensor_statechange)
+  * [Communication Initialization (Second Part)](#protocol_schematics_sensor_init)
+  * [Sensor Status Update](#protocol_schematics_sensor_update)
+  * [Sensor Alert Triggered](#protocol_schematics_sensor_sensoralert)
+  * [State Change Of Sensor](#protocol_schematics_sensor_statechange)
 * [Client: Manager](#protocol_schematics_manager)
- * [Communication Initialization (Second Part)](#protocol_schematics_manager_init)
- * [Alert System State Update](#protocol_schematics_manager_update)
- * [Option Change](#protocol_schematics_manager_option)
- * [Sensor Alert Triggered](#protocol_schematics_manager_sensoralert)
- * [State Change Of Sensor](#protocol_schematics_manager_statechange)
+  * [Communication Initialization (Second Part)](#protocol_schematics_manager_init)
+  * [Alert System State Update](#protocol_schematics_manager_update)
+  * [Option Change](#protocol_schematics_manager_option)
+  * [Sensor Alert Triggered](#protocol_schematics_manager_sensoralert)
+  * [State Change Of Sensor](#protocol_schematics_manager_statechange)
 * [Client: Alert](#protocol_schematics_alert)
- * [Communication Initialization (Second Part)](#protocol_schematics_alert_init)
- * [Sensor Alert Triggered](#protocol_schematics_alert_sensoralert)
- * [Sensor Alerts Deactivated](#protocol_schematics_alert_sensoralertsoff)
+  * [Communication Initialization (Second Part)](#protocol_schematics_alert_init)
+  * [Sensor Alert Triggered](#protocol_schematics_alert_sensoralert)
+  * [Sensor Alerts Deactivated](#protocol_schematics_alert_sensoralertsoff)
 
 [Protocol Schematics: alertR Sensor Client FIFO](#protocol_schematics_fifo_sensor)
 * [Sensor Alert Triggered](#protocol_schematics_fifo_sensor_sensoralert)
@@ -562,7 +562,7 @@ s->c:	json(
 							hostname = hostname
 							nodeType = nodeType
 							instance = instance
-							connected = connected
+							connected = connected (0 or 1)
 							version = version
 							rev = rev
 							username = username
@@ -573,7 +573,7 @@ s->c:	json(
 							hostname = hostname
 							nodeType = nodeType
 							instance = instance
-							connected = connected
+							connected = connected (0 or 1)
 							version = version
 							rev = rev
 							username = username
