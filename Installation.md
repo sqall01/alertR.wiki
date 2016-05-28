@@ -6,6 +6,8 @@ In this document the installation process of an alertR instance is described.
 <a name="installing_alertr"/>
 # Installing alertR
 
+Before you try to install an alertR system, please read the [Infrastructure](Infrastructure) article to see how the alertR system looks like and to learn the basic terminology that is used by alertR.
+
 
 <a name="installing_alertr_install"/>
 ## How to install an alertR instance?
