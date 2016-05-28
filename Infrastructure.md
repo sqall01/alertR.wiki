@@ -22,7 +22,7 @@ alertR uses a client/server based infrastructure. The server contains all the lo
 
 The general infrastructure is shown in the following image:
 
-![alertR infrastructure basic](https://github.com/sqall01/alertR/blob/master/docs/alertR_infrastructure_basic.jpg)
+![alertR infrastructure basic](pics/alertR_infrastructure_basic.jpg)
 
 At the moment, there are 3 types of clients in a general alertR infrastructure:
 * Sensor
