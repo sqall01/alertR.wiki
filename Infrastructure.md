@@ -76,13 +76,13 @@ This section explains some basic terminology that is necessary to understand and
 <a name="infrastructure_terminology_node"/>
 ### Node
 
-A client that is connected to the alertR server is called _node_. Each _node_ has type. The current types are [Sensor Client](#infrastructure_clients_sensor), [Alert Client](#infrastructure_clients_alert), and [Manager Client](#infrastructure_clients_manager).
+A client that is connected to the alertR server is called _node_. Each _node_ has a type. The current types are [Sensor Client](#infrastructure_clients_sensor), [Alert Client](#infrastructure_clients_alert), and [Manager Client](#infrastructure_clients_manager).
 
 
 <a name="infrastructure_terminology_sensor"/>
 ### Sensor
 
-A _sensor_ provides the alertR system with a state for something. For example, a _sensor_ can be a motion sensor. To be used as a _sensor_ for the alertR system, the states that the _sensor_ holds must be abstractable to "triggered" and "normal". A _sensor_ is connected to a [Sensor Client](#infrastructure_clients_sensor). Each [Sensor Client](#infrastructure_clients_sensor) can have multiple _sensors_ that provide the alertR system with information.
+A _sensor_ provides the alertR system with a state for something. For example, a _sensor_ can be a motion sensor. To be used as a _sensor_ for the alertR system, the state that the _sensor_ holds must be abstractable to "triggered" and "normal". A _sensor_ is connected to a [Sensor Client](#infrastructure_clients_sensor). Each [Sensor Client](#infrastructure_clients_sensor) can have multiple _sensors_ that provide the alertR system with information.
 
 Additionally, a _sensor_ can hold data. At the moment, a _sensor_ can hold no data, integer data, or float data. This data can be used to check values such as the current temperature in a room.
 
@@ -90,7 +90,7 @@ Additionally, a _sensor_ can hold data. At the moment, a _sensor_ can hold no da
 <a name="infrastructure_terminology_sensor_alert"/>
 ### SensorAlert
 
-A _sensorAlert_ is raised if a [Sensor](#infrastructure_terminology_sensor) has reached a state that triggers an alarm (for example a motion sensor detected movement). The decision if an alarm state is reached is done by the [Node](#infrastructure_terminology_node) that manages the [Sensor](#infrastructure_terminology_sensor). When the server received the information from the [Sensor Client](#infrastructure_clients_sensor), it will check to which [AlertLevel](#infrastructure_terminology_alert_level) it belongs. Afterwards, it will inform all [Alert Clients](#infrastructure_clients_alert) with the same [AlertLevel](#infrastructure_terminology_alert_level) that a _sensorAlert_ occurred. To have a better notion how this works, please see the [AlertLevel Example](#infrastructure_terminology_alert_level_example).
+A _sensorAlert_ is raised if a [Sensor](#infrastructure_terminology_sensor) has reached a state that triggers an alarm (for example a motion sensor detected movement). For that, the [Sensor](#infrastructure_terminology_sensor) changes its state from "normal" to "triggered" (note that _sensorAlerts_ for changes from "triggered" to "normal" are also possible). The decision if an alarm state is reached is done by the [Node](#infrastructure_terminology_node) that manages the [Sensor](#infrastructure_terminology_sensor). When the server received the information from the [Sensor Client](#infrastructure_clients_sensor), it will check to which [AlertLevel](#infrastructure_terminology_alert_level) it belongs. Afterwards, it will inform all [Alert Clients](#infrastructure_clients_alert) with the same [AlertLevel](#infrastructure_terminology_alert_level) that a _sensorAlert_ occurred. To have a better notion how this works, please see the [AlertLevel Example](#infrastructure_terminology_alert_level_example).
 
 
 <a name="infrastructure_terminology_alert"/>
