@@ -102,7 +102,7 @@ An _alert_ is an entity that reacts to a [SensorAlert](#infrastructure_terminolo
 <a name="infrastructure_terminology_alert_level"/>
 ### AlertLevel
 
-An _alertLevel_ can be seen as a logical group of sensors and alerts. Whenever a sensor triggers an alarm, all alerts belonging to the same _alertLevel_ will get informed about the alarm. Each _alertLevel_ is configured on the server side and all sensors and alerts on the client side are a member of at least one _alertLevel_. When a sensor triggers an alarm, the client informs the server about it. Then the server looks up which _alertLevel_ belongs to this triggered sensor and notifies all alerts which also belong to this _alertLevel_. Naturally, sensors and alerts can belong to multiple _alertLevels_.
+An _alertLevel_ can be seen as a logical group of [Sensors](#infrastructure_terminology_sensor) and [Alerts](#infrastructure_terminology_alert). Whenever a [Sensor](#infrastructure_terminology_sensor) triggers an alarm, all [Alerts](#infrastructure_terminology_alert) belonging to the same _alertLevel_ will get informed about the [SensorAlert](#infrastructure_terminology_sensor_alert). Each _alertLevel_ is configured on the server side. All [Sensors](#infrastructure_terminology_sensor) and [Alerts](#infrastructure_terminology_alert) are a member of at least one _alertLevel_. When a [Sensor](#infrastructure_terminology_sensor) triggers an alarm, the client informs the server about it. Then the server looks up to which _alertLevel_ this [Sensor](#infrastructure_terminology_sensor) belongs and notifies all [Alerts](#infrastructure_terminology_alert) which also belong to this _alertLevel_. Naturally, [Sensors](#infrastructure_terminology_sensor) and [Alerts](#infrastructure_terminology_alert) can belong to multiple _alertLevels_.
 
 
 <a name="infrastructure_terminology_alert_level_example"/>
@@ -112,7 +112,7 @@ A more detailed infrastructure overview is shown in this image:
 
 ![alertR infrastructure alertLevel](pics/alertR_infrastructure_alert_level.jpg)
 
-In this image you can see that sensors and alerts belong to _alertLevels_. In order to understand the concept of _alertLevels_, an example is given in the following.
+In this image you can see that [Sensors](#infrastructure_terminology_sensor) and [Alerts](#infrastructure_terminology_alert) belong to _alertLevels_. In order to understand the concept of _alertLevels_, an example is given in the following.
 
 The server has configured two _alertLevels_.
 
