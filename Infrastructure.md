@@ -81,7 +81,7 @@ An _alertLevel_ can be seen as a logical group of sensors and alerts. Whenever a
 
 A more detailed infrastructure overview is shown in this image:
 
-![alertR infrastructure alertLevel](https://github.com/sqall01/alertR/blob/master/docs/alertR_infrastructure_alert_level.jpg)
+![alertR infrastructure alertLevel](pics/alertR_infrastructure_alert_level.jpg)
 
 In this image you can see that sensors and alerts belong to _alertLevels_. In order to understand the concept of _alertLevels_, an example is given in the following.
 
