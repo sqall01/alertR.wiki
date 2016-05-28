@@ -9,9 +9,9 @@ In this document a simple overview is given of the alertR infrastructure for ver
   * [Sensor](#infrastructure_clients_sensor)
   * [Alert](#infrastructure_clients_alert)
   * [Manager](#infrastructure_clients_manager)
-* [Basics](#infrastructure_basics)
-  * [AlertLevel](#infrastructure_basics_alert_level)
-    * [Example](#infrastructure_basics_alert_level_example)
+* [Terminology](#infrastructure_terminology)
+  * [AlertLevel](#infrastructure_terminology_alert_level)
+    * [Example](#infrastructure_terminology_alert_level_example)
 
 
 
@@ -64,19 +64,19 @@ The _manager_ client is a client that gets informed about the state of the alert
 Again the image above shows some cases for a _manager_ client. A web access portal can be a manager client. A website shows the state of the alertR system, for example for mobile devices like an Android phone, and alertR can be activated/deactivated via the website. Or another example for a useful manager client for an home alarm system with alertR can be a client with a PIN keypad. This client allows the user to activate/deactivate the alertR system after the correct PIN has been entered on the keypad. Or for Linux PCs a small console manager client can give an overview about the current state of the system.
 
 
-<a name="infrastructure_basics"/>
-## Basics
+<a name="infrastructure_terminology"/>
+## Terminology
 
-This section explains some basics that are necessary to understand and set up an alertR system.
+This section explains some basic terminology that is necessary to understand and set up an alertR system.
 
 
-<a name="infrastructure_basics_alert_level"/>
+<a name="infrastructure_terminology_alert_level"/>
 ### AlertLevel
 
 An _alertLevel_ can be seen as a logical group of sensors and alerts. Whenever a sensor triggers an alarm, all alerts belonging to the same _alertLevel_ will get informed about the alarm. Each _alertLevel_ is configured on the server side and all sensors and alerts on the client side are a member of at least one _alertLevel_. When a sensor triggers an alarm, the client informs the server about it. Then the server looks up which _alertLevel_ belongs to this triggered sensor and notifies all alerts which also belong to this _alertLevel_. Naturally, sensors and alerts can belong to multiple _alertLevels_.
 
 
-<a name="infrastructure_basics_alert_level_example"/>
+<a name="infrastructure_terminology_alert_level_example"/>
 #### Example
 
 A more detailed infrastructure overview is shown in this image:
