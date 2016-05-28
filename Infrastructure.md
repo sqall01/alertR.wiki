@@ -6,13 +6,16 @@ In this document a simple overview is given of the alertR infrastructure for ver
 # Table of Contents
 [Infrastructure](#infrastructure)
 * [Clients](#infrastructure_clients)
-  * [Sensor](#infrastructure_clients_sensor)
-  * [Alert](#infrastructure_clients_alert)
-  * [Manager](#infrastructure_clients_manager)
+  * [Sensor Client](#infrastructure_clients_sensor)
+  * [Alert Client](#infrastructure_clients_alert)
+  * [Manager Client](#infrastructure_clients_manager)
 * [Terminology](#infrastructure_terminology)
+  * [Node](#infrastructure_terminology_node)
+  * [Sensor](#infrastructure_terminology_sensor)
+  * [Alert](#infrastructure_terminology_alert)
+  * [SensorAlert](#infrastructure_terminology_sensor_alert)
   * [AlertLevel](#infrastructure_terminology_alert_level)
     * [Example](#infrastructure_terminology_alert_level_example)
-
 
 
 <a name="infrastructure"/>
@@ -24,7 +27,7 @@ The general infrastructure is shown in the following image:
 
 ![alertR infrastructure basic](pics/alertR_infrastructure_basic.jpg)
 
-At the moment, there are 3 types of clients in a general alertR infrastructure:
+At the moment, there are 3 types of clients (so called _nodes_) in a general alertR infrastructure:
 * Sensor
 * Alert
 * Manager
@@ -39,7 +42,7 @@ This section explains each type of client alertR has.
 
 
 <a name="infrastructure_clients_sensor"/>
-### Sensor
+### Sensor Client
 
 The _sensor_ client is a client that manages one or more sensors. The sensor can be anything from a Raspberry Pi GPIO pin to a command that is executed and its result is checked. It does not matter. Important for alertR is that the sensor can be abstracted to either be "triggered" or "normal". When the sensor can be put into these states, it can be used by alertR (for example an incoming phone call which can be triggered via an Asterisk server). Additionally, a sensor can also hold data such as a temperature. But this is optional and is not needed in many cases.
 
@@ -49,7 +52,7 @@ The image above shows some cases for sensors. For example, it can be a window/do
 
 
 <a name="infrastructure_clients_alert"/>
-### Alert
+### Alert Client
 
 The _alert_ client is a client that gets informed by the server if a sensor has triggered and an alarm should be raised. It can be seen as the "executer" of alertR. The client can have one or more alerts that it can activate. An alert can be anything from a Raspberry Pi GPIO which is set to high and turns on a siren to making a call via an Asterisk server.
 
@@ -57,7 +60,7 @@ In the image above there are some cases for alerts. A D-Bus notification can be 
 
 
 <a name="infrastructure_clients_manager"/>
-### Manager
+### Manager Client
 
 The _manager_ client is a client that gets informed about the state of the alertR system. It is used to give an overview about the current state of the monitoring and alarm system and all its sensors. Also the client is used to switch the activation state the alertR system.
 
@@ -68,6 +71,32 @@ Again the image above shows some cases for a _manager_ client. A web access port
 ## Terminology
 
 This section explains some basic terminology that is necessary to understand and set up an alertR system.
+
+
+<a name="infrastructure_terminology_node"/>
+### Node
+
+A client that is connected to the alertR server is called _node_. Each _node_ has type. The current types are [Sensor Client](#infrastructure_clients_sensor), [Alert Client](#infrastructure_clients_alert), and [Manager Client](#infrastructure_clients_manager).
+
+
+<a name="infrastructure_terminology_sensor"/>
+### Sensor
+
+A _sensor_ provides the alertR system with a state for something. For example, a _sensor_ can be a motion sensor. To be used as a _sensor_ for the alertR system, the states that the _sensor_ holds must be abstractable to "triggered" and "normal". A _sensor_ is connected to a [Sensor Client](#infrastructure_clients_sensor). Each [Sensor Client](#infrastructure_clients_sensor) can have multiple _sensors_ that provide the alertR system with information.
+
+Additionally, a _sensor_ can hold data. At the moment, a _sensor_ can hold no data, integer data, or float data. This data can be used to check values such as the current temperature in a room.
+
+
+<a name="infrastructure_terminology_sensor_alert"/>
+### SensorAlert
+
+A _sensorAlert_ is raised if a [Sensor](#infrastructure_terminology_sensor) has reached a state that triggers an alarm (for example a motion sensor detected movement). The decision if an alarm state is reached is done by the [Node](#infrastructure_terminology_node) that manages the [Sensor](#infrastructure_terminology_sensor). When the server received the information from the [Sensor Client](#infrastructure_clients_sensor), it will check to which [AlertLevel](#infrastructure_terminology_alert_level) it belongs. Afterwards, it will inform all [Alert Clients](#infrastructure_clients_alert) with the same [AlertLevel](#infrastructure_terminology_alert_level) that a _sensorAlert_ occurred. To have a better notion how this works, please see the [AlertLevel Example](#infrastructure_terminology_alert_level_example).
+
+
+<a name="infrastructure_terminology_alert"/>
+### Alert
+
+An _alert_ is an entity that reacts to a [SensorAlert](#infrastructure_terminology_sensor_alert). For example, this can be a siren that is turned on when a [SensorAlert](#infrastructure_terminology_sensor_alert) occurred. Each _alert_ is managed by an [Alert Client](#infrastructure_clients_alert). One [Alert Client](#infrastructure_clients_alert) can have multiple _alerts_.
 
 
 <a name="infrastructure_terminology_alert_level"/>
