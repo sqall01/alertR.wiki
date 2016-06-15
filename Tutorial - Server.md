@@ -54,11 +54,11 @@ Creating home directory `/home/alertr' ...
 Copying files from `/etc/skel' ...
 Changing the user information for alertr
 Enter the new value, or press ENTER for the default
-	Full Name []: 
-	Room Number []: 
-	Work Phone []: 
-	Home Phone []: 
-	Other []: 
+	Full Name []:
+	Room Number []:
+	Work Phone []:
+	Home Phone []:
+	Other []:
 Is the information correct? [Y/n] y
 
 ```
@@ -70,6 +70,8 @@ To switch into this user in the terminal you can use the following command:
 root@towel:/home/sqall# su alertr
 
 ```
+
+Please note that this is only possible as root user. If you are trying this command as another user you will get a password prompt for the user alertr, which does not have a password.
 
 Afterwards you can use the installation script provided by alertR to install the server.
 
@@ -617,7 +619,7 @@ If you experience problems, please check the log files first. If it is not helpf
 
 ```bash
 
-alertr@towel:~/server$ ./alertRserver.py 
+alertr@towel:~/server$ ./alertRserver.py
 
 ```
 
