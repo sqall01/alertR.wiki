@@ -584,7 +584,7 @@ Now, systemd has to be configured. For this we copy the template service file to
 
 root@towel:/home/alertr/server/init.d_example# cp alertRserver.service /etc/systemd/system/
 
-root@towel:/home/alertr/server# systemctl is-enabled alertRserver.service enabled
+root@towel:/home/alertr/server# systemctl enable alertRserver.service
 
 ```
 
