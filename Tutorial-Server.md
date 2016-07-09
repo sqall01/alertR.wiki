@@ -1,4 +1,4 @@
-# Tutorial - Server
+# Tutorial - alertR Server
 
 In this document a tutorial for the version 0.400 is given.
 
