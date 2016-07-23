@@ -91,7 +91,7 @@ For security reasons, the alertR system enforces a TLS connection. During the [i
 <a name="tutorial_configuration_usercreds"/>
 ## User Credentials
 
-The client has to authenticate itself before it can work with the server. Therefore, we need to set up user credentials on the alertR server for this client. We add the following line to the server user credentials file _/home/alertr/server/config/users.csv_:
+The client has to authenticate itself before it can work with the server. Therefore, we need to set up user credentials on the alertR server for this client. We add the following line to the server user credentials file _/home/alertr/server/config/users.csv_ (which was set up during the [server installation](Tutorial-Server#tutorial_configuration_usersfile).):
 
 ```bash
 
