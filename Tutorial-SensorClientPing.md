@@ -77,19 +77,19 @@ alertr@towel:~$ python alertRinstaller.py -i sensorClientPing -t ./sensorClientP
 
 
 <a name="tutorial_configuration"/>
-# Configuration
+## Configuration
 
 The following describes the configuration of the alertR Sensor Client Ping. It shows a basic configuration that can be used as a template for own installations.
 
 
 <a name="tutorial_configuration_cert"/>
-## Certificate
+### Certificate
 
 For security reasons, the alertR system enforces a TLS connection. During the [installation of the alertR server](Tutorial-Server#tutorial_configuration_cert), you created a certificate file with the name _alertr_server.crt_. This file is needed by the client in order to verify the connection. Please copy it to the host you are installing this client on. This tutorial assumes that you have stored the certificate file in the following location: _/home/alertr/sensorClientPing/config/alertr_server.crt_.
 
 
 <a name="tutorial_configuration_usercreds"/>
-## User Credentials
+### User Credentials
 
 The client has to authenticate itself before it can work with the server. Therefore, we need to set up user credentials on the alertR server for this client. We add the following line to the server user credentials file _/home/alertr/server/config/users.csv_ (which was set up during the [server installation](Tutorial-Server#tutorial_configuration_usersfile).):
 
@@ -103,7 +103,7 @@ Remember to restart the alertR server in order to activate the user credentials.
 
 
 <a name="tutorial_configuration_alert_levels"/>
-## AlertLevels
+### AlertLevels
 
 This tutorial assumes the alert levels configured in the [alertR Server tutorial](Tutorial-Server#tutorial_configuration_alert_levels). The client will use the following for its configuration:
 
@@ -115,7 +115,7 @@ AlertLevel _1_ is used for sensors that trigger a sensorAlert, but not an urgent
 
 
 <a name="tutorial_configuration_configfile"/>
-## Configuration File
+### Configuration File
 
 Every alertR installation has a template configuration file with detailed comments that describe the functionality of each option. To use it as a draft, you can just copy the template file and modify your new configuration file.
 
@@ -136,7 +136,7 @@ In this tutorial, we are going through each of these parts separately and descri
 
 
 <a name="tutorial_configuration_configfile_general"/>
-### General
+#### General
 
 The _general_ section is used for options such as certificate file location. In our tutorial configuration, the section looks like this:
 
@@ -176,7 +176,7 @@ Section _credentials_ is used to configure the login credentials of this client.
 
 
 <a name="tutorial_configuration_configfile_smtp"/>
-### SMTP
+#### SMTP
 
 The _smtp_ section is used for options that configure the used SMTP server. In our tutorial configuration, the section looks like this:
 
@@ -203,7 +203,7 @@ Section _server_ is used to configure the SMTP server that is used to send the e
 
 
 <a name="tutorial_configuration_configfile_update"/>
-### Update
+#### Update
 
 The _update_ section is used for options such as update checking. In our tutorial configuration, the section looks like this:
 
@@ -232,7 +232,7 @@ Section _server_ is used to configure the remote update repository. Normally, th
 
 
 <a name="tutorial_configuration_configfile_sensors"/>
-### Sensors
+#### Sensors
 
 The _sensors_ section configures the sensors of this client. In our tutorial configuration, the section looks like this:
 
@@ -294,13 +294,13 @@ Section _ping_ configures the ping sensor settings. The _host_ attribute sets th
 
 
 <a name="tutorial_configuration_autostart"/>
-## Autostart
+### Autostart
 
 If you want the alertR client to start automatically after a reboot of the host, you have to set it up. In this tutorial, I will give two examples on how to set up the autostart of the alertR client depending on your system using systemd or just init.d.
 
 
 <a name="tutorial_configuration_autostart_initd"/>
-### Init.d
+#### Init.d
 
 An init.d script is provided by the alertR installation. The only thing you have to do is to copy and configure it correctly. The following command copies it to the correct location, sets the permissions correctly and installs it:
 
@@ -367,7 +367,7 @@ The log file of the client (it is created in the directory you have configured i
 
 
 <a name="tutorial_configuration_autostart_systemd"/>
-### Systemd
+#### Systemd
 
 If your system uses systemd for its autostart, you have to configure the alertR client a bit different. Copying the template and setting permissions is still the same:
 
