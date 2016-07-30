@@ -111,7 +111,7 @@ This tutorial assumes the alert levels configured in the [alertR Server tutorial
 |:------------:|:-------------------:|:-------------------------------------:|
 | 1            | Silent Notification | Used to silently notify the user.     |
 
-AlertLevel _1_ is used for sensors that trigger a sensorAlert, but not an urgent one. Since this client checks hosts with a ping request, we only want a normal notification if something is wrong as we assume it is not as urgent if a host is down.
+AlertLevel _1_ is used for sensors that trigger a sensorAlert, but not an urgent one. Since this client checks hosts with a ping request, we only want a normal notification if something is wrong as we assume it is not as urgent if a host is down. This alertLevel triggers always despite if the alarm system is activated or not.
 
 
 <a name="tutorial_configuration_configfile"/>
@@ -286,7 +286,7 @@ The _sensors_ section configures the sensors of this client. In our tutorial con
 
 Each configured sensor is set up in its own &lt;sensor&gt;...&lt;/sensor&gt; context. The context has three main sections: _general_, _alertLevel_ and _ping_. The following describes the settings of each section.
 
-Section _general_ is used to configure the basic sensor settings. The _id_ attribute gives the local id of the configured sensor. This id has to be unique for each sensor of this client. Since we configure two sensors, we give them the id 0 and 1. The _description_ attribute gives a short description of the sensor. The _alertDelay_ attribute sets how long in seconds the server has to wait until a sensorAlert is triggered. Normally, this is set to 0 to immediate react on a sensorAlert. But in some situations it might be necessary to react on a sensorAlert after a certain time and not directly. For our tutorial sensors we set this value to 0. The _triggerAlert_ attribute sets if the sensor triggers a sensorAlert with the state "triggered" and _triggerAlertNormal_ sets if the sensor triggers a sensorAlert with the state "normal". Both our sensors should trigger both sensorAlerts. The _triggerState_ state configures which internal state is used to trigger a sensorAlert. In a normal configuration, this is 1. 
+Section _general_ is used to configure the basic sensor settings. The _id_ attribute gives the local id of the configured sensor. This id has to be unique for each sensor of this client. Since we configure two sensors, we give them the id 0 and 1. The _description_ attribute gives a short description of the sensor. The _alertDelay_ attribute sets how long in seconds the server has to wait until a sensorAlert is triggered. Normally, this is set to 0 to immediate react on a sensorAlert. But in some situations it might be necessary to react on a sensorAlert after a certain time and not directly. For our tutorial sensors we set this value to 0. The _triggerAlert_ attribute sets if the sensor triggers a sensorAlert with the state "triggered" and _triggerAlertNormal_ sets if the sensor triggers a sensorAlert with the state "normal". Both our sensors should trigger both sensorAlerts. The _triggerState_ attribute configures which internal state is used to trigger a sensorAlert. In a normal configuration, this is 1. 
 
 The _alertLevel_ sections set the alertLevel the sensor triggers. In our tutorial, both sensors trigger only alertLevel 1. But it is not limited to only one alertLevel. If another alertLevel should be triggered, an additional _alertLevel_ section is added with the corresponding alertLevel.
 
