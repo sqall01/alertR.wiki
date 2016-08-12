@@ -59,7 +59,7 @@ The following describes the configuration of the alertR Manager Client Console. 
 <a name="tutorial_configuration_cert"/>
 ### Certificate
 
-For security reasons, the alertR system enforces a TLS connection. During the [installation of the alertR server](Tutorial-Server#tutorial_configuration_cert), you created a certificate file with the name _alertr_server.crt_. This file is needed by the client in order to verify the connection. Please copy it to the host you are installing this client on. This tutorial assumes that you have stored the certificate file in the following location: _/home/alertr/managerClientConsole/config/alertr_server.crt_.
+For security reasons, the alertR system enforces a TLS connection. During the [installation of the alertR server](Tutorial-Server#tutorial_configuration_cert), you created a certificate file with the name _alertr_server.crt_. This file is needed by the client in order to verify the connection. Please copy it to the host you are installing this client on. This tutorial assumes that you have stored the certificate file in the following location: _/home/sqall/managerClientConsole/config/alertr_server.crt_.
 
 
 <a name="tutorial_configuration_usercreds"/>
