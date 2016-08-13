@@ -26,6 +26,33 @@ In this document a tutorial for the version 0.400 is given.
 
 This tutorial describes the basic configuration of the alertR Manger Client Database. It can be used as foundation to develop an own alertR system setup. This tutorial assumes you have set up the alertR Server according to the provided [Server Tutorial](Tutorial-Server).
 
+The client is described as the following by the installation:
+
+```bash
+
+sqall@towel:~$ python alertRinstaller.py -l
+
+[...]
+alertR Manger Client Database
+-----------------------------
+Instance:
+managerClientDatabase
+
+Type:
+manager
+
+Version:
+0.400-1
+
+Dependencies:
+1: MySQLdb (pip packet: MySQL-python) (lowest version: 1.2.3)
+
+Description:
+This client stores the state of the alert system in a database for external usage. It uses a MySQL db to store all information about the alert system and events that occur (for example a client that disconnected from the alert system). External components, such as a website, can use the information in the database for their purposes. In the case of a website, it can process the data and show a visualization to the user. In order to let external components interact with the alert system, the manager client contains a local UNIX socket server which can be contacted.
+[...]
+
+```
+
 
 <a name="tutorial_installation"/>
 ## Installation

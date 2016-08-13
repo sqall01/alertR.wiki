@@ -23,6 +23,33 @@ In this document a tutorial for the version 0.400 is given.
 
 This tutorial describes the basic configuration of the alertR Manager Client Console. It can be used as foundation to develop an own alertR system setup. This tutorial assumes you have set up the alertR Server according to the provided [Server Tutorial](Tutorial-Server).
 
+The client is described as the following by the installation:
+
+```bash
+
+sqall@towel:~$ python alertRinstaller.py -l
+
+[...]
+alertR Manager Client Console
+-----------------------------
+Instance:
+managerClientConsole
+
+Type:
+manager
+
+Version:
+0.400-1
+
+Dependencies:
+1: urwid (pip packet: urwid) (lowest version: 1.1.1)
+
+Description:
+This client is a manager client for the alert system. It shows the current state of all sensors, the sensor and alert clients and if the alert system is activated or not.
+[...]
+
+```
+
 
 <a name="tutorial_installation"/>
 ## Installation

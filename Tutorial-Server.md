@@ -28,6 +28,33 @@ In this document a tutorial for the version 0.400 is given.
 
 This tutorial describes the basic configuration of the alertR server. It can be used as foundation to develop an own alertR system setup. If you are not familiar yet with the basic alertR terminology and how the infrastructure looks like, please read the article [Infrastructure](Infrastructure) first.
 
+The server is described as the following by the installation:
+
+```bash
+
+sqall@towel:~$ python alertRinstaller.py -l
+
+[...]
+alertR Server
+-------------
+Instance:
+server
+
+Type:
+server
+
+Version:
+0.400-1
+
+Dependencies:
+1: MySQLdb (pip packet: MySQL-python) (lowest version: 1.2.3)
+
+Description:
+This is the server that handles the logic of the alert system. It is mandatory in order to use alertR. It uses either MySQL or SQLite as storage backend. As user backend it uses (at the moment) only a csv file.
+[...]
+
+```
+
 
 <a name="tutorial_installation"/>
 ## Installation

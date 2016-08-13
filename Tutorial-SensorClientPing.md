@@ -26,6 +26,33 @@ In this document a tutorial for the version 0.400 is given.
 
 This tutorial describes the basic configuration of the alertR Sensor Client Ping. It can be used as foundation to develop an own alertR system setup. This tutorial assumes you have set up the alertR Server according to the provided [Server Tutorial](Tutorial-Server).
 
+The client is described as the following by the installation:
+
+```bash
+
+sqall@towel:~$ python alertRinstaller.py -l
+
+[...]
+alertR Sensor Client Ping
+-------------------------
+Instance:
+sensorClientPing
+
+Type:
+sensor
+
+Version:
+0.400-1
+
+Dependencies:
+None
+
+Description:
+This client is specialized to just ping a server as a sensor and informing the alertR server if a pinged host is reachable or not. The sensor is triggered if the server is not reachable or a time out occur.
+[...]
+
+```
+
 
 <a name="tutorial_installation"/>
 ## Installation
