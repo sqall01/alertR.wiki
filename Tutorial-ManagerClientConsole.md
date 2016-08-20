@@ -152,7 +152,7 @@ The _general_ section is used for options such as certificate file location. In 
 			password="password_console" />
 
 		<connection
-			persistent="True" />
+			persistent="False" />
 
 	</general>
 
