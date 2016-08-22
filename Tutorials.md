@@ -1,0 +1,226 @@
+# Tutorials
+
+In this document a list of existing tutorials for alertR are shown.
+
+If a tutorial is missing or you have an idea that is not shown there, feel free to write one yourself and contribute it. It would be great if other users can benefit from your contribution.
+
+Note, at the moment new tutorials are written. Since not all tutorials are finished yet, you can also check out the old [Example Configuration](Example-Configuration) file that holds configuration notes for the Version 0.300.
+
+
+# List of Tutorials
+
+### alertR Alert Clients
+
+* [alertR Alert Client Executer](#alert_client_executer)
+
+### alertR Manager Clients
+
+* [alertR Manager Client Console](#manager_client_console)
+* [alertR Manger Client Database](#manager_client_database)
+
+### alertR Sensor Clients
+
+* [alertR Sensor Client Ping](#sensor_client_ping)
+* [alertR Sensor Client Raspberry Pi - Switch](#sensor_client_raspberry_switch)
+
+### alertR Server
+
+* [alertR Server](#server)
+
+
+<a name="alert_client_executer"/>
+## alertR Alert Client Executer
+
+This tutorial describes the basic installation and configuration of the alertR Alert Client Executer. The client is described as the following by the installation script:
+
+```bash
+
+sqall@towel:~$ python alertRinstaller.py -l
+
+[...]
+alertR Alert Client Executer
+----------------------------
+Instance:
+alertClientExecuter
+
+Type:
+alert
+
+Version:
+0.400-1
+
+Dependencies:
+None
+
+Description:
+This client handles triggered alerts and is written to execute a configured script or command with arguments. The arguments are configured and the command is executed on a triggered sensor alert event or when all alerts are stopped. For example you can start a init script on a Linux system when a sensor alert was triggered and when all alerts are stopped the init script is stopped.
+[...]
+
+```
+
+[alertR Alert Client Executer Tutorial](Tutorial-AlertClientExecuter)
+
+
+<a name="manager_client_console"/>
+## alertR Manager Client Console
+
+This tutorial describes the basic installation and configuration of the alertR Manager Client Console. The client is described as the following by the installation script:
+
+```bash
+
+sqall@towel:~$ python alertRinstaller.py -l
+
+[...]
+alertR Manager Client Console
+-----------------------------
+Instance:
+managerClientConsole
+
+Type:
+manager
+
+Version:
+0.400-1
+
+Dependencies:
+1: urwid (pip packet: urwid) (lowest version: 1.1.1)
+
+Description:
+This client is a manager client for the alert system. It shows the current state of all sensors, the sensor and alert clients and if the alert system is activated or not.
+[...]
+
+```
+
+[alertR Manager Client Console Tutorial](Tutorial-ManagerClientConsole)
+
+
+<a name="manager_client_database"/>
+## alertR Manger Client Database
+
+This tutorial describes the basic installation and configuration of the alertR Manger Client Database. The client is described as the following by the installation script:
+
+```bash
+
+sqall@towel:~$ python alertRinstaller.py -l
+
+[...]
+alertR Manger Client Database
+-----------------------------
+Instance:
+managerClientDatabase
+
+Type:
+manager
+
+Version:
+0.400-1
+
+Dependencies:
+1: MySQLdb (pip packet: MySQL-python) (lowest version: 1.2.3)
+
+Description:
+This client stores the state of the alert system in a database for external usage. It uses a MySQL db to store all information about the alert system and events that occur (for example a client that disconnected from the alert system). External components, such as a website, can use the information in the database for their purposes. In the case of a website, it can process the data and show a visualization to the user. In order to let external components interact with the alert system, the manager client contains a local UNIX socket server which can be contacted.
+[...]
+
+```
+
+[alertR Manger Client Database Tutorial](Tutorial-ManagerClientDatabase)
+
+
+<a name="sensor_client_ping"/>
+## alertR Sensor Client Ping
+
+This tutorial describes the basic installation and configuration of the alertR Sensor Client Ping. The client is described as the following by the installation script:
+
+```bash
+
+sqall@towel:~$ python alertRinstaller.py -l
+
+[...]
+alertR Sensor Client Ping
+-------------------------
+Instance:
+sensorClientPing
+
+Type:
+sensor
+
+Version:
+0.400-1
+
+Dependencies:
+None
+
+Description:
+This client is specialized to just ping a server as a sensor and informing the alertR server if a pinged host is reachable or not. The sensor is triggered if the server is not reachable or a time out occur.
+[...]
+
+```
+
+[alertR Sensor Client Ping Tutorial](Tutorial-SensorClientPing)
+
+
+<a name="sensor_client_raspberry_switch"/>
+## alertR Sensor Client Raspberry Pi - Switch
+
+This tutorial describes the basic installation and configuration of the alertR Sensor Client Raspberry Pi. It focuses on connecting two switches (one switch that monitors a window and one mechanical switch) to the Raspberry Pi. The client is described as the following by the installation script:
+
+```bash
+
+sqall@towel:~$ python alertRinstaller.py -l
+
+[...]
+alertR Sensor Client Raspberry Pi
+---------------------------------
+Instance:
+sensorClientRaspberryPi
+
+Type:
+sensor
+
+Version:
+0.400-1
+
+Dependencies:
+1: RPi.GPIO (lowest version: 0.5.2)
+
+Description:
+This client handles Raspberry Pi GPIO pins as sensors. It either polls the state of a GPIO pin or uses an interrupt on a falling/rising edge and triggers an alert if the state has changed/interrupt has occurred (or a state change if it goes back from a state in which it triggers an alert to a normal state). This means it notifies the server if an alert was triggered by a sensor. A sensor connected to the GPIO pin can be anything you like for example a PIR (Passive InfraRed) sensor, a magnetic switch on a window, a water leak alarm sensor, a smoke detector and so on.
+[...]
+
+```
+
+[alertR Sensor Client Raspberry Pi - Switch Tutorial](Tutorial-sensorClientRaspberryPi-Switch)
+
+
+<a name="server"/>
+## alertR Server
+
+This tutorial describes the basic installation and configuration of the alertR Server. The client is described as the following by the installation script:
+
+```bash
+
+sqall@towel:~$ python alertRinstaller.py -l
+
+[...]
+alertR Server
+-------------
+Instance:
+server
+
+Type:
+server
+
+Version:
+0.400-1
+
+Dependencies:
+1: MySQLdb (pip packet: MySQL-python) (lowest version: 1.2.3)
+
+Description:
+This is the server that handles the logic of the alert system. It is mandatory in order to use alertR. It uses either MySQL or SQLite as storage backend. As user backend it uses (at the moment) only a csv file.
+[...]
+
+```
+
+[alertR Server Tutorial](Tutorial-Server)
