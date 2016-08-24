@@ -20,6 +20,7 @@ Note, at the moment new tutorials are written. Since not all tutorials are finis
 
 ### alertR Sensor Clients
 
+* [alertR Sensor Client Executer](#sensor_client_executer)
 * [alertR Sensor Client Ping](#sensor_client_ping)
 * [alertR Sensor Client Raspberry Pi - Switch](#sensor_client_raspberry_switch)
 
@@ -125,6 +126,39 @@ This client stores the state of the alert system in a database for external usag
 ```
 
 [alertR Manger Client Database Tutorial](Tutorial-ManagerClientDatabase)
+
+
+<a name="sensor_client_executer"/>
+## alertR Sensor Client Executer
+
+This tutorial describes the basic installation and configuration of the alertR Sensor Client Executer. The client is described as the following by the installation script:
+
+```bash
+
+sqall@towel:~$ python alertRinstaller.py -l
+
+[...]
+alertR Sensor Client Executer
+-----------------------------
+Instance:
+sensorClientExecuter
+
+Type:
+sensor
+
+Version:
+0.400-1
+
+Dependencies:
+None
+
+Description:
+This client handles watchdog scripts as sensors and informs the server if a sensor has triggered and/or the state of a sensor has changed. This means it executes configured watchdog scripts in an interval that check a service. The sensor is triggered if the watchdog scripts exit with a return code not equal to 0 or time out. For example you can execute a script that checks if the Internet connection is available and which triggers a sensor alert if no Internet connection is up.
+[...]
+
+```
+
+[alertR Sensor Client Executer Tutorial](Tutorial-SensorClientExecuter)
 
 
 <a name="sensor_client_ping"/>
