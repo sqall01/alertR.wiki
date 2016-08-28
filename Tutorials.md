@@ -16,7 +16,7 @@ Note, at the moment new tutorials are written. Since not all tutorials are finis
 ### alertR Manager Clients
 
 * [alertR Manager Client Console](#manager_client_console)
-* [alertR Manger Client Database](#manager_client_database)
+* [alertR Manager Client Database](#manager_client_database)
 
 ### alertR Sensor Clients
 
@@ -97,7 +97,7 @@ This client is a manager client for the alert system. It shows the current state
 
 
 <a name="manager_client_database"/>
-## alertR Manger Client Database
+## alertR Manager Client Database
 
 This tutorial describes the basic installation and configuration of the alertR Manger Client Database. The client is described as the following by the installation script:
 
@@ -126,7 +126,7 @@ This client stores the state of the alert system in a database for external usag
 
 ```
 
-[alertR Manger Client Database Tutorial](Tutorial-ManagerClientDatabase)
+[alertR Manager Client Database Tutorial](Tutorial-ManagerClientDatabase)
 
 
 <a name="sensor_client_executer"/>
