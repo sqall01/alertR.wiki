@@ -1,4 +1,4 @@
-# Tutorial - alertR Sensor Client Raspberry Pi - Switch
+# Tutorial - alertR Sensor Client Raspberry Pi - Switch (Polling)
 
 In this document a tutorial for the version 0.400 is given.
 

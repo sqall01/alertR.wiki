@@ -22,7 +22,8 @@ Note, at the moment new tutorials are written. Since not all tutorials are finis
 
 * [alertR Sensor Client Executer](#sensor_client_executer)
 * [alertR Sensor Client Ping](#sensor_client_ping)
-* [alertR Sensor Client Raspberry Pi - Switch](#sensor_client_raspberry_switch)
+* [alertR Sensor Client Raspberry Pi - Switch (Polling)](#sensor_client_raspberry_switch_polling)
+* [alertR Sensor Client Raspberry Pi - Door Bell (Interrupt)](#sensor_client_raspberry_door_bell_interrupt)
 
 ### alertR Server
 
@@ -194,8 +195,8 @@ This client is specialized to just ping a server as a sensor and informing the a
 [alertR Sensor Client Ping Tutorial](Tutorial-SensorClientPing)
 
 
-<a name="sensor_client_raspberry_switch"/>
-## alertR Sensor Client Raspberry Pi - Switch
+<a name="sensor_client_raspberry_switch_polling"/>
+## alertR Sensor Client Raspberry Pi - Switch (Polling)
 
 This tutorial describes the basic installation and configuration of the alertR Sensor Client Raspberry Pi. It focuses on connecting two switches (one switch that monitors a window and one mechanical switch) to the Raspberry Pi. The client is described as the following by the installation script:
 
@@ -224,7 +225,40 @@ This client handles Raspberry Pi GPIO pins as sensors. It either polls the state
 
 ```
 
-[alertR Sensor Client Raspberry Pi - Switch Tutorial](Tutorial-sensorClientRaspberryPi-Switch)
+[alertR Sensor Client Raspberry Pi - Switch (Polling) Tutorial](Tutorial-sensorClientRaspberryPi-Switch)
+
+
+<a name="sensor_client_raspberry_door_bell_interrupt"/>
+## alertR Sensor Client Raspberry Pi - Door Bell (Interrupt)
+
+This tutorial describes the basic installation and configuration of the alertR Sensor Client Raspberry Pi. It focuses on connecting a door bell to the Raspberry Pi. The client is described as the following by the installation script:
+
+```bash
+
+sqall@towel:~$ python alertRinstaller.py -l
+
+[...]
+alertR Sensor Client Raspberry Pi
+---------------------------------
+Instance:
+sensorClientRaspberryPi
+
+Type:
+sensor
+
+Version:
+0.400-1
+
+Dependencies:
+1: RPi.GPIO (lowest version: 0.5.2)
+
+Description:
+This client handles Raspberry Pi GPIO pins as sensors. It either polls the state of a GPIO pin or uses an interrupt on a falling/rising edge and triggers an alert if the state has changed/interrupt has occurred (or a state change if it goes back from a state in which it triggers an alert to a normal state). This means it notifies the server if an alert was triggered by a sensor. A sensor connected to the GPIO pin can be anything you like for example a PIR (Passive InfraRed) sensor, a magnetic switch on a window, a water leak alarm sensor, a smoke detector and so on.
+[...]
+
+```
+
+[alertR Sensor Client Raspberry Pi - Door Bell (Interrupt) Tutorial](Tutorial-sensorClientRaspberryPi-DoorBellInterrupt)
 
 
 <a name="server"/>
