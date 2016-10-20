@@ -52,7 +52,7 @@ The error response of a client or server.
 ```python
 c->s/s->c:	json(
 				dict(
-					clientTime/serverTime = <unixtimestamp of client/server localtime>
+					clientTime/serverTime = <unixtimestamp of client/server utc>
 					message = <type of message this one respond to>
 					error = "error description message"
 				)
@@ -69,7 +69,7 @@ A client initializes communication to the server (all clients).
 # first version verification and authentication
 c->s:	json(
 			dict(
-				clientTime = <unixtimestamp of client localtime>
+				clientTime = <unixtimestamp of client utc>
 
 				# Size refers to the next message send by the initator
 				# to the receiver (in this case the registration
@@ -88,7 +88,7 @@ c->s:	json(
 		)
 s->c:	json(
 			dict(
-				serverTime = <unixtimestamp of server localtime>
+				serverTime = <unixtimestamp of server utc>
 				message = "initialization"
 				payload = dict(
 					type = "response"
@@ -112,7 +112,7 @@ A client Ping request that is sent to the server.
 ```python
 c->s:	json(
 			dict(
-				clientTime = <unixtimestamp of client localtime>
+				clientTime = <unixtimestamp of client utc>
 
 				# Size refers to the next message send by the initator
 				# to the receiver (in this case the next "c->s" message).
@@ -127,7 +127,7 @@ c->s:	json(
 		)
 s->c: 	json(
 			dict(
-				serverTime = <unixtimestamp of server localtime>
+				serverTime = <unixtimestamp of server utc>
 				message = "ping"
 				payload = dict(
 					type = "cts"
@@ -137,7 +137,7 @@ s->c: 	json(
 		)
 c->s:	json(
 			dict(
-				clientTime = <unixtimestamp of client localtime>
+				clientTime = <unixtimestamp of client utc>
 				message = "ping"
 				payload = dict(
 					type = "request"
@@ -146,7 +146,7 @@ c->s:	json(
 		)
 s->c:	json(
 			dict(
-				serverTime = <unixtimestamp of server localtime>
+				serverTime = <unixtimestamp of server utc>
 				message = "ping"
 				payload = dict(
 					type = "response"
@@ -173,7 +173,7 @@ The client initializes the communication to the server.
 # second registration
 c->s:	json(
 			dict(
-				clientTime = <unixtimestamp of client localtime>
+				clientTime = <unixtimestamp of client utc>
 				message = "initialization"
 				payload = dict(
 					type = "request"
@@ -226,7 +226,7 @@ c->s:	json(
 		)
 s->c:	json(
 			dict(
-				serverTime = <unixtimestamp of server localtime>
+				serverTime = <unixtimestamp of server utc>
 				message = "initialization"
 				payload = dict(
 					type = "response"
@@ -245,7 +245,7 @@ The client sends a complete sensor status update.
 ```python
 c->s:	json(
 			dict(
-				clientTime = <unixtimestamp of client localtime>
+				clientTime = <unixtimestamp of client utc>
 
 				# Size refers to the next message send by the initator
 				# to the receiver (in this case the next "c->s" message).
@@ -260,7 +260,7 @@ c->s:	json(
 		)
 s->c: 	json(
 			dict(
-				serverTime = <unixtimestamp of server localtime>
+				serverTime = <unixtimestamp of server utc>
 				message = "status"
 				payload = dict(
 					type = "cts"
@@ -270,7 +270,7 @@ s->c: 	json(
 		)
 c->s:	json(
 			dict(
-				clientTime = <unixtimestamp of client localtime>
+				clientTime = <unixtimestamp of client utc>
 				message = "status"
 				payload = dict(
 					type = "request"
@@ -300,7 +300,7 @@ c->s:	json(
 		)
 s->c:	json(
 			dict(
-				serverTime = <unixtimestamp of server localtime>
+				serverTime = <unixtimestamp of server utc>
 				message = "status"
 				payload = dict(
 					type = "response"
@@ -319,7 +319,7 @@ The client sends the notification to the server that a sensor alert has been tri
 ```python
 c->s:	json(
 			dict(
-				clientTime = <unixtimestamp of client localtime>
+				clientTime = <unixtimestamp of client utc>
 
 				# Size refers to the next message send by the initator
 				# to the receiver (in this case the next "c->s" message).
@@ -334,7 +334,7 @@ c->s:	json(
 		)
 s->c: 	json(
 			dict(
-				serverTime = <unixtimestamp of server localtime>
+				serverTime = <unixtimestamp of server utc>
 				message = "sensoralert"
 				payload = dict(
 					type = "cts"
@@ -344,7 +344,7 @@ s->c: 	json(
 		)
 c->s:	json(
 			dict(
-				clientTime = <unixtimestamp of client localtime>
+				clientTime = <unixtimestamp of client utc>
 				message = "sensoralert"
 				payload = dict(
 					type = "request"
@@ -389,7 +389,7 @@ c->s:	json(
 		)
 s->c:	json(
 			dict(
-				serverTime = <unixtimestamp of server localtime>
+				serverTime = <unixtimestamp of server utc>
 				message = "sensoralert"
 				payload = dict(
 					type = "response"
@@ -408,7 +408,7 @@ The client sends the notification to the server that the state of a sensor has c
 ```python
 c->s:	json(
 			dict(
-				clientTime = <unixtimestamp of client localtime>
+				clientTime = <unixtimestamp of client utc>
 
 				# Size refers to the next message send by the initator
 				# to the receiver (in this case the next "c->s" message).
@@ -423,7 +423,7 @@ c->s:	json(
 		)
 s->c: 	json(
 			dict(
-				serverTime = <unixtimestamp of server localtime>
+				serverTime = <unixtimestamp of server utc>
 				message = "statechange"
 				payload = dict(
 					type = "cts"
@@ -433,7 +433,7 @@ s->c: 	json(
 		)
 c->s:	json(
 			dict(
-				clientTime = <unixtimestamp of client localtime>
+				clientTime = <unixtimestamp of client utc>
 				message = "statechange"
 				payload = dict(
 					type = "request"
@@ -449,7 +449,7 @@ c->s:	json(
 		)
 s->c:	json(
 			dict(
-				serverTime = <unixtimestamp of server localtime>
+				serverTime = <unixtimestamp of server utc>
 				message = "statechange"
 				payload = dict(
 					type = "response"
@@ -474,7 +474,7 @@ s->c:	json(
 # second registration
 c->s:	json(
 			dict(
-				clientTime = <unixtimestamp of client localtime>
+				clientTime = <unixtimestamp of client utc>
 				message = "initialization"
 				payload = dict(
 					type = "request"
@@ -495,7 +495,7 @@ c->s:	json(
 		)
 s->c:	json(
 			dict(
-				serverTime = <unixtimestamp of server localtime>
+				serverTime = <unixtimestamp of server utc>
 				message = "initialization"
 				payload = dict(
 					type = "response"
@@ -516,7 +516,7 @@ A complete alert system state update is sent from the server to the client.
 ```python
 s->c:	json(
 			dict(
-				serverTime = <unixtimestamp of server localtime>
+				serverTime = <unixtimestamp of server utc>
 
 				# Size refers to the next message send by the initator
 				# to the receiver (in this case the next "s->c" message).
@@ -531,7 +531,7 @@ s->c:	json(
 		)
 c->s: 	json(
 			dict(
-				clientTime = <unixtimestamp of client localtime>
+				clientTime = <unixtimestamp of client utc>
 				message = "status"
 				payload = dict(
 					type = "cts"
@@ -541,7 +541,7 @@ c->s: 	json(
 		)
 s->c:	json(
 			dict(
-				serverTime = <unixtimestamp of server localtime>
+				serverTime = <unixtimestamp of server utc>
 				message = "status"
 				payload = dict(
 					type = "request"
@@ -684,7 +684,7 @@ s->c:	json(
 		)
 c->s:	json(
 			dict(
-				clientTime = <unixtimestamp of client localtime>
+				clientTime = <unixtimestamp of client utc>
 				message = "status"
 				payload = dict(
 					type = "response"
@@ -703,7 +703,7 @@ The client sends an option change to the server.
 ```python
 c->s:	json(
 			dict(
-				clientTime = <unixtimestamp of client localtime>
+				clientTime = <unixtimestamp of client utc>
 
 				# Size refers to the next message send by the initator
 				# to the receiver (in this case the next "c->s" message).
@@ -718,7 +718,7 @@ c->s:	json(
 		)
 s->c: 	json(
 			dict(
-				serverTime = <unixtimestamp of server localtime>
+				serverTime = <unixtimestamp of server utc>
 				message = "option"
 				payload = dict(
 					type = "cts"
@@ -728,7 +728,7 @@ s->c: 	json(
 		)
 c->s:	json(
 			dict(
-				clientTime = <unixtimestamp of client localtime>
+				clientTime = <unixtimestamp of client utc>
 				message = "option"
 				payload = dict(
 					type = "request"
@@ -740,7 +740,7 @@ c->s:	json(
 		)
 s->c:	json(
 			dict(
-				serverTime = <unixtimestamp of server localtime>
+				serverTime = <unixtimestamp of server utc>
 				message = "option"
 				payload = dict(
 					type = "response"
@@ -759,7 +759,7 @@ The server sends the notification to the client that a sensor alert has been tri
 ```python
 s->c:	json(
 			dict(
-				serverTime = <unixtimestamp of server localtime>
+				serverTime = <unixtimestamp of server utc>
 
 				# Size refers to the next message send by the initator
 				# to the receiver (in this case the next "s->c" message).
@@ -774,7 +774,7 @@ s->c:	json(
 		)
 c->s: 	json(
 			dict(
-				clientTime = <unixtimestamp of client localtime>
+				clientTime = <unixtimestamp of client utc>
 				message = "sensoralert"
 				payload = dict(
 					type = "cts"
@@ -784,7 +784,7 @@ c->s: 	json(
 		)
 s->c:	json(
 			dict(
-				serverTime = <unixtimestamp of server localtime>
+				serverTime = <unixtimestamp of server utc>
 				message = "sensoralert"
 				payload = dict(
 					type = "request"
@@ -844,7 +844,7 @@ s->c:	json(
 		)
 c->s:	json(
 			dict(
-				clientTime = <unixtimestamp of client localtime>
+				clientTime = <unixtimestamp of client utc>
 				message = "sensoralert"
 				payload = dict(
 					type = "response"
@@ -863,7 +863,7 @@ The server sends the notification to the client that the state of a sensor has c
 ```python
 s->c:	json(
 			dict(
-				serverTime = <unixtimestamp of server localtime>
+				serverTime = <unixtimestamp of server utc>
 
 				# Size refers to the next message send by the initator
 				# to the receiver (in this case the next "s->c" message).
@@ -878,7 +878,7 @@ s->c:	json(
 		)
 c->s: 	json(
 			dict(
-				clientTime = <unixtimestamp of client localtime>
+				clientTime = <unixtimestamp of client utc>
 				message = "statechange"
 				payload = dict(
 					type = "cts"
@@ -888,7 +888,7 @@ c->s: 	json(
 		)
 s->c:	json(
 			dict(
-				serverTime = <unixtimestamp of server localtime>
+				serverTime = <unixtimestamp of server utc>
 				message = "statechange"
 				payload = dict(
 					type = "request"
@@ -904,7 +904,7 @@ s->c:	json(
 		)
 c->s:	json(
 			dict(
-				clientTime = <unixtimestamp of client localtime>
+				clientTime = <unixtimestamp of client utc>
 				message = "statechange"
 				payload = dict(
 					type = "response"
@@ -931,7 +931,7 @@ The client initializes the communication to the server.
 # second registration
 c->s:	json(
 			dict(
-				clientTime = <unixtimestamp of client localtime>
+				clientTime = <unixtimestamp of client utc>
 				message = "initialization"
 				payload = dict(
 					type = "request"
@@ -970,7 +970,7 @@ c->s:	json(
 		)
 s->c:	json(
 			dict(
-				serverTime = <unixtimestamp of server localtime>
+				serverTime = <unixtimestamp of server utc>
 				message = "initialization"
 				payload = dict(
 					type = "response"
@@ -989,7 +989,7 @@ The server sends the notification to the client that a sensor alert has been tri
 ```python
 s->c:	json(
 			dict(
-				serverTime = <unixtimestamp of server localtime>
+				serverTime = <unixtimestamp of server utc>
 
 				# Size refers to the next message send by the initator
 				# to the receiver (in this case the next "s->c" message).
@@ -1004,7 +1004,7 @@ s->c:	json(
 		)
 c->s: 	json(
 			dict(
-				clientTime = <unixtimestamp of client localtime>
+				clientTime = <unixtimestamp of client utc>
 				message = "sensoralert"
 				payload = dict(
 					type = "cts"
@@ -1014,7 +1014,7 @@ c->s: 	json(
 		)
 s->c:	json(
 			dict(
-				serverTime = <unixtimestamp of server localtime>
+				serverTime = <unixtimestamp of server utc>
 				message = "sensoralert"
 				payload = dict(
 					type = "request"
@@ -1074,7 +1074,7 @@ s->c:	json(
 		)
 c->s:	json(
 			dict(
-				clientTime = <unixtimestamp of client localtime>
+				clientTime = <unixtimestamp of client utc>
 				message = "sensoralert"
 				payload = dict(
 					type = "response"
@@ -1093,7 +1093,7 @@ The server sends to the client that all sensor alerts were deactivated.
 ```python
 s->c:	json(
 			dict(
-				serverTime = <unixtimestamp of server localtime>
+				serverTime = <unixtimestamp of server utc>
 
 				# Size refers to the next message send by the initator
 				# to the receiver (in this case the next "s->c" message).
@@ -1108,7 +1108,7 @@ s->c:	json(
 		)
 c->s: 	json(
 			dict(
-				clientTime = <unixtimestamp of client localtime>
+				clientTime = <unixtimestamp of client utc>
 				message = "sensoralertsoff"
 				payload = dict(
 					type = "cts"
@@ -1118,7 +1118,7 @@ c->s: 	json(
 		)
 s->c:	json(
 			dict(
-				serverTime = <unixtimestamp of server localtime>
+				serverTime = <unixtimestamp of server utc>
 				message = "sensoralertsoff"
 				payload = dict(
 					type = "request"
@@ -1127,7 +1127,7 @@ s->c:	json(
 		)
 c->s:	json(
 			dict(
-				clientTime = <unixtimestamp of client localtime>
+				clientTime = <unixtimestamp of client utc>
 				message = "sensoralertsoff"
 				payload = dict(
 					type = "response"
@@ -1267,7 +1267,7 @@ c->s: 	json(
 		)
 s->c:	json(
 			dict(
-				serverTime = <unixtimestamp of client localtime>
+				serverTime = <unixtimestamp of client utc>
 				message = "option"
 				payload = dict(
 					type = "response"
