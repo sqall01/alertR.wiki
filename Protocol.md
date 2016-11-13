@@ -1,6 +1,6 @@
 # Protocol
 
-In this document the protocol schematics for version 0.400 are shown.
+In this document the protocol schematics for version 0.500 are shown.
 
 
 # Table of Contents
@@ -1275,4 +1275,59 @@ s->c:	json(
 				)
 			)
 		)
+```
+
+
+<a name="protocol_schematics_alert_push"/>
+# Protocol Schematics: alertR Alert Client Push Notification
+
+The following describes the protocol that is used by the push notification service. In this case, "s" (server) is the alertr.de push service and "c" (client) is the alertR Alert Client Push Notification (or any entity that directly connects to the push service).
+
+
+<a name="protocol_schematics_alert_push_notification"/>
+### Push Notification
+
+When the alertR Alert Client Push Notification receives a sensor alert, it generates a notification message and sends it to the alertr.de push service.
+
+```python
+
+c->s: 	json(
+			dict(
+				username = alertr.de account username
+				password = alertr.de account password
+				channel = channel the notification is sent to
+				version = 0.1
+				data = ENCRYPTED_DATA
+			)
+		)
+s->c:	json(
+			dict(
+				Code = error code
+			)
+		)
+```
+
+The ENCRYPTED_DATA is encrypted via a shared secret between the alertR Alert Client Push Notification and the receiving devices. Only devices in possession of the shared secret are able to read the message. ENCRYPTED_DATA looks like the following:
+
+```python
+
+base64(
+	16 bytes of random data as IV
+
+	aes256_cbc(
+		4 bytes of random data
+
+		json(
+			dict(
+				sbj = Subject of the notification
+				msg = Message
+				tt = UTC time the sensor alert triggered
+				ts = UTC time the notification was sent
+				is_sa = is sensor alert? (true or false)
+				st = state of the sensor alert (0 or 1)
+			)
+		)
+	)
+)
+
 ```
