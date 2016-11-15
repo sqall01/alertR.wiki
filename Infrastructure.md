@@ -1,10 +1,10 @@
 # Infrastructure
 
-In this document a simple overview is given of the alertR infrastructure for version 0.400.
+In this document a simple overview is given of the alertR infrastructure for version 0.500.
 
 
 # Table of Contents
-[Infrastructure](#infrastructure)
+[alertR System Infrastructure](#infrastructure)
 * [Clients](#infrastructure_clients)
   * [Sensor Client](#infrastructure_clients_sensor)
   * [Alert Client](#infrastructure_clients_alert)
@@ -16,10 +16,11 @@ In this document a simple overview is given of the alertR infrastructure for ver
   * [SensorAlert](#infrastructure_terminology_sensor_alert)
   * [AlertLevel](#infrastructure_terminology_alert_level)
     * [Example](#infrastructure_terminology_alert_level_example)
+* [Push Notification](#infrastructure_push)
 
 
 <a name="infrastructure"/>
-# Infrastructure
+# alertR System Infrastructure
 
 alertR uses a client/server based infrastructure. The server contains all the logic and is informed by the clients of the state of the sensors. When a sensor alarm is triggered, the server decides what to do next.
 
@@ -123,3 +124,13 @@ _alertLevel_ 2 has the name "Notification". This _alertLevel_ is set to trigger 
 Now let us take a look at the sensors and alerts. The sensor "Window Alarm" is set to trigger the _alertLevels_ 1 and 2 and the sensor "Door Bell" the _alertLevel_ 2. On the other side the alerts "D-Bus Notification" and "XBMC Notification" are set to belong to _alertLevel_ 2. The alert "Siren" is set to belong to _alertLevel_ 1.
 
 When alertR is deactivated and the "Window Alarm" sensor is triggered, only _alertLevel_ 2 triggers an alarm which means that only "XBMC Notification" and "D-Bus Notification" informs the user about the alarm. When alertR is activated, the "Window Alarm" sensor also activates the "Siren" alert. On the other hand, when the "Door Bell" sensor is triggered, the alerts "XBMC Notification" and "D-Bus Notification" always raise an alarm regardless of whether alertR is activated or not.
+
+
+<a name="infrastructure_push"/>
+## Push Notification
+
+alertR is able to send push notifications to Android devices using [Google Firebase](https://firebase.google.com/) and the [alertR Android App](TODO LINK). In order to use this feature you have to create an account at [alertr.de](https://alertr.de) and install the alertR Alert Client Push Notification. The [Alert Client](#infrastructure_clients_alert) will send a push notification to your devices when a sensor alert is received. The infrastructure for this service is built in such a way that the notifications can not be read by anyone but you (and anyone you want them to read). The following image shows the infrastructure:
+
+![alertR infrastructure push](pics/alertR_infrastructure_push.jpg)
+
+The received sensor alert will be encrypted with a secret that is shared between the alertR Alert Client Push Notification and your Android devices. This ensures that neither the alertr.de push service nor the Google Firebase service is able to read the notification. The notification will be sent on a channel that you choose. The channel is used to be able to receive the same notification on multiple devices you own or want to be able to receive the notification. This also means that anyone who uses the same channel is able to receive your notifications. However, only devices that know your used secret are able to read the notification. Therefore, even if you use a channel that is already used by someone else, he or she is not able to read your notifications and you are not able to read his or her notifications. This is shown in the infrastructure image as an example. Two alertR systems use the channel "MyAlarm". The notification is encrypted with the secret "MySecret". But only the device using this secret is able to read the notification. In order to avoid unnecessary notifications to your devices you are not able to read, you should use a complicated channel name that is not used by someone else.
