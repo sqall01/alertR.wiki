@@ -129,7 +129,7 @@ When alertR is deactivated and the "Window Alarm" sensor is triggered, only _ale
 <a name="infrastructure_push"/>
 ## Push Notification
 
-alertR is able to send push notifications to Android devices using [Google Firebase](https://firebase.google.com/) and the [alertR Android App](TODO LINK). In order to use this feature you have to create an account at [alertr.de](https://alertr.de) and install the alertR Alert Client Push Notification. The [Alert Client](#infrastructure_clients_alert) will send a push notification to your devices when a sensor alert is received. The infrastructure for this service is built in such a way that the notifications can not be read by anyone but you (and anyone you want them to read). The following image shows the infrastructure:
+alertR is able to send push notifications to Android devices using [Google Firebase](https://firebase.google.com/) and the [alertR Android App](TODO LINK). In order to use this feature you have to create an account at [alertr.de](https://alertr.de) and install the alertR Alert Client Push Notification. The [Alert Client](#infrastructure_clients_alert) will send a push notification to your devices when a sensor alert is received. The infrastructure for this service uses an end-to-end encryption. This means it is built in such a way that the notifications can not be read by anyone but you (and anyone you want them to read). The following image shows the infrastructure:
 
 ![alertR infrastructure push](pics/alertR_infrastructure_push.jpg)
 
