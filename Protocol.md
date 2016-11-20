@@ -33,6 +33,9 @@ In this document the protocol schematics for version 0.500 are shown.
 [Protocol Schematics: alertR Manager Client Database](#protocol_schematics_manager_database)
 * [Option Change](#protocol_schematics_manager_database_option)
 
+[Protocol Schematics: alertR Alert Client Push Notification](#protocol_schematics_alert_push)
+* [Push Notification](#protocol_schematics_alert_push_notification)
+
 
 <a name="protocol_schematics_alertr"/>
 # Protocol Schematics: alertR System
