@@ -374,7 +374,7 @@ The _alerts_ section configures the alerts of this client. In our tutorial confi
 
 			<general
 				id="1"
-				description="Notify Important Important" />
+				description="Notify Important Alarms" />
 
 			<alertLevel>2</alertLevel>
 
