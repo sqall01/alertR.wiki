@@ -350,7 +350,9 @@ The _alerts_ section configures the alerts of this client. In our tutorial confi
 
 ```xml
 
-	<alerts>
+	<alerts
+		username="alertr@alertr.de"
+		password="<SECRET>" >
 
 		<alert>
 
@@ -361,8 +363,6 @@ The _alerts_ section configures the alerts of this client. In our tutorial confi
 			<alertLevel>1</alertLevel>
 
 			<push
-				username="alertr@alertr.de"
-				password="<SECRET>"
 				channel="normal_alarms_23534534"
 				secret="MyComplicatedMsgSecret"
 				subject="Info: $SENSORDESC$"
@@ -379,8 +379,6 @@ The _alerts_ section configures the alerts of this client. In our tutorial confi
 			<alertLevel>2</alertLevel>
 
 			<push
-				username="alertr@alertr.de"
-				password="<SECRET>"
 				channel="important_alarms_23534534"
 				secret="MyComplicatedMsgSecret"
 				subject="Alarm: $SENSORDESC$"
@@ -392,13 +390,15 @@ The _alerts_ section configures the alerts of this client. In our tutorial confi
 
 ```
 
+First a basic setting has to be done that is used for each configured alert. In the _alerts_ section, the _username_ and _password_ attributes set the user credentials of your [alertr.de](https://alertr.de) account.
+
 Each configured alert is set up in its own &lt;alert&gt;...&lt;/alert&gt; context. The context has three main sections: _general_, _alertLevel_ and _push_. The following describes the settings of each section.
 
 Section _general_ is used to configure the basic alert settings. The _id_ attribute gives the local id of the configured alert. This id has to be unique for each alert of this client. Since we configure two alerts, we give them the id 0 and 1. The _description_ attribute gives a short description of the alert.
 
 The _alertLevel_ sections set the alertLevel the alerts are triggered by. In our tutorial, one alert triggers by alertLevel 1 and one alert triggers by alertLevel 2.
 
-Section _push_ configures the push notification alert settings. The _username_ and _password_ attributes set the user credentials of your [alertr.de](https://alertr.de) account. The _channel_ attribute sets the channel on which the notification is sent. This is used to give you the possibility to reach multiple Android devices at once. In order to avoid collisions with channels of other users, please use a cryptic channel name. For more detailed information about channels, please read the corresponding [wiki article](Infrastructure#infrastructure_push). In our tutorial, we use two channels. One for an more verbose information notification and one for an alarm notification. The _secret_ attribute sets the secret that is used to encrypt your notification for the end-to-end encryption. This is important to prevent other users (or the alertr.de push server or google services) to read your notifications. The same value has also to be configured on all your Android devices. The _subject_ attribute sets the subject of the notification. For the subject, you can also use keywords that are replaced by the corresponding values of the received sensor alert. In this tutorial, we use the keyword "$SENSORDESC$" which is replaced by the description of the sensor alert. For a complete list of keywords, please take a look at the "config/example_template.msg" of your client installation. The _templateFile_ sets the location of the message template that is used to create the message of the notification. In this tutorial, two different templates are used. Both template files were created earlier in this tutorial ([Message Templates](#tutorial_configuration_msgtemplates)).
+Section _push_ configures the push notification alert settings. The _channel_ attribute sets the channel on which the notification is sent. This is used to give you the possibility to reach multiple Android devices at once. In order to avoid collisions with channels of other users, please use a cryptic channel name. For more detailed information about channels, please read the corresponding [wiki article](Infrastructure#infrastructure_push). In our tutorial, we use two channels. One for an more verbose information notification and one for an alarm notification. The _secret_ attribute sets the secret that is used to encrypt your notification for the end-to-end encryption. This is important to prevent other users (or the alertr.de push server or google services) to read your notifications. The same value has also to be configured on all your Android devices. The _subject_ attribute sets the subject of the notification. For the subject, you can also use keywords that are replaced by the corresponding values of the received sensor alert. In this tutorial, we use the keyword "$SENSORDESC$" which is replaced by the description of the sensor alert. For a complete list of keywords, please take a look at the "config/example_template.msg" of your client installation. The _templateFile_ sets the location of the message template that is used to create the message of the notification. In this tutorial, two different templates are used. Both template files were created earlier in this tutorial ([Message Templates](#tutorial_configuration_msgtemplates)).
 
 
 <a name="tutorial_configuration_androidapp"/>
