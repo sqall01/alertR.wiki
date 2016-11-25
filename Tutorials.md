@@ -12,6 +12,7 @@ Note, at the moment new tutorials are written. Since not all tutorials are finis
 ### alertR Alert Clients
 
 * [alertR Alert Client Executer](#alert_client_executer)
+* [alertR Alert Client Push Notification](#alert_client_push)
 
 ### alertR Manager Clients
 
@@ -61,6 +62,39 @@ This client handles triggered alerts and is written to execute a configured scri
 ```
 
 [alertR Alert Client Executer Tutorial](Tutorial-AlertClientExecuter)
+
+
+<a name="alert_client_push"/>
+## alertR Alert Client Push Notification
+
+This tutorial describes the basic installation and configuration of the alertR Alert Client Push Notification. The client is described as the following by the installation script:
+
+```bash
+
+sqall@towel:~$ python alertRinstaller.py -l
+
+[...]
+alertR Alert Client Push Notification
+-------------------------------------
+Instance:
+alertClientPushNotification
+
+Type:
+alert
+
+Version:
+0.500-0
+
+Dependencies:
+1: Crypto (pip packet: pycrypto) (lowest version: 2.6.1)
+
+Description:
+This client handles triggered sensor alerts and is written to send a push notification on the configured channel when it receives a sensor alert. It needs an account at https://alertr.de and the receiving devices to have the alertR app installed. For each alert you configure, you can customize the message content by using template files. Special keywords will be replaced by information about the received sensor alert.
+[...]
+
+```
+
+[alertR Alert Client Push Notification Tutorial](Tutorial-AlertClientPushNotification)
 
 
 <a name="manager_client_console"/>
