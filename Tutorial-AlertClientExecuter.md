@@ -326,7 +326,7 @@ Each configured alert is set up in its own &lt;alert&gt;...&lt;/alert&gt; contex
 
 Section _general_ is used to configure the basic alert settings. The _id_ attribute gives the local id of the configured alert. This id has to be unique for each alert of this client. Since we configure two alerts, we give them the id 0 and 1. The _description_ attribute gives a short description of the alert.
 
-The _alertLevel_ sections set the alertLevel the alerts are triggered by. In our tutorial, both alerts trigger by alertLevel 1 and the first alert triggers also by alertLevel 2.
+The _alertLevel_ sections set the alertLevel the alerts are triggered by. In our tutorial, both alerts trigger by alertLevel 2 and the first alert triggers also by alertLevel 1.
 
 Section _executer_ configures the executer alert settings. The _execute_ attribute sets the program that should be executed by a received sensorAlert. Normally, a script can be used directly in here. However, we encountered sometimes problems with this (even when a shebang was set and the script file was executable). To prevent this problem, we use the script interpreter as a program that should be executed and the script itself is used as first argument. The _triggerArgument_ attribute sets one argument used for the program when a sensorAlert is triggered and the alert is executed. As first argument, we use the script file in both alerts. As second argument, we use the argument "start". The _stopArgument_ attribute sets one argument used for the program when all alerts should be stopped. As first argument, we use again the script file in both alerts. As second argument, we use the argument "stop".
 
