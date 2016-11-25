@@ -1,6 +1,6 @@
 # Database Layout
 
-In this document the database layout is shown for version 0.400.
+In this document the database layout is shown for version 0.500.
 
 
 # Table of Contents
