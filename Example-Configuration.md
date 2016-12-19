@@ -1555,7 +1555,7 @@ sqall@webserver:/var/www/ mv server alertr
 #################### configure web page ####################
 
 
-sqall@webserver:/var/www/alertR/config$ vim config.conf
+sqall@webserver:/var/www/alertR/config$ vim config.php
 
 <?php
 
