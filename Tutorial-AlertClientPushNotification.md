@@ -1,6 +1,6 @@
 # Tutorial - alertR Alert Client Push Notification
 
-In this document a tutorial for the version 0.500 is given.
+In this document a tutorial for the version 0.500-1 is given.
 
 
 # Table of Contents
@@ -363,7 +363,7 @@ The _alerts_ section configures the alerts of this client. In our tutorial confi
 			<alertLevel>1</alertLevel>
 
 			<push
-				channel="normal_alarms_23534534"
+				channel="normal_alarms"
 				secret="MyComplicatedMsgSecret"
 				subject="Info: $SENSORDESC$"
 				templateFile="/home/alertr/alertClientPushNotification/config/info_template.msg" />
@@ -379,7 +379,7 @@ The _alerts_ section configures the alerts of this client. In our tutorial confi
 			<alertLevel>2</alertLevel>
 
 			<push
-				channel="important_alarms_23534534"
+				channel="important_alarms"
 				secret="MyComplicatedMsgSecret"
 				subject="Alarm: $SENSORDESC$"
 				templateFile="/home/alertr/alertClientPushNotification/config/alarm_template.msg" />
@@ -398,7 +398,7 @@ Section _general_ is used to configure the basic alert settings. The _id_ attrib
 
 The _alertLevel_ sections set the alertLevel the alerts are triggered by. In our tutorial, one alert triggers by alertLevel 1 and one alert triggers by alertLevel 2.
 
-Section _push_ configures the push notification alert settings. The _channel_ attribute sets the channel on which the notification is sent. This is used to give you the possibility to reach multiple Android devices at once. In order to avoid collisions with channels of other users, please use a cryptic channel name. For more detailed information about channels, please read the corresponding [wiki article](Infrastructure#infrastructure_push). In our tutorial, we use two channels. One for an more verbose information notification and one for an alarm notification. The _secret_ attribute sets the secret that is used to encrypt your notification for the end-to-end encryption. This is important to prevent other users (or the alertr.de push server or google services) to read your notifications. The same value has also to be configured on all your Android devices. The _subject_ attribute sets the subject of the notification. For the subject, you can also use keywords that are replaced by the corresponding values of the received sensor alert. In this tutorial, we use the keyword "$SENSORDESC$" which is replaced by the description of the sensor alert. For a complete list of keywords, please take a look at the "config/example_template.msg" of your client installation. The _templateFile_ sets the location of the message template that is used to create the message of the notification. In this tutorial, two different templates are used. Both template files were created earlier in this tutorial ([Message Templates](#tutorial_configuration_msgtemplates)).
+Section _push_ configures the push notification alert settings. The _channel_ attribute sets the channel on which the notification is sent. This is used to give you the possibility to reach multiple Android devices at once. For more detailed information about channels, please read the corresponding [wiki article](Infrastructure#infrastructure_push). In our tutorial, we use two channels. One for an more verbose information notification and one for an alarm notification. The _secret_ attribute sets the secret that is used to encrypt your notification for the end-to-end encryption. This is important to prevent other users (or the alertr.de push server or google services) to read your notifications. The same value has also to be configured on all your Android devices. The _subject_ attribute sets the subject of the notification. For the subject, you can also use keywords that are replaced by the corresponding values of the received sensor alert. In this tutorial, we use the keyword "$SENSORDESC$" which is replaced by the description of the sensor alert. For a complete list of keywords, please take a look at the "config/example_template.msg" of your client installation. The _templateFile_ sets the location of the message template that is used to create the message of the notification. In this tutorial, two different templates are used. Both template files were created earlier in this tutorial ([Message Templates](#tutorial_configuration_msgtemplates)).
 
 
 <a name="tutorial_configuration_androidapp"/>
@@ -411,8 +411,14 @@ In order to receive push notifications with your Android device, you have to ins
 In the _Channel_ setting, we configure all channels this Android device is listening to. It is a comma separated list of channels. Since we want to listen to two different channels, we use the following value:
 
 ```bash
-normal_alarms_23534534, important_alarms_23534534
+normal_alarms, important_alarms
 
+```
+
+The _E-Mail Address_ setting is your used [alertr.de](https://alertr.de) username. It is used to link your configured channels to your account. For this tutorial, we used the username:
+
+```bash
+alertr@alertr.de
 ```
 
 The _Shared Secret_ setting is used to decrypt the received notification. For this, we use the same secret we configured before in our alertR client installation:
@@ -423,8 +429,6 @@ MyComplicatedMsgSecret
 ```
 
 The "Number of Notifications" setting sets the number of notifications that is stored on the Android app. In this tutorial, we set it to 100.
-
-The "Enable Notifications" option sets if the Android app should display a notification. We enable this option in our tutorial.
 
 
 <a name="tutorial_configuration_pushtesting"/>
