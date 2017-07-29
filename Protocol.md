@@ -30,6 +30,10 @@ In this document the protocol schematics for version 0.500 are shown.
 * [Sensor Alert Triggered](#protocol_schematics_fifo_sensor_sensoralert)
 * [State Change Of Sensor](#protocol_schematics_fifo_sensor_statechange)
 
+[Protocol Schematics: alertR Sensor Client Executer](#protocol_schematics_executer_sensor)
+* [Sensor Alert Triggered](#protocol_schematics_executer_sensor_sensoralert)
+* [State Change Of Sensor](#protocol_schematics_executer_sensor_statechange)
+
 [Protocol Schematics: alertR Manager Client Database](#protocol_schematics_manager_database)
 * [Option Change](#protocol_schematics_manager_database_option)
 
@@ -1237,6 +1241,104 @@ Example on a bash shell (sets state of the sensor to "triggered" and also update
 ```bash
 
 sqall@pc:~/alertR/sensorClientFIFO$ echo '{"message": "statechange", "payload": {"state": 1, "dataType": 1, "data": 42}}' > sensor0fifo
+
+```
+
+
+<a name="protocol_schematics_executer_sensor"/>
+# Protocol Schematics: alertR Sensor Client Executer
+
+The following describes the protocol that is used by the executed command of the alertR Sensor Client Executer. The executed command has to use the following protocol as generated output to control the sensor state.
+
+
+<a name="protocol_schematics_executer_sensor_sensoralert"/>
+### Sensor Alert Triggered
+
+A sensor alert is triggered either for the state "triggered" or "normal". Optional data can be sent with a sensor alert as well as data the sensor normally holds.
+
+```python
+
+json(
+	dict(
+		message = "sensoralert"
+		payload = dict(
+			state = state (0 or 1)
+
+			hasOptionalData = (true or false)
+
+			# Only send/processed when hasOptionalData = true.
+			optionalData = dict(
+				# Optional: message that for example can be displayed
+				# by notification alert clients.
+				message = "message string"
+			)
+
+			# Gives the type of the carried data.
+			# If type is "none", data field is not set.
+			dataType = (0 = none, 1 = int, 2 = float)
+			data = <int/float> (not processed if type "none")
+
+			# Flag indicates if this sensor alert also holds
+			# the data the sensor has. For example, the data send
+			# with this alarm message could be the data that triggered
+			# the alarm, but not necessarily the data the sensor
+			# currently holds. Therefore, this flag indicates
+			# if the data contained by this message is also the
+			# current data of the sensor and can be used for example
+			# to update the data the sensor has.
+			hasLatestData = (true or false)
+
+			# Flag indicates if this sensor alert also changes
+			# the state the sensor has. For example, a timeout sensor
+			# could watch multiple hosts and has the state "triggered"
+			# when at least one host has timed out. When one host
+			# connects back and still at least one host is timed out,
+			# the sensor can issue a sensor alert for the "normal"
+			# state of the host that connected back, but the sensor
+			# can still has the state "triggered".
+			changeState = (true or false)
+		)
+	)
+)
+
+```
+
+Example output of an executed command (triggers a sensor alert with the state "triggered" that does not hold sensor data but has a message as optional data):
+
+```bash
+{"message": "sensoralert", "payload": {"state": 1, "hasOptionalData": true, "optionalData": {"message": "test sensor alert"}, "dataType": 0, "hasLatestData": false, "changeState": true}}
+
+```
+
+
+<a name="protocol_schematics_executer_sensor_statechange"/>
+### State Change Of Sensor
+
+The state of the sensor is set to either "triggered" or "normal". The sensor can also hold data. This message only changes the state of the sensor but does not trigger a sensor alert.
+
+```python
+
+json(
+	dict(
+		message = "statechange"
+		payload = dict(
+			state = state (0 or 1)
+
+			# Gives the type of the carried data.
+			# If type is "none", data field is not set.
+			dataType = (0 = none, 1 = int, 2 = float)
+			data = <int/float> (not processed if type "none")
+		)
+	)
+)
+
+```
+
+Example output of an executed command (sets state of the sensor to "triggered" and also updates the integer data the sensor holds):
+
+```bash
+
+{"message": "statechange", "payload": {"state": 1, "dataType": 1, "data": 42}}
 
 ```
 
