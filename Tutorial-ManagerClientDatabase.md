@@ -136,7 +136,7 @@ mysql> GRANT ALL ON alertr_db_mgr.* TO 'alertr_db_mgr'@'localhost';
 
 ```
 
-This sets up the database user "alertr_db_mgr" with the password "secret_password" and grants it full access to the newly created database "alertr_db_mgr".
+This sets up the database user "alertr_db_mgr" with the password "secret_password" and grants it full access to the newly created database "alertr_db_mgr". Please make sure that only this alertR instance uses the created database "alertr_db_mgr" on this MySQL server. Otherwise the instances will corrupt each others data.
 
 
 <a name="tutorial_configuration"/>
