@@ -12,6 +12,7 @@ Before you try to install an alertR system, please read the [Infrastructure](Inf
 
 
 <a name="installing_alertr_install"/>
+
 ## How to install an alertR instance?
 
 Since version 0.225, alertR brings its own installation script. It can be used to download an arbitrary alertR instance from this repository. The whole installation process is divided into five steps:

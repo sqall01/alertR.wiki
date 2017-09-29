@@ -61,12 +61,14 @@ In this document the database layout is shown for version 0.500.
 
 
 <a name="database_layout_server"/>
+
 # Database Layout - alertR Server
 
 In the following the database layout of the alertR server is described.
 
 
 <a name="database_layout_server_internals"/>
+
 ## Internals
 
 Used for internal settings/options/values that should not be changed from the outside.
@@ -78,6 +80,7 @@ table: **internals**
 
 
 <a name="database_layout_server_options"/>
+
 ## Options
 
 Used for options of the alert system (at the moment only if active or not).
@@ -89,6 +92,7 @@ table **options**
 
 
 <a name="database_layout_server_nodes"/>
+
 ## Nodes
 
 Used for each client that connects to the server.
@@ -106,6 +110,7 @@ table **nodes**
 
 
 <a name="database_layout_server_sensors"/>
+
 ## Sensors
 
 Used for each sensor watched by a client.
@@ -122,6 +127,7 @@ table **sensors**
 
 
 <a name="database_layout_server_sensors_alert_levels"/>
+
 ## SensorsAlertLevels
 
 Used for the registered alert levels (you can think of an alert level as a group) for sensors.
@@ -132,6 +138,7 @@ table **sensorsAlertLevels**
 
 
 <a name="database_layout_server_sensors_data_int"/>
+
 ## SensorsDataInt
 
 Used to store the integer data of the corresponding sensor.
@@ -142,6 +149,7 @@ table **sensorsDataInt**
 
 
 <a name="database_layout_server_sensors_data_float"/>
+
 ## SensorsDataFloat
 
 Used to store the floating point data of the corresponding sensor.
@@ -152,6 +160,7 @@ table **sensorsDataFloat**
 
 
 <a name="database_layout_server_sensor_alerts"/>
+
 ## SensorAlerts
 
 Used for a triggered sensor alert (will be deleted after it is processed).
@@ -169,6 +178,7 @@ table **sensorAlerts**
 
 
 <a name="database_layout_server_sensor_alerts_data_int"/>
+
 ## SensorAlertsDataInt
 
 Used to store the integer data of the corresponding sensor alert.
@@ -179,6 +189,7 @@ table **sensorAlertsDataInt**
 
 
 <a name="database_layout_server_sensor_alerts_data_float"/>
+
 ## SensorAlertsDataFloat
 
 Used to store the floating point data of the corresponding sensor alert.
@@ -189,6 +200,7 @@ table **sensorAlertsDataFloat**
 
 
 <a name="database_layout_server_alerts"/>
+
 ## Alerts
 
 Used for each alert that is managed by a client. It has to be notified by the server when a sensor alert has triggered.
@@ -201,6 +213,7 @@ table **alerts**
 
 
 <a name="database_layout_server_alerts_alert_levels"/>
+
 ## AlertsAlertLevels
 
 Used for the registered alert levels (you can think of an alert level as a group) for registered alerts.
@@ -211,6 +224,7 @@ table **alertsAlertLevels**
 
 
 <a name="database_layout_server_managers"/>
+
 ## Managers
 
 Used for all registered manager clients.
@@ -222,12 +236,14 @@ table **managers**
 
 
 <a name="database_layout_db_manager"/>
+
 # Database Layout - alertR Manger Client Database
 
 In the following the database layout of the alertR Manger Client Database is described.
 
 
 <a name="database_layout_db_manager_internals"/>
+
 ## Internals
 
 Used for internal settings/options/values that should not be changed from the outside.
@@ -239,6 +255,7 @@ table: **internals**
 
 
 <a name="database_layout_db_manager_options"/>
+
 ## Options
 
 Used for options of the alert system (at the moment only if active or not).
@@ -250,6 +267,7 @@ table **options**
 
 
 <a name="database_layout_db_manager_nodes"/>
+
 ## Nodes
 
 Used for each client that connects to the server.
@@ -267,6 +285,7 @@ table **nodes**
 
 
 <a name="database_layout_db_manager_sensors"/>
+
 ## Sensors
 
 Used for each sensor watched by a client.
@@ -283,6 +302,7 @@ table **sensors**
 
 
 <a name="database_layout_db_manager_sensors_alert_levels"/>
+
 ## SensorsAlertLevels
 
 Used for the registered alert levels (you can think of an alert level as a group) for sensors.
@@ -293,6 +313,7 @@ table **sensorsAlertLevels**
 
 
 <a name="database_layout_db_manager_sensors_data_int"/>
+
 ## SensorsDataInt
 
 Used to store the integer data of the corresponding sensor.
@@ -303,6 +324,7 @@ table **sensorsDataInt**
 
 
 <a name="database_layout_db_manager_sensors_data_float"/>
+
 ## SensorsDataFloat
 
 Used to store the floating point data of the corresponding sensor.
@@ -313,6 +335,7 @@ table **sensorsDataFloat**
 
 
 <a name="database_layout_db_manager_sensor_alerts"/>
+
 ## SensorAlerts
 
 Used for a triggered sensor alert (will be stored for the time given in the configuration file).
@@ -328,6 +351,7 @@ table **sensorAlerts**
 
 
 <a name="database_layout_db_manager_sensor_alerts_alert_levels"/>
+
 ## SensorAlertsAlertLevels
 
 Used for the alert levels that are triggered by the sensor alert.
@@ -338,6 +362,7 @@ table **sensorAlertsAlertLevels**
 
 
 <a name="database_layout_db_manager_sensor_alerts_data_int"/>
+
 ## SensorAlertsDataInt
 
 Used to store the integer data of the corresponding sensor.
@@ -348,6 +373,7 @@ table **sensorAlertsDataInt**
 
 
 <a name="database_layout_db_manager_sensor_alerts_data_float"/>
+
 ## SensorAlertsDataFloat
 
 Used to store the floating point data of the corresponding sensor.
@@ -358,6 +384,7 @@ table **sensorAlertsDataFloat**
 
 
 <a name="database_layout_db_manager_alerts"/>
+
 ## Alerts
 
 Used for each alert that is managed by a client.
@@ -370,6 +397,7 @@ table **alerts**
 
 
 <a name="database_layout_db_manager_alerts_alert_levels"/>
+
 ## AlertsAlertLevels
 
 Used for the registered alert levels (you can think of an alert level as a group) for registered alerts.
@@ -380,6 +408,7 @@ table **alertsAlertLevels**
 
 
 <a name="database_layout_db_manager_managers"/>
+
 ## Managers
 
 Used for all registered manager clients.
@@ -391,6 +420,7 @@ table **managers**
 
 
 <a name="database_layout_db_manager_alert_levels"/>
+
 ## AlertLevels
 
 Used for all registered manager clients.
@@ -404,6 +434,7 @@ table **alertLevels**
 
 
 <a name="database_layout_db_manager_events"/>
+
 ## Events
 
 Used to store all received events.
@@ -415,6 +446,7 @@ table **events**
 
 
 <a name="database_layout_db_manager_events_sensor_alert"/>
+
 ## EventsSensorAlert
 
 Used to store all sensor alert events.
@@ -427,6 +459,7 @@ table **eventsSensorAlert**
 
 
 <a name="database_layout_db_manager_events_state_change"/>
+
 ## EventsStateChange
 
 Used to store all state change events.
@@ -440,6 +473,7 @@ table **eventsStateChange**
 
 
 <a name="database_layout_db_manager_events_connected_change"/>
+
 ## EventsConnectedChange
 
 Used to store all connected change events.
@@ -453,6 +487,7 @@ table **eventsConnectedChange**
 
 
 <a name="database_layout_db_manager_events_sensor_timeout"/>
+
 ## EventsSensorTimeOut
 
 Used to store all sensor time out events.
@@ -465,6 +500,7 @@ table **eventsSensorTimeOut**
 
 
 <a name="database_layout_db_manager_events_new_version"/>
+
 ## EventsNewVersion
 
 Used to store all new version available events.
@@ -480,6 +516,7 @@ table **eventsNewVersion**
 
 
 <a name="database_layout_db_manager_events_new_option"/>
+
 ## EventsNewOption
 
 Used to store all new option appeared events.
@@ -492,6 +529,7 @@ table **eventsNewOption**
 
 
 <a name="database_layout_db_manager_events_new_node"/>
+
 ## EventsNewNode
 
 Used to store all new node appeared events.
@@ -504,6 +542,7 @@ table **eventsNewNode**
 
 
 <a name="database_layout_db_manager_events_new_sensor"/>
+
 ## EventsNewSensor
 
 Used to store all new sensor appeared events.
@@ -516,6 +555,7 @@ table **eventsNewSensor**
 
 
 <a name="database_layout_db_manager_events_new_alert"/>
+
 ## EventsNewAlert
 
 Used to store all new alert appeared events.
@@ -527,6 +567,7 @@ table **eventsNewAlert**
 
 
 <a name="database_layout_db_manager_events_new_manager"/>
+
 ## EventsNewManager
 
 Used to store all new manager appeared events.
@@ -538,6 +579,7 @@ table **eventsNewManager**
 
 
 <a name="database_layout_db_manager_events_change_option"/>
+
 ## EventsChangeOption
 
 Used to store all option change events.
@@ -550,6 +592,7 @@ table **eventsChangeOption**
 
 
 <a name="database_layout_db_manager_events_change_node"/>
+
 ## EventsChangeNode
 
 Used to store all node change events.
@@ -571,6 +614,7 @@ table **eventsChangeNode**
 
 
 <a name="database_layout_db_manager_events_change_sensor"/>
+
 ## EventsChangeSensor
 
 Used to store all sensor change events.
@@ -586,6 +630,7 @@ table **eventsChangeSensor**
 
 
 <a name="database_layout_db_manager_events_change_alert"/>
+
 ## EventsChangeAlert
 
 Used to store all alert change events.
@@ -599,6 +644,7 @@ table **eventsChangeAlert**
 
 
 <a name="database_layout_db_manager_events_change_manager"/>
+
 ## EventsChangeManager
 
 Used to store all manager change events.
@@ -610,6 +656,7 @@ table **eventsChangeManager**
 
 
 <a name="database_layout_db_manager_events_delete_node"/>
+
 ## EventsDeleteNode
 
 Used to store all node delete events.
@@ -622,6 +669,7 @@ table **eventsDeleteNode**
 
 
 <a name="database_layout_db_manager_events_delete_sensor"/>
+
 ## EventsDeleteSensor
 
 Used to store all sensor delete events.
@@ -632,6 +680,7 @@ table **eventsDeleteSensor**
 
 
 <a name="database_layout_db_manager_events_delete_alert"/>
+
 ## EventsDeleteAlert
 
 Used to store all alert delete events.
@@ -642,6 +691,7 @@ table **eventsDeleteAlert**
 
 
 <a name="database_layout_db_manager_events_delete_manager"/>
+
 ## EventsDeleteManager
 
 Used to store all manager delete events.
@@ -652,6 +702,7 @@ table **eventsDeleteManager**
 
 
 <a name="database_layout_db_manager_events_data_int"/>
+
 ## EventsDataInt
 
 Used to store the integer data of the corresponding event.
@@ -662,6 +713,7 @@ table **eventsDataInt**
 
 
 <a name="database_layout_db_manager_events_data_float"/>
+
 ## EventsDataFloat
 
 Used to store the floating point data of the corresponding event.
