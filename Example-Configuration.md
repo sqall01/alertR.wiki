@@ -20,6 +20,7 @@ In this document, we give a simple basic configuration example of the alertR ser
 
 
 <a name="example_configuration_basic"/>
+
 # Basic Example Configuration
 
 In this basic configuration example we only use a simple self-generated certificate for the server. No self-generated CA or signing is needed. The clients are configured to not offer a certificate for there authentication. This is a simple configuration that can be used in a home environment which is not reachable from the Internet.
@@ -31,6 +32,7 @@ The example is written for version 0.300.
 
 
 <a name="alertr_server"/>
+
 ## alertR Server
 
 In this example we use the MySQL database as storage backend for the alertR server.
@@ -486,6 +488,7 @@ root@raspberrypi:/home/pi/server/config# vim config.xml
 
 
 <a name="alertr_sensor_client_ping"/>
+
 ## alertR Sensor Client Ping
 
 ```bash
@@ -756,6 +759,7 @@ root@raspberrypi:/home/someUser/sensorClientPing/config# vim config.xml
 
 
 <a name="alertr_sensor_client_raspberry_pi"/>
+
 ## alertR Sensor Client Raspberry Pi
 
 ```bash
@@ -1103,6 +1107,7 @@ root@raspberrypi:/home/someUser/sensorClientRaspberryPi/config# vim config.xml
 
 
 <a name="alertr_alert_client_dbus"/>
+
 ## alertR Alert Client D-Bus
 
 ```bash
@@ -1246,6 +1251,7 @@ sqall@pc:/home/sqall/alertrdbus/config# vim config.xml
 
 
 <a name="alertr_alert_client_raspberry_pi"/>
+
 ## alertR Alert Client Raspberry Pi
 
 ```bash
@@ -1386,6 +1392,7 @@ root@raspberrypi:/home/pi/alertClientRaspberryPi/config# vim config.xml
 
 
 <a name="alertr_manager_client_database" />
+
 ## alertR Manger Client Database
 
 ```bash
@@ -1536,6 +1543,7 @@ sqall@webserver:~/alertR/alertRmanagerDatabase/config$ vim config.xml
 
 
 <a name="alertr_web_mobile_manager"/>
+
 ## alertR Web Mobile Manager
 
 In this example we use Apache as webserver. We assume that you already installed/configured the alertR Manager Client Database (an example for the configuration of the manager client mobile can be found [here](#alertr_manager_client_database).) Also, the webserver is installed on the same host as the database manager to have a direct access to the local UNIX socket server of the database manager.
@@ -1593,6 +1601,7 @@ Re-type new password: <SECRET>
 
 
 <a name="alertr_manager_client_keypad"/>
+
 ## alertR Manager Client Keypad
 
 In this example, we used this monitor:
@@ -1753,6 +1762,7 @@ With this configuration the keypad manager will be started automatically on tty1
 
 
 <a name="alertr_alert_client_xbmc"/>
+
 ## alertR Alert Client XBMC
 
 ```bash
@@ -1910,6 +1920,7 @@ someUser@xbmc:~/alertClientXBMC/config# vim config.xml
 
 
 <a name="alertr_sensor_client_fifo"/>
+
 ## alertR Sensor Client FIFO
 
 In this example the FIFO sensor is used to trigger an alert every time an incoming call is recognized by an asterisk server. If for example the "alertR Alert Client Dbus" or the "alertR Alert Client XBMC" handles the triggered alerts, the number of the incoming call is also displayed.

@@ -19,6 +19,7 @@ In this document a tutorial for the version 0.500 is given.
 
 
 <a name="tutorial"/>
+
 # Tutorial
 
 This tutorial describes the basic configuration of the alertR Manager Client Console. It can be used as foundation to develop an own alertR system setup. This tutorial assumes you have set up the alertR Server according to the provided [Server Tutorial](Tutorial-Server).
@@ -52,6 +53,7 @@ This client is a manager client for the alert system. It shows the current state
 
 
 <a name="tutorial_installation"/>
+
 ## Installation
 
 In order to install the alertR Manager Client Console, we first have to fulfill all prerequisites. On a Debian/Ubuntu Linux you can install everything with the following commands:
@@ -78,18 +80,21 @@ sqall@towel:~$ python alertRinstaller.py -i managerClientConsole -t ./managerCli
 
 
 <a name="tutorial_configuration"/>
+
 ## Configuration
 
 The following describes the configuration of the alertR Manager Client Console. It shows a basic configuration that can be used as a template for own installations.
 
 
 <a name="tutorial_configuration_cert"/>
+
 ### Certificate
 
 For security reasons, the alertR system enforces a TLS connection. During the [installation of the alertR server](Tutorial-Server#tutorial_configuration_cert), you created a certificate file with the name _alertr_server.crt_. This file is needed by the client in order to verify the connection. Please copy it to the host you are installing this client on. This tutorial assumes that you have stored the certificate file in the following location: _/home/sqall/managerClientConsole/config/alertr_server.crt_.
 
 
 <a name="tutorial_configuration_usercreds"/>
+
 ### User Credentials
 
 The client has to authenticate itself before it can work with the server. Therefore, we need to set up user credentials on the alertR server for this client. We add the following line to the server user credentials file _/home/alertr/server/config/users.csv_ (which was set up during the [server installation](Tutorial-Server#tutorial_configuration_usersfile).):
@@ -104,6 +109,7 @@ Remember to restart the alertR server in order to activate the user credentials.
 
 
 <a name="tutorial_configuration_configfile"/>
+
 ### Configuration File
 
 Every alertR installation has a template configuration file with detailed comments that describe the functionality of each option. To use it as a draft, you can just copy the template file and modify your new configuration file.
@@ -125,6 +131,7 @@ In this tutorial, we are going through each of these parts separately and descri
 
 
 <a name="tutorial_configuration_configfile_general"/>
+
 #### General
 
 The _general_ section is used for options such as certificate file location. In our tutorial configuration, the section looks like this:
@@ -170,6 +177,7 @@ Section _connection_ is used to configure the connection to the server. The _per
 
 
 <a name="tutorial_configuration_configfile_smtp"/>
+
 #### SMTP
 
 The _smtp_ section is used for options that configure the used SMTP server. In our tutorial configuration, the section looks like this:
@@ -197,6 +205,7 @@ Section _server_ is used to configure the SMTP server that is used to send the e
 
 
 <a name="tutorial_configuration_configfile_update"/>
+
 #### Update
 
 The _update_ section is used for options such as update checking. In our tutorial configuration, the section looks like this:
@@ -226,6 +235,7 @@ Section _server_ is used to configure the remote update repository. Normally, th
 
 
 <a name="tutorial_configuration_configfile_manager"/>
+
 #### Manager
 
 The _manager_ section configures special options of this client. In our tutorial configuration, the section looks like this:
@@ -257,6 +267,7 @@ Section _console_ is used to configure the graphical properties of the console. 
 
 
 <a name="tutorial_configuration_starting"/>
+
 ### Starting the Client
 
 Since this client is used directly by the user, it has no autostart options. Just start the client directly.
@@ -273,6 +284,7 @@ The output should look something like this:
 
 
 <a name="tutorial_troubleshooting"/>
+
 ## Troubleshooting
 
 If you experience problems, please check the log file first. If it is not helpful, change the log level to DEBUG and check again.

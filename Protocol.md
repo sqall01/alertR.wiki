@@ -42,16 +42,19 @@ In this document the protocol schematics for version 0.500 are shown.
 
 
 <a name="protocol_schematics_alertr"/>
+
 # Protocol Schematics: alertR System
 
 The RTS/CTS messages are inspired from the WiFi standards. The used connection between client and server are a shared channel. Every side can start the communication any time. This means server and client can collide when they start to communicate with each other. In order to prevent this, the communication initiator has to request the channel (RTS - request-to-send) and the other side has to grant the channel (CTS - clear-to-send). When both parties collide during the RTS/CTS messages, each one backoffs a random time between 0 and 1 second. This assures that only one party will get the channel at a given time.
 
 
 <a name="protocol_schematics_all"/>
+
 ## Client: All (General)
 
 
 <a name="protocol_schematics_all_error"/>
+
 ### Error Response
 
 The error response of a client or server.
@@ -68,6 +71,7 @@ c->s/s->c:	json(
 
 
 <a name="protocol_schematics_all_init"/>
+
 ### Communication Initialization (First Part)
 
 A client initializes communication to the server (all clients).
@@ -112,6 +116,7 @@ s->c:	json(
 
 
 <a name="protocol_schematics_ping"/>
+
 ### Ping Request
 
 A client Ping request that is sent to the server.
@@ -165,10 +170,12 @@ s->c:	json(
 
 
 <a name="protocol_schematics_sensor"/>
+
 ## Client: Sensor
 
 
 <a name="protocol_schematics_sensor_init"/>
+
 ### Communication Initialization (Second Part)
 
 The client initializes the communication to the server.
@@ -245,6 +252,7 @@ s->c:	json(
 
 
 <a name="protocol_schematics_sensor_update"/>
+
 ### Sensor Status Update
 
 The client sends a complete sensor status update.
@@ -319,6 +327,7 @@ s->c:	json(
 
 
 <a name="protocol_schematics_sensor_sensoralert"/>
+
 ### Sensor Alert Triggered
 
 The client sends the notification to the server that a sensor alert has been triggered.
@@ -408,6 +417,7 @@ s->c:	json(
 
 
 <a name="protocol_schematics_sensor_statechange"/>
+
 ### State Change Of Sensor
 
 The client sends the notification to the server that the state of a sensor has changed (only sent if no sensor alert was triggered).
@@ -468,10 +478,12 @@ s->c:	json(
 
 
 <a name="protocol_schematics_manager"/>
+
 ## Client: Manager
 
 
 <a name="protocol_schematics_manager_init"/>
+
 ### Communication Initialization (Second Part)
 
 ```python
@@ -516,6 +528,7 @@ s->c:	json(
 
 
 <a name="protocol_schematics_manager_update"/>
+
 ### Alert System State Update
 
 A complete alert system state update is sent from the server to the client.
@@ -703,6 +716,7 @@ c->s:	json(
 
 
 <a name="protocol_schematics_manager_option"/>
+
 ### Option Change
 
 The client sends an option change to the server.
@@ -759,6 +773,7 @@ s->c:	json(
 
 
 <a name="protocol_schematics_manager_sensoralert"/>
+
 ### Sensor Alert Triggered
 
 The server sends the notification to the client that a sensor alert has been triggered.
@@ -863,6 +878,7 @@ c->s:	json(
 
 
 <a name="protocol_schematics_manager_statechange"/>
+
 ### State Change Of Sensor
 
 The server sends the notification to the client that the state of a sensor has changed (only sent if no sensor alert was triggered).
@@ -923,10 +939,12 @@ c->s:	json(
 
 
 <a name="protocol_schematics_alert"/>
+
 ## Client: Alert
 
 
 <a name="protocol_schematics_alert_init"/>
+
 ### Communication Initialization (Second Part)
 
 The client initializes the communication to the server.
@@ -989,6 +1007,7 @@ s->c:	json(
 
 
 <a name="protocol_schematics_alert_sensoralert"/>
+
 ### Sensor Alert Triggered
 
 The server sends the notification to the client that a sensor alert has been triggered.
@@ -1093,6 +1112,7 @@ c->s:	json(
 
 
 <a name="protocol_schematics_alert_sensoralertsoff"/>
+
 ### Sensor Alerts Deactivated
 
 The server sends to the client that all sensor alerts were deactivated.
@@ -1146,6 +1166,7 @@ c->s:	json(
 
 
 <a name="protocol_schematics_fifo_sensor"/>
+
 # Protocol Schematics: alertR Sensor Client FIFO
 
 The following describes the protocol that is used by the FIFO file of the
@@ -1153,6 +1174,7 @@ alertR Sensor Client FIFO.
 
 
 <a name="protocol_schematics_fifo_sensor_sensoralert"/>
+
 ### Sensor Alert Triggered
 
 A sensor alert is triggered either for the state "triggered" or "normal". Optional data can be sent with a sensor alert as well as data the sensor normally holds.
@@ -1214,6 +1236,7 @@ sqall@pc:~/alertR/sensorClientFIFO$ echo '{"message": "sensoralert", "payload": 
 
 
 <a name="protocol_schematics_fifo_sensor_statechange"/>
+
 ### State Change Of Sensor
 
 The state of the sensor is set to either "triggered" or "normal". The sensor can also hold data. This message only changes the state of the sensor but does not trigger a sensor alert.
@@ -1246,12 +1269,14 @@ sqall@pc:~/alertR/sensorClientFIFO$ echo '{"message": "statechange", "payload": 
 
 
 <a name="protocol_schematics_executer_sensor"/>
+
 # Protocol Schematics: alertR Sensor Client Executer
 
 The following describes the protocol that is used by the executed command of the alertR Sensor Client Executer. The executed command has to use the following protocol as generated output to control the sensor state.
 
 
 <a name="protocol_schematics_executer_sensor_sensoralert"/>
+
 ### Sensor Alert Triggered
 
 A sensor alert is triggered either for the state "triggered" or "normal". Optional data can be sent with a sensor alert as well as data the sensor normally holds.
@@ -1312,6 +1337,7 @@ Example output of an executed command (triggers a sensor alert with the state "t
 
 
 <a name="protocol_schematics_executer_sensor_statechange"/>
+
 ### State Change Of Sensor
 
 The state of the sensor is set to either "triggered" or "normal". The sensor can also hold data. This message only changes the state of the sensor but does not trigger a sensor alert.
@@ -1344,6 +1370,7 @@ Example output of an executed command (sets state of the sensor to "triggered" a
 
 
 <a name="protocol_schematics_manager_database"/>
+
 # Protocol Schematics: alertR Manager Client Database
 
 The following describes the protocol that is used by the UNIX TCP socket
@@ -1351,6 +1378,7 @@ server of the alertR Manager Client Database. In this case, "s" (server) is the 
 
 
 <a name="protocol_schematics_manager_database_option"/>
+
 ### Option Change
 
 When the alertR Manager Client Database receives this message, it forwards
@@ -1384,12 +1412,14 @@ s->c:	json(
 
 
 <a name="protocol_schematics_alert_push"/>
+
 # Protocol Schematics: alertR Alert Client Push Notification
 
 The following describes the protocol that is used by the push notification service. In this case, "s" (server) is the alertr.de push service and "c" (client) is the alertR Alert Client Push Notification (or any entity that directly connects to the push service).
 
 
 <a name="protocol_schematics_alert_push_notification"/>
+
 ### Push Notification
 
 When the alertR Alert Client Push Notification receives a sensor alert, it generates a notification message and sends it to the alertr.de push service.

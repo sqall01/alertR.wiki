@@ -11,10 +11,12 @@ In this document the update process of an alertR instance to a newer version is 
 
 
 <a name="updating_alertr"/>
+
 # Updating alertR
 
 
 <a name="updating_alertr_update"/>
+
 ## How to update your alertR instance?
 
 Since version 0.225, the update process is divided into four steps:
@@ -30,6 +32,7 @@ NOTE: The update process will overwrite all files (excluding configuration files
 
 
 <a name="updating_alertr_update_example"/>
+
 ## Example on how to update an alertR instance.
 
 Here is an example on how to update a local alertR instance. In this example, the current running alertR instance has version 0.300-0 and the newly available is 0.400-0.
@@ -71,6 +74,7 @@ As you can see, the update script warns you that you have to update the local co
 
 
 <a name="updating_alertr_reset"/>
+
 ## How to reset your modified local alertR instance?
 
 If you have modified the code of your local alertR instance and want to change it back to the original code, you can use the update script as well. You just have to use the "force" argument in order to let the update script skip the version checks. This can be done by executing "python alertRupdate.py -u -f".

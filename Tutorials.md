@@ -32,6 +32,7 @@ Note, at the moment new tutorials are written. Since not all tutorials are finis
 
 
 <a name="alert_client_executer"/>
+
 ## alertR Alert Client Executer
 
 This tutorial describes the basic installation and configuration of the alertR Alert Client Executer. The client is described as the following by the installation script:
@@ -65,6 +66,7 @@ This client handles triggered alerts and is written to execute a configured scri
 
 
 <a name="alert_client_push"/>
+
 ## alertR Alert Client Push Notification
 
 This tutorial describes the basic installation and configuration of the alertR Alert Client Push Notification. The client is described as the following by the installation script:
@@ -98,6 +100,7 @@ This client handles triggered sensor alerts and is written to send a push notifi
 
 
 <a name="manager_client_console"/>
+
 ## alertR Manager Client Console
 
 This tutorial describes the basic installation and configuration of the alertR Manager Client Console. The client is described as the following by the installation script:
@@ -131,6 +134,7 @@ This client is a manager client for the alert system. It shows the current state
 
 
 <a name="manager_client_database"/>
+
 ## alertR Manager Client Database
 
 This tutorial describes the basic installation and configuration of the alertR Manger Client Database. The client is described as the following by the installation script:
@@ -164,6 +168,7 @@ This client stores the state of the alert system in a database for external usag
 
 
 <a name="sensor_client_executer"/>
+
 ## alertR Sensor Client Executer
 
 This tutorial describes the basic installation and configuration of the alertR Sensor Client Executer. The client is described as the following by the installation script:
@@ -197,6 +202,7 @@ This client handles watchdog scripts as sensors and informs the server if a sens
 
 
 <a name="sensor_client_ping"/>
+
 ## alertR Sensor Client Ping
 
 This tutorial describes the basic installation and configuration of the alertR Sensor Client Ping. The client is described as the following by the installation script:
@@ -230,6 +236,7 @@ This client is specialized to just ping a server as a sensor and informing the a
 
 
 <a name="sensor_client_raspberry_switch_polling"/>
+
 ## alertR Sensor Client Raspberry Pi - Switch (Polling)
 
 This tutorial describes the basic installation and configuration of the alertR Sensor Client Raspberry Pi. It focuses on connecting two switches (one switch that monitors a window and one mechanical switch) to the Raspberry Pi. The client is described as the following by the installation script:
@@ -263,6 +270,7 @@ This client handles Raspberry Pi GPIO pins as sensors. It either polls the state
 
 
 <a name="sensor_client_raspberry_door_bell_interrupt"/>
+
 ## alertR Sensor Client Raspberry Pi - Door Bell (Interrupt)
 
 This tutorial describes the basic installation and configuration of the alertR Sensor Client Raspberry Pi. It focuses on connecting a door bell to the Raspberry Pi. The client is described as the following by the installation script:
@@ -296,6 +304,7 @@ This client handles Raspberry Pi GPIO pins as sensors. It either polls the state
 
 
 <a name="server"/>
+
 ## alertR Server
 
 This tutorial describes the basic installation and configuration of the alertR Server. The client is described as the following by the installation script:

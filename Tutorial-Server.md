@@ -24,6 +24,7 @@ In this document a tutorial for the version 0.500 is given.
 
 
 <a name="tutorial"/>
+
 # Tutorial
 
 This tutorial describes the basic configuration of the alertR server. It can be used as foundation to develop an own alertR system setup. If you are not familiar yet with the basic alertR terminology and how the infrastructure looks like, please read the article [Infrastructure](Infrastructure) first.
@@ -57,6 +58,7 @@ This is the server that handles the logic of the alert system. It is mandatory i
 
 
 <a name="tutorial_installation"/>
+
 ## Installation
 
 In order to install the alertR server, we first have to fulfill all prerequisites. On a Debian/Ubuntu Linux you can install everything with the following commands:
@@ -114,12 +116,14 @@ alertr@towel:~$ python alertRinstaller.py -i server -t ./server/
 
 
 <a name="tutorial_configuration"/>
+
 ## Configuration
 
 The following describes the configuration of the alertR server. It shows a basic configuration that can be used as a template for own installations.
 
 
 <a name="tutorial_configuration_cert"/>
+
 ### Certificate
 
 For security reasons, the alertR system enforces a TLS connection. This means that you have to create your own certificate before you can start the server. With the following commands, you can create a self-signed certificate that can be used by the alertR server:
@@ -182,6 +186,7 @@ Additionally, alertR supports client certificates. This means that a client must
 
 
 <a name="tutorial_configuration_alert_levels"/>
+
 ### AlertLevels
 
 Before starting to configure your alertR server, you have to think about the infrastructure design you want to have. Specifically, you have to think about the alertLevels you are going to need. In this tutorial, we setup the following alertLevels:
@@ -200,6 +205,7 @@ AlertLevel _2_ is used for sensors that trigger urgent sensorAlerts, such as a b
 
 
 <a name="tutorial_configuration_configfile"/>
+
 ### Configuration File
 
 Every alertR installation has a template configuration file with detailed comments that describe the functionality of each option. To use it as a draft, you can just copy the template file and modify your new configuration file.
@@ -222,6 +228,7 @@ In this tutorial, we are going through each of these parts separately and descri
 
 
 <a name="tutorial_configuration_configfile_general"/>
+
 #### General
 
 The _general_ section is used for options such as certificate file locations. In our tutorial configuration, the section looks like this:
@@ -260,6 +267,7 @@ Section _survey_ is used to configure if you are participating in the alertR sur
 
 
 <a name="tutorial_configuration_configfile_smtp"/>
+
 #### SMTP
 
 The _smtp_ section is used for options that configure the used SMTP server. In our tutorial configuration, the section looks like this:
@@ -287,6 +295,7 @@ Section _server_ is used to configure the SMTP server that is used to send the e
 
 
 <a name="tutorial_configuration_configfile_update"/>
+
 #### Update
 
 The _update_ section is used for options such as update checking. In our tutorial configuration, the section looks like this:
@@ -316,6 +325,7 @@ Section _server_ is used to configure the remote update repository. Normally, th
 
 
 <a name="tutorial_configuration_configfile_storage"/>
+
 #### Storage
 
 The _storage_ section is used for options such as the used user back-end. In our tutorial configuration, the section looks like this:
@@ -345,6 +355,7 @@ Section _storageBackend_ is used to configure the storage which holds the data o
 
 
 <a name="tutorial_configuration_configfile_alertlevels"/>
+
 #### AlertLevels
 
 The _alertLevels_ section configures the [AlertLevels](#tutorial_configuration_alert_levels). In our tutorial configuration, the section looks like this:
@@ -410,6 +421,7 @@ Section _rules_ sets up the rules that can be used by an alertLevel. The _activa
 
 
 <a name="tutorial_configuration_configfile_internalsensors"/>
+
 #### Internal Sensors
 
 The _internalSensors_ section is used for options that configure the internal sensors that are used by the alertR server for fail states. In our tutorial configuration, the section looks like this:
@@ -446,6 +458,7 @@ Section _nodeTimeout_ is used to configure the internal sensor that triggers a s
 
 
 <a name="tutorial_configuration_usersfile"/>
+
 ### Users File
 
 The alertR server needs to authenticate the clients that connect to the server. As a result, it needs some place to store the user credentials and information about them.
@@ -504,12 +517,14 @@ client_raspi_kitchen, totally_secret_pw, sensor, sensorClientRaspberryPi
 
 
 <a name="tutorial_configuration_autostart"/>
+
 ### Autostart
 
 If you want the alertR server to start automatically after a reboot of the host, you have to set it up. In this tutorial, I will give two examples on how to set up the autostart of the alertR server depending on your system using systemd or just init.d.
 
 
 <a name="tutorial_configuration_autostart_initd"/>
+
 #### Init.d
 
 An init.d script is provided by the alertR installation. The only thing you have to do is to copy and configure it correctly. The following command copies it to the correct location, sets the permissions correctly and installs it:
@@ -579,6 +594,7 @@ The log file of the server (it is created in the directory you have configured i
 
 
 <a name="tutorial_configuration_autostart_systemd"/>
+
 #### Systemd
 
 If your system uses systemd for its autostart, you have to configure the alertR server a bit different. Copying the template and setting permissions is still the same:
@@ -640,6 +656,7 @@ The log file of the server (it is created in the directory you have configured i
 
 
 <a name="tutorial_troubleshooting"/>
+
 ## Troubleshooting
 
 If you experience problems, please check the log files first. If it is not helpful, change the log level to DEBUG and check again. If no error can be seen, please start the alertR server manually and check if an error occurs that is not printed into the log file. This can be done by just executing the alertR server as the user that it normally runs with.
