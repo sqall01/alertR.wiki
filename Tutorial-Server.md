@@ -130,7 +130,7 @@ For security reasons, the alertR system enforces a TLS connection. This means th
 
 ```bash
 
-alertr@towel:~/server/config$ openssl genrsa -des3 -out alertr_server.key 4096
+alertr@towel:~/server/config$ openssl genrsa -aes256 -out alertr_server.key 4096
 Generating RSA private key, 4096 bit long modulus
 ..................................................++
 ....................................................................++
@@ -138,13 +138,6 @@ e is 65537 (0x10001)
 Enter pass phrase for alertr_server.key: password
 Verifying - Enter pass phrase for alertr_server.key: password
 
-alertr@towel:~/server/config$ openssl genrsa -des3 -out alertr_server.key 4096
-Generating RSA private key, 4096 bit long modulus
-..................................................++
-....................................................................++
-e is 65537 (0x10001)
-Enter pass phrase for alertr_server.key:
-Verifying - Enter pass phrase for alertr_server.key:
 alertr@towel:~/server/config$ openssl req -new -key alertr_server.key -out alertr_server.csr
 Enter pass phrase for alertr_server.key: password
 You are about to be asked to enter information that will be incorporated
