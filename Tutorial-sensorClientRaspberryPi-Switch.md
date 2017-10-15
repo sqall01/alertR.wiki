@@ -1,6 +1,6 @@
 # Tutorial - alertR Sensor Client Raspberry Pi - Switch (Polling)
 
-In this document a tutorial for the version 0.500 is given.
+In this document a tutorial for the version 0.501 is given.
 
 
 # Table of Contents
@@ -22,9 +22,8 @@ In this document a tutorial for the version 0.500 is given.
 * [Troubleshooting](#tutorial_troubleshooting)
 
 
-<a name="tutorial"/>
-
 # Tutorial
+<a name="tutorial"/>
 
 This tutorial describes the basic configuration of the alertR Sensor Client Raspberry Pi with a connected switch. It can be used as foundation to develop an own alertR system setup. This tutorial assumes you have set up the alertR Server according to the provided [Server Tutorial](Tutorial-Server).
 
@@ -56,9 +55,8 @@ This client handles Raspberry Pi GPIO pins as sensors. It either polls the state
 ```
 
 
-<a name="tutorial_installation"/>
-
 ## Installation
+<a name="tutorial_installation"/>
 
 In order to install the alertR Sensor Client Raspberry Pi, we first have to fulfill all prerequisites. On a Debian/Ubuntu Linux you can install everything with the following commands:
 
@@ -116,9 +114,8 @@ alertr@towel:~$ python alertRinstaller.py -i sensorClientRaspberryPi -t ./sensor
 ```
 
 
-<a name="tutorial_setup"/>
-
 ## Setup
+<a name="tutorial_setup"/>
 
 This tutorial connects two switches to the Raspberry Pi. One switch is a reed switch which is used to check if a window is open or not. The other switch is a normal mechanical switch which can be used to trigger a sensorAlert.
 
@@ -217,23 +214,20 @@ alertr@towel:~/sensorClientRaspberryPi/helperScripts$ python raspberryPiGpioInpu
 When the switch is not pressed, the value 1 is returned. When it is pressed, the value 0 is returned. It is important to note that this is completely the other way around as in the window reed switch case. In the window case, we want to have a sensorAlert with the state "triggered" when the window is opened (value 1 is returned). In the mechanical switch case, we want a sensorAlert with the state "triggered" when the switch is pressed (value 0 is returned). This is important for the configuration of the GPIO settings of the alertR Sensor Client Raspberry Pi which is addressed in a later section.
 
 
-<a name="tutorial_configuration"/>
-
 ## Configuration
+<a name="tutorial_configuration"/>
 
 The following describes the configuration of the alertR Sensor Client Raspberry Pi. It shows a basic configuration that can be used as a template for own installations.
 
 
-<a name="tutorial_configuration_cert"/>
-
 ### Certificate
+<a name="tutorial_configuration_cert"/>
 
 For security reasons, the alertR system enforces a TLS connection. During the [installation of the alertR server](Tutorial-Server#tutorial_configuration_cert), you created a certificate file with the name _alertr_server.crt_. This file is needed by the client in order to verify the connection. Please copy it to the host you are installing this client on. This tutorial assumes that you have stored the certificate file in the following location: _/home/alertr/sensorClientRaspberryPi/config/alertr_server.crt_.
 
 
-<a name="tutorial_configuration_usercreds"/>
-
 ### User Credentials
+<a name="tutorial_configuration_usercreds"/>
 
 The client has to authenticate itself before it can work with the server. Therefore, we need to set up user credentials on the alertR server for this client. We add the following line to the server user credentials file _/home/alertr/server/config/users.csv_ (which was set up during the [server installation](Tutorial-Server#tutorial_configuration_usersfile).):
 
@@ -246,9 +240,8 @@ user_switch_pi, password_switch_pi, sensor, sensorClientRaspberryPi
 Remember to restart the alertR server in order to activate the user credentials.
 
 
-<a name="tutorial_configuration_alert_levels"/>
-
 ### AlertLevels
+<a name="tutorial_configuration_alert_levels"/>
 
 This tutorial assumes the alert levels configured in the [alertR Server tutorial](Tutorial-Server#tutorial_configuration_alert_levels). The client will use the following for its configuration:
 
@@ -262,9 +255,8 @@ AlertLevel _1_ is used for sensors that trigger a sensorAlert, but not an urgent
 AlertLevel _2_ is used for sensors that trigger urgent sensorAlerts. Since this client checks if a window was opened, we want to be informed immediately if this happens because we assume a break in attempt. Also, this should also activate sirens that are connected to this alertLevel. This alertLevel triggers only if the alarm system is activated. Hence, it can be used as a burglar alarm since we can deactivate it when we are at home and activate it if we are out somewhere.
 
 
-<a name="tutorial_configuration_configfile"/>
-
 ### Configuration File
+<a name="tutorial_configuration_configfile"/>
 
 Every alertR installation has a template configuration file with detailed comments that describe the functionality of each option. To use it as a draft, you can just copy the template file and modify your new configuration file.
 
@@ -284,9 +276,8 @@ The configuration file itself is split into the following parts:
 In this tutorial, we are going through each of these parts separately and describe why we configured it like that.
 
 
-<a name="tutorial_configuration_configfile_general"/>
-
 #### General
+<a name="tutorial_configuration_configfile_general"/>
 
 The _general_ section is used for options such as certificate file location. In our tutorial configuration, the section looks like this:
 
@@ -325,9 +316,8 @@ Section _client_ is used to configure the client connection setup. The _certific
 Section _credentials_ is used to configure the login credentials of this client. The credentials were configured in a previous step of this [Tutorial](#tutorial_configuration_usercreds) and must be the same as in this configuration file.
 
 
-<a name="tutorial_configuration_configfile_smtp"/>
-
 #### SMTP
+<a name="tutorial_configuration_configfile_smtp"/>
 
 The _smtp_ section is used for options that configure the used SMTP server. In our tutorial configuration, the section looks like this:
 
@@ -353,20 +343,14 @@ Section _general_ is used to configure the basic options of the eMail notificati
 Section _server_ is used to configure the SMTP server that is used to send the eMail notification. The _host_ attribute sets the address and the _port_ attribute sets the port of the used SMTP server. At the moment, only "127.0.0.1" is allowed as address and port 25. This means you have to set up a local SMTP server in order to send eMail notifications. Personally, I would suggest to set up a local Postfix SMTP server that can forward eMails like in this [Tutorial](https://easyengine.io/tutorials/linux/ubuntu-postfix-gmail-smtp/). Please note that the local SMTP server has to accept eMails from localhost without any authentication since it is not supported by alertR yet.
 
 
+#### Update
 <a name="tutorial_configuration_configfile_update"/>
 
-#### Update
-
-The _update_ section is used for options such as update checking. In our tutorial configuration, the section looks like this:
+The _update_ section is used to give the online repository for updates. In our tutorial configuration, the section looks like this:
 
 ```xml
 
 	<update>
-
-		<general
-			activated="True"
-			interval="86400"
-			emailNotification="True" />
 
 		<server
 			host="raw.githubusercontent.com"
@@ -378,14 +362,11 @@ The _update_ section is used for options such as update checking. In our tutoria
 
 ```
 
-Section _general_ is used to configure the update checking setup. The _activated_ attribute defines if the update checking should be activated. If it is activated, the alertR instance will check regularly the Internet repository if a new version is available. The _interval_ gives the seconds the alertR instance waits before checking for updates. The _emailNotification_ attribute determines if an eMail notification is sent when a new update is available. This only works, if the SMTP settings are configured.
-
 Section _server_ is used to configure the remote update repository. Normally, the default configuration can be used here (which is this repository). The _host_ attribute gives the remote server location of the repository. The _port_ attribute gives the port on which the repository is reachable (alertR uses HTTPS for it). The _location_ attribute sets the location on the remote repository. The _caFile_ attribute gives the local location of the certificate that is used to verify the HTTPS connection. The default value is the location on Debain/Ubuntu distributions of the current certificate that is used by Github.
 
 
-<a name="tutorial_configuration_configfile_sensors"/>
-
 #### Sensors
+<a name="tutorial_configuration_configfile_sensors"/>
 
 The _sensors_ section configures the sensors of this client. In our tutorial configuration, the section looks like this:
 
@@ -442,16 +423,14 @@ The _alertLevel_ sections set the alertLevel the sensor triggers. In our tutoria
 Section _gpio_ configures the GPIO sensor settings. The _type_ attribute sets the type of the GPIO sensor. In both cases, this is set to "polling". The "polling" type fetches the state of the GPIO pin around every 0.5 seconds and reacts accordingly. The _gpioPin_ attribute sets the number of the pin that is used. In our tutorial, 24 for the window and 23 for the mechanical switch.
 
 
-<a name="tutorial_configuration_autostart"/>
-
 ### Autostart
+<a name="tutorial_configuration_autostart"/>
 
 If you want the alertR client to start automatically after a reboot of the host, you have to set it up. In this tutorial, I will give two examples on how to set up the autostart of the alertR client depending on your system using systemd or just init.d.
 
 
-<a name="tutorial_configuration_autostart_initd"/>
-
 #### Init.d
+<a name="tutorial_configuration_autostart_initd"/>
 
 An init.d script is provided by the alertR installation. The only thing you have to do is to copy and configure it correctly. The following command copies it to the correct location, sets the permissions correctly and installs it:
 
@@ -519,9 +498,8 @@ The log file of the client (it is created in the directory you have configured i
 ```
 
 
-<a name="tutorial_configuration_autostart_systemd"/>
-
 #### Systemd
+<a name="tutorial_configuration_autostart_systemd"/>
 
 If your system uses systemd for its autostart, you have to configure the alertR client a bit different. Copying the template and setting permissions is still the same:
 
@@ -581,9 +559,8 @@ The log file of the client (it is created in the directory you have configured i
 ```
 
 
-<a name="tutorial_troubleshooting"/>
-
 ## Troubleshooting
+<a name="tutorial_troubleshooting"/>
 
 If you experience problems, please check the log file first. If it is not helpful, change the log level to DEBUG and check again. If no error can be seen, please start the alertR client manually and check if an error occurs that is not printed into the log file. This can be done by just executing the alertR client as the user that it normally runs with.
 

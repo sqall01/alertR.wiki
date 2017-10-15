@@ -1,6 +1,6 @@
 # Tutorial - alertR Server
 
-In this document a tutorial for the version 0.500 is given.
+In this document a tutorial for the version 0.503 is given.
 
 
 # Table of Contents
@@ -11,7 +11,6 @@ In this document a tutorial for the version 0.500 is given.
   * [AlertLevels](#tutorial_configuration_alert_levels)
   * [Configuration File](#tutorial_configuration_configfile)
     * [General](#tutorial_configuration_configfile_general)
-    * [SMTP](#tutorial_configuration_configfile_smtp)
     * [Update](#tutorial_configuration_configfile_update)
     * [Storage](#tutorial_configuration_configfile_storage)
     * [AlertLevels](#tutorial_configuration_configfile_alertlevels)
@@ -23,9 +22,8 @@ In this document a tutorial for the version 0.500 is given.
 * [Troubleshooting](#tutorial_troubleshooting)
 
 
-<a name="tutorial"/>
-
 # Tutorial
+<a name="tutorial"/>
 
 This tutorial describes the basic configuration of the alertR server. It can be used as foundation to develop an own alertR system setup. If you are not familiar yet with the basic alertR terminology and how the infrastructure looks like, please read the article [Infrastructure](Infrastructure) first.
 
@@ -57,9 +55,8 @@ This is the server that handles the logic of the alert system. It is mandatory i
 ```
 
 
-<a name="tutorial_installation"/>
-
 ## Installation
+<a name="tutorial_installation"/>
 
 In order to install the alertR server, we first have to fulfill all prerequisites. On a Debian/Ubuntu Linux you can install everything with the following commands:
 
@@ -115,16 +112,14 @@ alertr@towel:~$ python alertRinstaller.py -i server -t ./server/
 ```
 
 
-<a name="tutorial_configuration"/>
-
 ## Configuration
+<a name="tutorial_configuration"/>
 
 The following describes the configuration of the alertR server. It shows a basic configuration that can be used as a template for own installations.
 
 
-<a name="tutorial_configuration_cert"/>
-
 ### Certificate
+<a name="tutorial_configuration_cert"/>
 
 For security reasons, the alertR system enforces a TLS connection. This means that you have to create your own certificate before you can start the server. With the following commands, you can create a self-signed certificate that can be used by the alertR server:
 
@@ -178,9 +173,8 @@ The generated certificate is valid for 365 days. So remember to check the log fi
 Additionally, alertR supports client certificates. This means that a client must not only have valid credentials, but also a valid certificate. In this basic server setup we do not use client certificates. But we highly recommend to use them if you have alertR clients that connect to your alertR server from the Internet.
 
 
-<a name="tutorial_configuration_alert_levels"/>
-
 ### AlertLevels
+<a name="tutorial_configuration_alert_levels"/>
 
 Before starting to configure your alertR server, you have to think about the infrastructure design you want to have. Specifically, you have to think about the alertLevels you are going to need. In this tutorial, we setup the following alertLevels:
 
@@ -197,9 +191,8 @@ AlertLevel _1_ is used for sensors that trigger a sensorAlert, but not an urgent
 AlertLevel _2_ is used for sensors that trigger urgent sensorAlerts, such as a break in attempt. These sensors should notify the user immediately and loudly at best.
 
 
-<a name="tutorial_configuration_configfile"/>
-
 ### Configuration File
+<a name="tutorial_configuration_configfile"/>
 
 Every alertR installation has a template configuration file with detailed comments that describe the functionality of each option. To use it as a draft, you can just copy the template file and modify your new configuration file.
 
@@ -220,9 +213,8 @@ The configuration file itself is split into the following parts:
 In this tutorial, we are going through each of these parts separately and describe why we configured it like that.
 
 
-<a name="tutorial_configuration_configfile_general"/>
-
 #### General
+<a name="tutorial_configuration_configfile_general"/>
 
 The _general_ section is used for options such as certificate file locations. In our tutorial configuration, the section looks like this:
 
@@ -259,37 +251,8 @@ Section _client_ is used to configure the client connection setup. The _useClien
 Section _survey_ is used to configure if you are participating in the alertR survey or not. The data that is transfered are the alertR instances that your setup uses, the version and revision of each instance, and what repository you are using for updates. This is sent once a week to a central server and used to get a better notion of what of alertR is actually used. The participation to this survey is completely voluntarily, but it would help to get a better understanding on the usage of alertR (or if it is used after all).
 
 
-<a name="tutorial_configuration_configfile_smtp"/>
-
-#### SMTP
-
-The _smtp_ section is used for options that configure the used SMTP server. In our tutorial configuration, the section looks like this:
-
-```xml
-
-	<smtp>
-
-		<general
-			activated="True"
-			fromAddr="server@alertr.de"
-			toAddr="myalarmaddress@example.org" />
-
-		<server
-			host="127.0.0.1"
-			port="25" />
-
-	</smtp>
-
-```
-
-Section _general_ is used to configure the basic options of the eMail notification. The eMail notification is used if problems on the alertR server occur that can not be solved (like connection problems). The _activated_ attribute determines if the eMail notification is activated or not. If it is deactivated, the rest of the options in the whole _smtp_ section are ignored. The _fromAddr_ attribute sets the used eMail address from which the eMail notification is sent. The _toAddr_ attribute determines the eMail address the notification is sent to.
-
-Section _server_ is used to configure the SMTP server that is used to send the eMail notification. The _host_ attribute sets the address and the _port_ attribute sets the port of the used SMTP server. At the moment, only "127.0.0.1" is allowed as address and port 25. This means you have to set up a local SMTP server in order to send eMail notifications. Personally, I would suggest to set up a local Postfix SMTP server that can forward eMails like in this [Tutorial](https://easyengine.io/tutorials/linux/ubuntu-postfix-gmail-smtp/). Please note that the local SMTP server has to accept eMails from localhost without any authentication since it is not supported by alertR yet.
-
-
-<a name="tutorial_configuration_configfile_update"/>
-
 #### Update
+<a name="tutorial_configuration_configfile_update"/>
 
 The _update_ section is used for options such as update checking. In our tutorial configuration, the section looks like this:
 
@@ -299,8 +262,7 @@ The _update_ section is used for options such as update checking. In our tutoria
 
 		<general
 			activated="True"
-			interval="86400"
-			emailNotification="True" />
+			interval="86400" />
 
 		<server
 			host="raw.githubusercontent.com"
@@ -312,14 +274,13 @@ The _update_ section is used for options such as update checking. In our tutoria
 
 ```
 
-Section _general_ is used to configure the update checking setup. The _activated_ attribute defines if the update checking should be activated. If it is activated, the alertR instance will check regularly the Internet repository if a new version is available. The _interval_ gives the seconds the alertR instance waits before checking for updates. The _emailNotification_ attribute determines if an eMail notification is sent when a new update is available. This only works, if the SMTP settings are configured.
+Section _general_ is used to configure the update checking setup. The _activated_ attribute defines if the update checking should be activated. If it is activated, the alertR instance will check regularly the Internet repository if a new version is available. The _interval_ gives the seconds the alertR instance waits before checking for updates.
 
 Section _server_ is used to configure the remote update repository. Normally, the default configuration can be used here (which is this repository). The _host_ attribute gives the remote server location of the repository. The _port_ attribute gives the port on which the repository is reachable (alertR uses HTTPS for it). The _location_ attribute sets the location on the remote repository. The _caFile_ attribute gives the local location of the certificate that is used to verify the HTTPS connection. The default value is the location on Debain/Ubuntu distributions of the current certificate that is used by Github.
 
 
-<a name="tutorial_configuration_configfile_storage"/>
-
 #### Storage
+<a name="tutorial_configuration_configfile_storage"/>
 
 The _storage_ section is used for options such as the used user back-end. In our tutorial configuration, the section looks like this:
 
@@ -347,9 +308,8 @@ Section _userBackend_ is used to configure the user back-end. The _method_ attri
 Section _storageBackend_ is used to configure the storage which holds the data of the alertR system. The _method_ attribute sets the used storage method. In this tutorial, we use "sqlite" which does not need any of the other attributes. Therefore, we can ignore their values. Supported storage methods are sqlite and mysql.
 
 
-<a name="tutorial_configuration_configfile_alertlevels"/>
-
 #### AlertLevels
+<a name="tutorial_configuration_configfile_alertlevels"/>
 
 The _alertLevels_ section configures the [AlertLevels](#tutorial_configuration_alert_levels). In our tutorial configuration, the section looks like this:
 
@@ -413,9 +373,8 @@ Section _general_ is used to configure the basic alertLevel settings. The _level
 Section _rules_ sets up the rules that can be used by an alertLevel. The _activated_ attribute defines if the a rule is activated. In our tutorial, we do not use rules and therefore it is deactivated.
 
 
-<a name="tutorial_configuration_configfile_internalsensors"/>
-
 #### Internal Sensors
+<a name="tutorial_configuration_configfile_internalsensors"/>
 
 The _internalSensors_ section is used for options that configure the internal sensors that are used by the alertR server for fail states. In our tutorial configuration, the section looks like this:
 
@@ -424,7 +383,8 @@ The _internalSensors_ section is used for options that configure the internal se
 	<internalSensors>
 
 		<sensorTimeout
-			activated="True">
+			activated="True"
+			description="Internal: Sensor Timeout">
 
 			<alertLevel>0</alertLevel>
 			<alertLevel>1</alertLevel>
@@ -432,27 +392,47 @@ The _internalSensors_ section is used for options that configure the internal se
 		</sensorTimeout>
 
 		<nodeTimeout
-			activated="True">
+			activated="True"
+			description="Internal: Node Timeout">
 
 			<alertLevel>0</alertLevel>
 			<alertLevel>1</alertLevel>
 
 		</nodeTimeout>
 
+		<alertSystemActive
+			activated="True"
+			description="Internal: Alert System Active">
+
+			<alertLevel>0</alertLevel>
+
+		</alertSystemActive>
+
+		<versionInformer
+			activated="True"
+			description="Internal: Version Informer">
+
+			<alertLevel>0</alertLevel>
+
+		</versionInformer>
+
 	</internalSensors>
 
 ```
 
-Each configured internal sensor is set up in its own context. Currently, there are only the following internal sensors: _sensorTimeout_ and _nodeTimeout_. The following describes the settings of each sensor.
+Each configured internal sensor is set up in its own context. Currently, there are only the following internal sensors: _sensorTimeout_, _nodeTimeout_, _alertSystemActive_ and _versionInformer_. The following describes the settings of each sensor.
 
-Section _sensorTimeout_ is used to configure the internal sensor that triggers a sensorAlert if a sensor of the system times out (sensorAlert with state "triggered" when a sensor times out and a sensorAlert with state "normal" if the sensor reconnects). The _activated_ attributes determines if this sensor is activated or not. To set up the alertLevels which should be triggered by this sensor, a list of alertLevels is given (at least one has to be set). Obviously, the configured alertLevel has to exist.
+Section _sensorTimeout_ is used to configure the internal sensor that triggers a sensorAlert if a sensor of the system times out (sensorAlert with state "triggered" when a sensor times out and a sensorAlert with state "normal" if the sensor reconnects). The _activated_ attribute determines if this sensor is activated or not. The _description_ attribute sets the description for this sensor that is shown on each client. To set up the alertLevels which should be triggered by this sensor, a list of alertLevels is given (at least one has to be set). Obviously, the configured alertLevel has to exist.
 
-Section _nodeTimeout_ is used to configure the internal sensor that triggers a sensorAlert if a node of the system times out (sensorAlert with state "triggered" when a node times out and a sensorAlert with state "normal" if the node reconnects). The alertR server only checks the nodes that are configured as "persistent". Non-persistent nodes are allowed to disconnect from the system. The _activated_ attributes determines if this sensor is activated or not. To set up the alertLevels which should be triggered by this sensor, a list of alertLevels is given (at least one has to be set). Obviously, the configured alertLevel has to exist.
+Section _nodeTimeout_ is used to configure the internal sensor that triggers a sensorAlert if a node of the system times out (sensorAlert with state "triggered" when a node times out and a sensorAlert with state "normal" if the node reconnects). The alertR server only checks the nodes that are configured as "persistent". Non-persistent nodes are allowed to disconnect from the system. The _activated_ attribute determines if this sensor is activated or not. The _description_ attribute sets the description for this sensor that is shown on each client. To set up the alertLevels which should be triggered by this sensor, a list of alertLevels is given (at least one has to be set). Obviously, the configured alertLevel has to exist.
 
+Section _alertSystemActive_ is used to configure the internal sensor that triggers a sensorAlert if the alarm system is activated (sensorAlert with state "triggered" is sent) and deactivated (sensorAlert with state "normal" is sent). This can be used to instrument the activation/deactivation of the alarm system. The _activated_ attribute determines if this sensor is activated or not. The _description_ attribute sets the description for this sensor that is shown on each client. To set up the alertLevels which should be triggered by this sensor, a list of alertLevels is given (at least one has to be set). Obviously, the configured alertLevel has to exist.
 
-<a name="tutorial_configuration_usersfile"/>
+Section _versionInformer_ is used to configure the internal sensor that triggers a sensorAlert when a new version of an alertR instance is available. When this is activated, the online repository that was set up in the [update section](#tutorial_configuration_configfile_update) is regularly checked for new versions. This not only checks for a new version for the server, but also for all connected clients. The _activated_ attribute determines if this sensor is activated or not. The _description_ attribute sets the description for this sensor that is shown on each client. To set up the alertLevels which should be triggered by this sensor, a list of alertLevels is given (at least one has to be set). Obviously, the configured alertLevel has to exist.
+
 
 ### Users File
+<a name="tutorial_configuration_usersfile"/>
 
 The alertR server needs to authenticate the clients that connect to the server. As a result, it needs some place to store the user credentials and information about them.
 
@@ -509,16 +489,14 @@ client_raspi_kitchen, totally_secret_pw, sensor, sensorClientRaspberryPi
 ```
 
 
-<a name="tutorial_configuration_autostart"/>
-
 ### Autostart
+<a name="tutorial_configuration_autostart"/>
 
 If you want the alertR server to start automatically after a reboot of the host, you have to set it up. In this tutorial, I will give two examples on how to set up the autostart of the alertR server depending on your system using systemd or just init.d.
 
 
-<a name="tutorial_configuration_autostart_initd"/>
-
 #### Init.d
+<a name="tutorial_configuration_autostart_initd"/>
 
 An init.d script is provided by the alertR installation. The only thing you have to do is to copy and configure it correctly. The following command copies it to the correct location, sets the permissions correctly and installs it:
 
@@ -586,9 +564,8 @@ The log file of the server (it is created in the directory you have configured i
 ```
 
 
-<a name="tutorial_configuration_autostart_systemd"/>
-
 #### Systemd
+<a name="tutorial_configuration_autostart_systemd"/>
 
 If your system uses systemd for its autostart, you have to configure the alertR server a bit different. Copying the template and setting permissions is still the same:
 
@@ -648,9 +625,8 @@ The log file of the server (it is created in the directory you have configured i
 ```
 
 
-<a name="tutorial_troubleshooting"/>
-
 ## Troubleshooting
+<a name="tutorial_troubleshooting"/>
 
 If you experience problems, please check the log files first. If it is not helpful, change the log level to DEBUG and check again. If no error can be seen, please start the alertR server manually and check if an error occurs that is not printed into the log file. This can be done by just executing the alertR server as the user that it normally runs with.
 

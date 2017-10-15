@@ -1,6 +1,6 @@
 # Tutorial - alertR Manager Client Console
 
-In this document a tutorial for the version 0.500 is given.
+In this document a tutorial for the version 0.501 is given.
 
 
 # Table of Contents
@@ -18,9 +18,8 @@ In this document a tutorial for the version 0.500 is given.
 * [Troubleshooting](#tutorial_troubleshooting)
 
 
-<a name="tutorial"/>
-
 # Tutorial
+<a name="tutorial"/>
 
 This tutorial describes the basic configuration of the alertR Manager Client Console. It can be used as foundation to develop an own alertR system setup. This tutorial assumes you have set up the alertR Server according to the provided [Server Tutorial](Tutorial-Server).
 
@@ -52,9 +51,8 @@ This client is a manager client for the alert system. It shows the current state
 ```
 
 
-<a name="tutorial_installation"/>
-
 ## Installation
+<a name="tutorial_installation"/>
 
 In order to install the alertR Manager Client Console, we first have to fulfill all prerequisites. On a Debian/Ubuntu Linux you can install everything with the following commands:
 
@@ -79,23 +77,20 @@ sqall@towel:~$ python alertRinstaller.py -i managerClientConsole -t ./managerCli
 ```
 
 
-<a name="tutorial_configuration"/>
-
 ## Configuration
+<a name="tutorial_configuration"/>
 
 The following describes the configuration of the alertR Manager Client Console. It shows a basic configuration that can be used as a template for own installations.
 
 
-<a name="tutorial_configuration_cert"/>
-
 ### Certificate
+<a name="tutorial_configuration_cert"/>
 
 For security reasons, the alertR system enforces a TLS connection. During the [installation of the alertR server](Tutorial-Server#tutorial_configuration_cert), you created a certificate file with the name _alertr_server.crt_. This file is needed by the client in order to verify the connection. Please copy it to the host you are installing this client on. This tutorial assumes that you have stored the certificate file in the following location: _/home/sqall/managerClientConsole/config/alertr_server.crt_.
 
 
-<a name="tutorial_configuration_usercreds"/>
-
 ### User Credentials
+<a name="tutorial_configuration_usercreds"/>
 
 The client has to authenticate itself before it can work with the server. Therefore, we need to set up user credentials on the alertR server for this client. We add the following line to the server user credentials file _/home/alertr/server/config/users.csv_ (which was set up during the [server installation](Tutorial-Server#tutorial_configuration_usersfile).):
 
@@ -108,9 +103,8 @@ user_console, password_console, manager, managerClientConsole
 Remember to restart the alertR server in order to activate the user credentials.
 
 
-<a name="tutorial_configuration_configfile"/>
-
 ### Configuration File
+<a name="tutorial_configuration_configfile"/>
 
 Every alertR installation has a template configuration file with detailed comments that describe the functionality of each option. To use it as a draft, you can just copy the template file and modify your new configuration file.
 
@@ -130,9 +124,8 @@ The configuration file itself is split into the following parts:
 In this tutorial, we are going through each of these parts separately and describe why we configured it like that.
 
 
-<a name="tutorial_configuration_configfile_general"/>
-
 #### General
+<a name="tutorial_configuration_configfile_general"/>
 
 The _general_ section is used for options such as certificate file location. In our tutorial configuration, the section looks like this:
 
@@ -176,9 +169,8 @@ Section _credentials_ is used to configure the login credentials of this client.
 Section _connection_ is used to configure the connection to the server. The _persistent_ attribute is used to configure if the connection to the server has to be persistent. This means that if the client disconnects, a sensorAlert is created by the server.
 
 
-<a name="tutorial_configuration_configfile_smtp"/>
-
 #### SMTP
+<a name="tutorial_configuration_configfile_smtp"/>
 
 The _smtp_ section is used for options that configure the used SMTP server. In our tutorial configuration, the section looks like this:
 
@@ -204,20 +196,14 @@ Section _general_ is used to configure the basic options of the eMail notificati
 Section _server_ is used to configure the SMTP server that is used to send the eMail notification. The _host_ attribute sets the address and the _port_ attribute sets the port of the used SMTP server. At the moment, only "127.0.0.1" is allowed as address and port 25. This means you have to set up a local SMTP server in order to send eMail notifications. Personally, I would suggest to set up a local Postfix SMTP server that can forward eMails like in this [Tutorial](https://easyengine.io/tutorials/linux/ubuntu-postfix-gmail-smtp/). Please note that the local SMTP server has to accept eMails from localhost without any authentication since it is not supported by alertR yet.
 
 
+#### Update
 <a name="tutorial_configuration_configfile_update"/>
 
-#### Update
-
-The _update_ section is used for options such as update checking. In our tutorial configuration, the section looks like this:
+The _update_ section is used to give the online repository for updates. In our tutorial configuration, the section looks like this:
 
 ```xml
 
 	<update>
-
-		<general
-			activated="True"
-			interval="86400"
-			emailNotification="True" />
 
 		<server
 			host="raw.githubusercontent.com"
@@ -229,14 +215,11 @@ The _update_ section is used for options such as update checking. In our tutoria
 
 ```
 
-Section _general_ is used to configure the update checking setup. The _activated_ attribute defines if the update checking should be activated. If it is activated, the alertR instance will check regularly the Internet repository if a new version is available. The _interval_ gives the seconds the alertR instance waits before checking for updates. The _emailNotification_ attribute determines if an eMail notification is sent when a new update is available. This only works, if the SMTP settings are configured.
-
 Section _server_ is used to configure the remote update repository. Normally, the default configuration can be used here (which is this repository). The _host_ attribute gives the remote server location of the repository. The _port_ attribute gives the port on which the repository is reachable (alertR uses HTTPS for it). The _location_ attribute sets the location on the remote repository. The _caFile_ attribute gives the local location of the certificate that is used to verify the HTTPS connection. The default value is the location on Debain/Ubuntu distributions of the current certificate that is used by Github.
 
 
-<a name="tutorial_configuration_configfile_manager"/>
-
 #### Manager
+<a name="tutorial_configuration_configfile_manager"/>
 
 The _manager_ section configures special options of this client. In our tutorial configuration, the section looks like this:
 
@@ -266,9 +249,8 @@ Section _general_ is used to configure the basic manager settings. The _descript
 Section _console_ is used to configure the graphical properties of the console. The _timeShowSensorAlert_ attribute sets the time in seconds that received sensorAlerts are displayed in a list before they are removed. The _maxCountShowSensorAlert_ attribute sets the number of shown sensorAlerts in the list before the oldest is removed. The _maxCountShowSensorsPerPage_, _maxCountShowAlertsPerPage_, _maxCountShowManagersPerPage_, and _maxCountShowAlertLevelsPerPage_ attributes sets the number of items (sensors, alerts, managers, and alertLevels) shown on a page.
 
 
-<a name="tutorial_configuration_starting"/>
-
 ### Starting the Client
+<a name="tutorial_configuration_starting"/>
 
 Since this client is used directly by the user, it has no autostart options. Just start the client directly.
 
@@ -283,9 +265,8 @@ The output should look something like this:
 ![manager console screenshot](pics/manager_console_screenshot.jpg)
 
 
-<a name="tutorial_troubleshooting"/>
-
 ## Troubleshooting
+<a name="tutorial_troubleshooting"/>
 
 If you experience problems, please check the log file first. If it is not helpful, change the log level to DEBUG and check again.
 

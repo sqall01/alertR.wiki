@@ -22,6 +22,7 @@ Note, at the moment new tutorials are written. Since not all tutorials are finis
 ### alertR Sensor Clients
 
 * [alertR Sensor Client Executer](#sensor_client_executer)
+* [alertR Sensor Client Executer- lm-sensors](#sensor_client_executer_lm_sensors)
 * [alertR Sensor Client Ping](#sensor_client_ping)
 * [alertR Sensor Client Raspberry Pi - Switch (Polling)](#sensor_client_raspberry_switch_polling)
 * [alertR Sensor Client Raspberry Pi - Door Bell (Interrupt)](#sensor_client_raspberry_door_bell_interrupt)
@@ -31,9 +32,8 @@ Note, at the moment new tutorials are written. Since not all tutorials are finis
 * [alertR Server](#server)
 
 
-<a name="alert_client_executer"/>
-
 ## alertR Alert Client Executer
+<a name="alert_client_executer"/>
 
 This tutorial describes the basic installation and configuration of the alertR Alert Client Executer. The client is described as the following by the installation script:
 
@@ -65,9 +65,8 @@ This client handles triggered alerts and is written to execute a configured scri
 [alertR Alert Client Executer Tutorial](Tutorial-AlertClientExecuter)
 
 
-<a name="alert_client_push"/>
-
 ## alertR Alert Client Push Notification
+<a name="alert_client_push"/>
 
 This tutorial describes the basic installation and configuration of the alertR Alert Client Push Notification. The client is described as the following by the installation script:
 
@@ -99,9 +98,8 @@ This client handles triggered sensor alerts and is written to send a push notifi
 [alertR Alert Client Push Notification Tutorial](Tutorial-AlertClientPushNotification)
 
 
-<a name="manager_client_console"/>
-
 ## alertR Manager Client Console
+<a name="manager_client_console"/>
 
 This tutorial describes the basic installation and configuration of the alertR Manager Client Console. The client is described as the following by the installation script:
 
@@ -133,9 +131,8 @@ This client is a manager client for the alert system. It shows the current state
 [alertR Manager Client Console Tutorial](Tutorial-ManagerClientConsole)
 
 
-<a name="manager_client_database"/>
-
 ## alertR Manager Client Database
+<a name="manager_client_database"/>
 
 This tutorial describes the basic installation and configuration of the alertR Manger Client Database. The client is described as the following by the installation script:
 
@@ -167,9 +164,8 @@ This client stores the state of the alert system in a database for external usag
 [alertR Manager Client Database Tutorial](Tutorial-ManagerClientDatabase)
 
 
-<a name="sensor_client_executer"/>
-
 ## alertR Sensor Client Executer
+<a name="sensor_client_executer"/>
 
 This tutorial describes the basic installation and configuration of the alertR Sensor Client Executer. The client is described as the following by the installation script:
 
@@ -187,13 +183,13 @@ Type:
 sensor
 
 Version:
-0.400-1
+0.502-0
 
 Dependencies:
 None
 
 Description:
-This client handles watchdog scripts as sensors and informs the server if a sensor has triggered and/or the state of a sensor has changed. This means it executes configured watchdog scripts in an interval that check a service. The sensor is triggered if the watchdog scripts exit with a return code not equal to 0 or time out. For example you can execute a script that checks if the Internet connection is available and which triggers a sensor alert if no Internet connection is up.
+This client handles watchdog scripts as sensors and informs the server if a sensor has triggered and/or the state of a sensor has changed. This means it executes configured watchdog scripts in an interval that check a service. The sensor has two options to be triggered: 1) The sensor is triggered if the watchdog script exits with an exit code not equal to 0 or a time out. 2) The watchdog script outputs that the sensor should be triggered with the help of a well-defined protocol or a time out. For example you can execute a script that checks if the Internet connection is available and which triggers a sensor alert if no Internet connection is up.
 [...]
 
 ```
@@ -201,9 +197,41 @@ This client handles watchdog scripts as sensors and informs the server if a sens
 [alertR Sensor Client Executer Tutorial](Tutorial-SensorClientExecuter)
 
 
-<a name="sensor_client_ping"/>
+## alertR Sensor Client Executer- lm-sensors
+<a name="sensor_client_executer_lm_sensors"/>
+
+This tutorial describes the integration of the Linux tool "lm-sensors" into the alertR system. With the help of it, you are able to integrate all sensors that can be read by "lm-sensors" (for example CPU temperature) into your infrastructure and utilize them as any other of your alertR sensor. The client is described as the following by the installation script:
+
+```bash
+
+sqall@towel:~$ python alertRinstaller.py -l
+
+[...]
+alertR Sensor Client Executer
+-----------------------------
+Instance:
+sensorClientExecuter
+
+Type:
+sensor
+
+Version:
+0.502-0
+
+Dependencies:
+None
+
+Description:
+This client handles watchdog scripts as sensors and informs the server if a sensor has triggered and/or the state of a sensor has changed. This means it executes configured watchdog scripts in an interval that check a service. The sensor has two options to be triggered: 1) The sensor is triggered if the watchdog script exits with an exit code not equal to 0 or a time out. 2) The watchdog script outputs that the sensor should be triggered with the help of a well-defined protocol or a time out. For example you can execute a script that checks if the Internet connection is available and which triggers a sensor alert if no Internet connection is up.
+[...]
+
+```
+
+[alertR Sensor Client Executer - lm-sensors Tutorial](Tutorial-SensorClientExecuter-lm-sensors)
+
 
 ## alertR Sensor Client Ping
+<a name="sensor_client_ping"/>
 
 This tutorial describes the basic installation and configuration of the alertR Sensor Client Ping. The client is described as the following by the installation script:
 
@@ -235,9 +263,8 @@ This client is specialized to just ping a server as a sensor and informing the a
 [alertR Sensor Client Ping Tutorial](Tutorial-SensorClientPing)
 
 
-<a name="sensor_client_raspberry_switch_polling"/>
-
 ## alertR Sensor Client Raspberry Pi - Switch (Polling)
+<a name="sensor_client_raspberry_switch_polling"/>
 
 This tutorial describes the basic installation and configuration of the alertR Sensor Client Raspberry Pi. It focuses on connecting two switches (one switch that monitors a window and one mechanical switch) to the Raspberry Pi. The client is described as the following by the installation script:
 
@@ -269,9 +296,8 @@ This client handles Raspberry Pi GPIO pins as sensors. It either polls the state
 [alertR Sensor Client Raspberry Pi - Switch (Polling) Tutorial](Tutorial-sensorClientRaspberryPi-Switch)
 
 
-<a name="sensor_client_raspberry_door_bell_interrupt"/>
-
 ## alertR Sensor Client Raspberry Pi - Door Bell (Interrupt)
+<a name="sensor_client_raspberry_door_bell_interrupt"/>
 
 This tutorial describes the basic installation and configuration of the alertR Sensor Client Raspberry Pi. It focuses on connecting a door bell to the Raspberry Pi. The client is described as the following by the installation script:
 
@@ -303,9 +329,8 @@ This client handles Raspberry Pi GPIO pins as sensors. It either polls the state
 [alertR Sensor Client Raspberry Pi - Door Bell (Interrupt) Tutorial](Tutorial-sensorClientRaspberryPi-DoorBellInterrupt)
 
 
-<a name="server"/>
-
 ## alertR Server
+<a name="server"/>
 
 This tutorial describes the basic installation and configuration of the alertR Server. The client is described as the following by the installation script:
 
