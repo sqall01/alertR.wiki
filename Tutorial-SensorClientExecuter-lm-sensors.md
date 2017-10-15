@@ -14,7 +14,7 @@ This tutorial describes how to integrate sensors that can be read by the Linux t
 # Tutorial
 <a name="tutorial"/>
 
-The following gives you a short example on how to configure the alertR Sensor Client Executer with the lm-sensors.py script. However, the lm-sensors.py offers more options then explained here (like triggering a sensor alert when a threshold is reached). Please use the "--help" argument to see the full list of options.
+The following gives you a short example on how to configure the alertR Sensor Client Executer with the lm-sensors.py script. However, the lm-sensors.py offers more options than explained here (like triggering a sensor alert when a threshold is reached). Please use the "--help" argument to see the full list of options.
 
 
 ## Installation
