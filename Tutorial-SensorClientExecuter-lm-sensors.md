@@ -104,8 +104,6 @@ sqall@towel:~/sensorClientExecuter/scripts_example/lm-sensors$ python lm-sensors
 
 Note the whitespaces in the sensor name "Physical id 0". Because of them, we have to put quotes around the argument in the command line.
 
-The corresponding sensor configuration for the alertR Sensor Client Executer looks like the following:
-
 
 ## Configuration
 <a name="tutorial_configuration"/>
