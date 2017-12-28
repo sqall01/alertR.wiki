@@ -416,6 +416,79 @@ s->c:	json(
 ```
 
 
+<a name="protocol_schematics_sensor_sensoralert_optionaldata"/>
+
+#### Optional Data
+
+The optional data field is used by many sensors in order to give more detailed information about the occurred alarm. For example, the "message" attribute is used by multiple sensors to have a text message that can be displayed if the alert client supports it. The following gives a list of attributes that different sensors will send with their sensor alert message as optional data.
+
+##### Server Internal Sensor Version Informer
+
+This optional data is sent when a new version is available.
+
+```python
+
+[...]
+
+# Only send/processed when hasOptionalData = true.
+optionalData = dict(
+	message = "message string"
+	hostname = "hostname of node as string"
+	username = "username of node as string"
+	instance = "instance of node as string"
+	nodeType = "type of node as string"
+	version = "version of node as float"
+	rev = "revision of node as integer"
+	newVersion = "new available version of node as float"
+	newRev = "new available revision of node as integer"
+)
+
+[...]
+
+```
+
+This optional data is sent when at least one node had an update available and now all nodes were updated and have the newest version.
+
+```python
+
+[...]
+
+# Only send/processed when hasOptionalData = true.
+optionalData = dict(
+	message = "message string"
+)
+
+[...]
+
+```
+
+This optional data is sent when the online update check failed multiple times in a row.
+
+```python
+
+[...]
+
+# Only send/processed when hasOptionalData = true.
+optionalData = dict(
+	message = "message string"
+)
+
+[...]
+
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
 <a name="protocol_schematics_sensor_statechange"/>
 
 ### State Change Of Sensor
