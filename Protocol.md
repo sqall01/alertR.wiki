@@ -442,6 +442,7 @@ This optional data is sent when the ping sensor triggers an alarm.
 optionalData = dict(
 	host = "address of host pinged as string"
 	reason = processtimeout/reachable/notreachable
+	exitCode = "exit code of ping process as integer"
 )
 
 [...]
