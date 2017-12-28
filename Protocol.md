@@ -14,6 +14,8 @@ In this document the protocol schematics for version 0.500 are shown.
   * [Communication Initialization (Second Part)](#protocol_schematics_sensor_init)
   * [Sensor Status Update](#protocol_schematics_sensor_update)
   * [Sensor Alert Triggered](#protocol_schematics_sensor_sensoralert)
+    * [Optional Data](#protocol_schematics_sensor_sensoralert_optionaldata)
+  	  * [Server Internal Sensor Version Informer](#protocol_schematics_sensor_sensoralert_optionaldata_serverversion)
   * [State Change Of Sensor](#protocol_schematics_sensor_statechange)
 * [Client: Manager](#protocol_schematics_manager)
   * [Communication Initialization (Second Part)](#protocol_schematics_manager_init)
@@ -421,6 +423,9 @@ s->c:	json(
 #### Optional Data
 
 The optional data field is used by many sensors in order to give more detailed information about the occurred alarm. For example, the "message" attribute is used by multiple sensors to have a text message that can be displayed if the alert client supports it. The following gives a list of attributes that different sensors will send with their sensor alert message as optional data.
+
+
+<a name="protocol_schematics_sensor_sensoralert_optionaldata_serverversion"/>
 
 ##### Server Internal Sensor Version Informer
 
