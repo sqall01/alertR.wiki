@@ -15,7 +15,9 @@ In this document the protocol schematics for version 0.500 are shown.
   * [Sensor Status Update](#protocol_schematics_sensor_update)
   * [Sensor Alert Triggered](#protocol_schematics_sensor_sensoralert)
     * [Optional Data](#protocol_schematics_sensor_sensoralert_optionaldata)
-  	  * [Server Internal Sensor Version Informer](#protocol_schematics_sensor_sensoralert_optionaldata_serverversion)
+      * [Server Internal Sensor "Node Timeout"](#protocol_schematics_sensor_sensoralert_optionaldata_servernodetimeout)
+      * [Server Internal Sensor "Sensor Timeout"](#protocol_schematics_sensor_sensoralert_optionaldata_serversensortimeout)
+      * [Server Internal Sensor "Version Informer"](#protocol_schematics_sensor_sensoralert_optionaldata_serverversion)
   * [State Change Of Sensor](#protocol_schematics_sensor_statechange)
 * [Client: Manager](#protocol_schematics_manager)
   * [Communication Initialization (Second Part)](#protocol_schematics_manager_init)
@@ -425,9 +427,161 @@ s->c:	json(
 The optional data field is used by many sensors in order to give more detailed information about the occurred alarm. For example, the "message" attribute is used by multiple sensors to have a text message that can be displayed if the alert client supports it. The following gives a list of attributes that different sensors will send with their sensor alert message as optional data.
 
 
+<a name="protocol_schematics_sensor_sensoralert_optionaldata_servernodetimeout"/>
+
+##### Server Internal Sensor "Node Timeout"
+
+This optional data is sent when a node timed out.
+
+```python
+
+[...]
+
+# Only send/processed when hasOptionalData = true.
+optionalData = dict(
+	message = "message string"
+	hostname = "hostname of node as string"
+	username = "username of node as string"
+	instance = "instance of node as string"
+	nodeType = "type of node as string"
+)
+
+[...]
+
+```
+
+This optional data is sent when a node has reconnected.
+
+```python
+
+[...]
+
+# Only send/processed when hasOptionalData = true.
+optionalData = dict(
+	message = "message string"
+	hostname = "hostname of node as string"
+	username = "username of node as string"
+	instance = "instance of node as string"
+	nodeType = "type of node as string"
+)
+
+[...]
+
+```
+
+This optional data is sent when at least one node is still timed out after a longer time period.
+
+```python
+
+[...]
+
+# Only send/processed when hasOptionalData = true.
+optionalData = dict(
+	message = "message string"
+	nodes = list(
+		dict(
+			hostname = "hostname of node as string"
+			username = "username of node as string"
+			instance = "instance of node as string"
+			nodeType = "type of node as string"
+		),
+		dict(
+			hostname = "hostname of node as string"
+			username = "username of node as string"
+			instance = "instance of node as string"
+			nodeType = "type of node as string"
+		),
+		[...]
+	)
+)
+
+[...]
+
+```
+
+
+<a name="protocol_schematics_sensor_sensoralert_optionaldata_serversensortimeout"/>
+
+##### Server Internal Sensor "Sensor Timeout"
+
+This optional data is sent when a sensor timed out.
+
+```python
+
+[...]
+
+# Only send/processed when hasOptionalData = true.
+optionalData = dict(
+	message = "message string"
+	description = "description of the sensor as string"
+	hostname = "hostname of node as string"
+	username = "username of node as string"
+	instance = "instance of node as string"
+	nodeType = "type of node as string"
+)
+
+[...]
+
+```
+
+This optional data is sent when a sensor has reconnected.
+
+```python
+
+[...]
+
+# Only send/processed when hasOptionalData = true.
+optionalData = dict(
+	message = "message string"
+	description = "description of the sensor as string"
+	hostname = "hostname of node as string"
+	username = "username of node as string"
+	instance = "instance of node as string"
+	nodeType = "type of node as string"
+)
+
+[...]
+
+```
+
+This optional data is sent when at least one sensor is still timed out after a longer time period.
+
+```python
+
+[...]
+
+# Only send/processed when hasOptionalData = true.
+optionalData = dict(
+	message = "message string"
+	sensors = list(
+		dict(
+			description = "description of the sensor as string"
+			hostname = "hostname of node as string"
+			username = "username of node as string"
+			instance = "instance of node as string"
+			nodeType = "type of node as string"
+			lastStateUpdated = "sensor's last update as unix timestamp integer"
+		),
+		dict(
+			description = "description of the sensor as string"
+			hostname = "hostname of node as string"
+			username = "username of node as string"
+			instance = "instance of node as string"
+			nodeType = "type of node as string"
+			lastStateUpdated = "sensor's last update as unix timestamp integer"
+		),
+		[...]
+	)
+)
+
+[...]
+
+```
+
+
 <a name="protocol_schematics_sensor_sensoralert_optionaldata_serverversion"/>
 
-##### Server Internal Sensor Version Informer
+##### Server Internal Sensor "Version Informer"
 
 This optional data is sent when a new version is available.
 
@@ -481,11 +635,6 @@ optionalData = dict(
 [...]
 
 ```
-
-
-
-
-
 
 
 
