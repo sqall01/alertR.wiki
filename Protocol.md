@@ -15,6 +15,7 @@ In this document the protocol schematics for version 0.500 are shown.
   * [Sensor Status Update](#protocol_schematics_sensor_update)
   * [Sensor Alert Triggered](#protocol_schematics_sensor_sensoralert)
     * [Optional Data](#protocol_schematics_sensor_sensoralert_optionaldata)
+      * [Sensor Client Ping](#protocol_schematics_sensor_sensoralert_optionaldata_sensorping)
       * [Server Internal Sensor "Node Timeout"](#protocol_schematics_sensor_sensoralert_optionaldata_servernodetimeout)
       * [Server Internal Sensor "Sensor Timeout"](#protocol_schematics_sensor_sensoralert_optionaldata_serversensortimeout)
       * [Server Internal Sensor "Version Informer"](#protocol_schematics_sensor_sensoralert_optionaldata_serverversion)
@@ -427,6 +428,27 @@ s->c:	json(
 The optional data field is used by many sensors in order to give more detailed information about the occurred alarm. For example, the "message" attribute is used by multiple sensors to have a text message that can be displayed if the alert client supports it. The following gives a list of attributes that different sensors will send with their sensor alert message as optional data.
 
 
+<a name="protocol_schematics_sensor_sensoralert_optionaldata_sensorping"/>
+
+##### Sensor Client Ping
+
+This optional data is sent when the ping sensor triggers an alarm.
+
+```python
+
+[...]
+
+# Only send/processed when hasOptionalData = true.
+optionalData = dict(
+	host = "address of host pinged as string"
+	reason = processtimeout/reachable/notreachable
+)
+
+[...]
+
+```
+
+
 <a name="protocol_schematics_sensor_sensoralert_optionaldata_servernodetimeout"/>
 
 ##### Server Internal Sensor "Node Timeout"
@@ -635,12 +657,6 @@ optionalData = dict(
 [...]
 
 ```
-
-
-
-
-
-
 
 
 <a name="protocol_schematics_sensor_statechange"/>
