@@ -15,7 +15,8 @@ In this document the protocol schematics for version 0.500 are shown.
   * [Sensor Status Update](#protocol_schematics_sensor_update)
   * [Sensor Alert Triggered](#protocol_schematics_sensor_sensoralert)
     * [Optional Data](#protocol_schematics_sensor_sensoralert_optionaldata)
-      * [Sensor Client Executer](#protocol_schematics_sensor_sensoralert_optionaldata_sensorexecuter)    
+      * [Sensor Client FIFO](#protocol_schematics_sensor_sensoralert_optionaldata_sensorfifo)
+      * [Sensor Client Executer](#protocol_schematics_sensor_sensoralert_optionaldata_sensorexecuter)
       * [Sensor Client Ping](#protocol_schematics_sensor_sensoralert_optionaldata_sensorping)
       * [Server Internal Sensor "Node Timeout"](#protocol_schematics_sensor_sensoralert_optionaldata_servernodetimeout)
       * [Server Internal Sensor "Sensor Timeout"](#protocol_schematics_sensor_sensoralert_optionaldata_serversensortimeout)
@@ -429,6 +430,13 @@ s->c:	json(
 The optional data field is used by many sensors in order to give more detailed information about the occurred alarm. For example, the "message" attribute is used by multiple sensors to have a text message that can be displayed if the alert client supports it. The following gives a list of attributes that different sensors will send with their sensor alert message as optional data.
 
 
+<a name="protocol_schematics_sensor_sensoralert_optionaldata_sensorfifo"/>
+
+##### Sensor Client FIFO
+
+When the data written into the FIFO file contains the optional data field, then the sensor alert that is sent will also contain it. Please refer to the [protocol schematics for the FIFO sensor](#protocol_schematics_fifo_sensor_sensoralert) to see how to send optional data.
+
+
 <a name="protocol_schematics_sensor_sensoralert_optionaldata_sensorexecuter"/>
 
 ##### Sensor Client Executer
@@ -448,7 +456,7 @@ optionalData = dict(
 
 ```
 
-__IMPORTANT__: When the output of the executed command is parsed (configuration setting for the executer sensor) then the command decides the optional data that is sent with the sensor alert message.
+__IMPORTANT__: When the output of the executed command is parsed (configuration setting for the executer sensor) then the command decides the optional data that is sent with the sensor alert message. Please refer to the [protocol schematics for the executer sensor](#protocol_schematics_executer_sensor_sensoralert) to see how to send optional data.
 
 
 <a name="protocol_schematics_sensor_sensoralert_optionaldata_sensorping"/>
