@@ -15,6 +15,7 @@ In this document the protocol schematics for version 0.500 are shown.
   * [Sensor Status Update](#protocol_schematics_sensor_update)
   * [Sensor Alert Triggered](#protocol_schematics_sensor_sensoralert)
     * [Optional Data](#protocol_schematics_sensor_sensoralert_optionaldata)
+      * [Sensor Client Executer](#protocol_schematics_sensor_sensoralert_optionaldata_sensorexecuter)    
       * [Sensor Client Ping](#protocol_schematics_sensor_sensoralert_optionaldata_sensorping)
       * [Server Internal Sensor "Node Timeout"](#protocol_schematics_sensor_sensoralert_optionaldata_servernodetimeout)
       * [Server Internal Sensor "Sensor Timeout"](#protocol_schematics_sensor_sensoralert_optionaldata_serversensortimeout)
@@ -426,6 +427,28 @@ s->c:	json(
 #### Optional Data
 
 The optional data field is used by many sensors in order to give more detailed information about the occurred alarm. For example, the "message" attribute is used by multiple sensors to have a text message that can be displayed if the alert client supports it. The following gives a list of attributes that different sensors will send with their sensor alert message as optional data.
+
+
+<a name="protocol_schematics_sensor_sensoralert_optionaldata_sensorexecuter"/>
+
+##### Sensor Client Executer
+
+This optional data is sent when the executer sensors does not parse the output of the command.
+
+```python
+
+[...]
+
+# Only send/processed when hasOptionalData = true.
+optionalData = dict(
+	exitCode = "exit code of ping process as integer"
+)
+
+[...]
+
+```
+
+__IMPORTANT__: When the output of the executed command is parsed (configuration setting for the executer sensor) then the command decides the optional data that is sent with the sensor alert message.
 
 
 <a name="protocol_schematics_sensor_sensoralert_optionaldata_sensorping"/>
