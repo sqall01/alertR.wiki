@@ -433,7 +433,7 @@ The optional data field is used by many sensors in order to give more detailed i
 
 ##### Sensor Client Executer
 
-This optional data is sent when the executer sensors does not parse the output of the command.
+This optional data is sent when the executer sensor does not parse the output of the command.
 
 ```python
 
@@ -441,7 +441,7 @@ This optional data is sent when the executer sensors does not parse the output o
 
 # Only send/processed when hasOptionalData = true.
 optionalData = dict(
-	exitCode = "exit code of ping process as integer"
+	exitCode = "exit code of command process as integer"
 )
 
 [...]
