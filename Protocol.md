@@ -18,6 +18,7 @@ In this document the protocol schematics for version 0.500 are shown.
       * [Sensor Client FIFO](#protocol_schematics_sensor_sensoralert_optionaldata_sensorfifo)
       * [Sensor Client Executer](#protocol_schematics_sensor_sensoralert_optionaldata_sensorexecuter)
       * [Sensor Client Ping](#protocol_schematics_sensor_sensoralert_optionaldata_sensorping)
+      * [Sensor Client Raspberry Pi](#protocol_schematics_sensor_sensoralert_optionaldata_sensorraspberrypi)
       * [Server Internal Sensor "Node Timeout"](#protocol_schematics_sensor_sensoralert_optionaldata_servernodetimeout)
       * [Server Internal Sensor "Sensor Timeout"](#protocol_schematics_sensor_sensoralert_optionaldata_serversensortimeout)
       * [Server Internal Sensor "Version Informer"](#protocol_schematics_sensor_sensoralert_optionaldata_serverversion)
@@ -474,6 +475,26 @@ optionalData = dict(
 	host = "address of host pinged as string"
 	reason = processtimeout/reachable/notreachable
 	exitCode = "exit code of ping process as integer"
+)
+
+[...]
+
+```
+
+
+<a name="protocol_schematics_sensor_sensoralert_optionaldata_sensorraspberrypi"/>
+
+##### Sensor Client Raspberry Pi
+
+This optional data is sent when an alarm for a DS18b20 sensor occurs.
+
+```python
+
+[...]
+
+# Only send/processed when hasOptionalData = true.
+optionalData = dict(
+	sensorName = "name of DS18b20 sensor as string"
 )
 
 [...]
