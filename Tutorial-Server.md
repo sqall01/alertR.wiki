@@ -605,6 +605,12 @@ The alertR server can be started with the following command:
 
 ```bash
 
+root@towel:/home/alertr/server# service alertRserver.sh start
+
+```
+The alertR server status can be checked with the following command:
+```bash
+
 root@towel:/home/alertr/server# service alertRserver.sh status
 
 ```
