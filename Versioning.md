@@ -2,7 +2,7 @@
 
 Since version 0.225, the version string is compounded like the following: "x.xyy-z".
 
-* "x.x": gives the version of the protocol that is used by the alertR instances to communicate with each other. This means that as long as the version part "x.x" is the same on all your alertR instances, they are compatible to each other. Because alertR is under active development, the used protocol can change in a new release (see the [Protocol](https://github.com/sqall01/alertR/wiki/Protocol) entry for further details about the used protocol). A change of this part in the version string can also affect the used configuration file of the alertR instances.
+* "x.x": gives the version of the protocol that is used by the alertR instances to communicate with each other. This means that as long as the version part "x.x" is the same on all your alertR instances, they are compatible to each other. Because alertR is under active development, the used protocol can change in a new release (see the [Protocol](Protocol) entry for further details about the used protocol). A change of this part in the version string can also affect the used configuration file of the alertR instances.
 
 * "yy": gives the version of the used configuration file by a single alertR instance. This part of the version string can be completely different by all alertR instances and they are still compatible to each other (as long as the protocol is the same). This can happen when an instance gets more features without influencing all other alertR instances.
 
