@@ -132,7 +132,9 @@ Generating RSA private key, 4096 bit long modulus
 e is 65537 (0x10001)
 Enter pass phrase for alertr_server.key: password
 Verifying - Enter pass phrase for alertr_server.key: password
+```
 
+```bash
 alertr@towel:~/server/config$ openssl req -new -key alertr_server.key -out alertr_server.csr
 Enter pass phrase for alertr_server.key: password
 You are about to be asked to enter information that will be incorporated
