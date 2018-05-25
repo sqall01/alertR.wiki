@@ -154,13 +154,19 @@ Please enter the following 'extra' attributes
 to be sent with your certificate request
 A challenge password []:
 An optional company name []:
+```
 
+```bash
 alertr@towel:~/server/config$ cp alertr_server.key alertr_server.key.org
+```
 
+```bash
 alertr@towel:~/server/config$ openssl rsa -in alertr_server.key.org -out alertr_server.key
 Enter pass phrase for alertr_server.key.org: password
 writing RSA key
+```
 
+```bash
 alertr@towel:~/server/config$ openssl x509 -req -days 365 -in alertr_server.csr -signkey alertr_server.key -out alertr_server.crt
 Signature ok
 subject=/C=DE/ST=NRW/L=somewhere/O=somewhat/OU=server/CN=alertR server
