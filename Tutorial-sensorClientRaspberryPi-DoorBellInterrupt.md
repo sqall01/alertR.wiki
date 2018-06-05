@@ -91,6 +91,12 @@ Is the information correct? [Y/n] y
 
 ```
 
+Additionally, the user has to be in the group `gpio` in order to use them:
+
+```bash
+root@towel:/home/sqall# addgroup alertr gpio
+```
+
 To switch into this user in the terminal you can use the following command:
 
 ```bash
