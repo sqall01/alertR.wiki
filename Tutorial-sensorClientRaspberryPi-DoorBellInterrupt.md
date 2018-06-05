@@ -91,7 +91,7 @@ Is the information correct? [Y/n] y
 
 ```
 
-Additionally, the user has to be in the group `gpio` in order to use them:
+Additionally, the user has to be in the group `gpio` in order to access the GPIO pins:
 
 ```bash
 root@towel:/home/sqall# addgroup alertr gpio
