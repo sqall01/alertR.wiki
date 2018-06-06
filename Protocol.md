@@ -219,6 +219,9 @@ c->s:	json(
 								[...]
 							)
 							description = description
+
+							# 0 => normal
+							# 1 => triggered
 							state = state (0 or 1)
 
 							# Gives the type of the carried data.
@@ -235,6 +238,9 @@ c->s:	json(
 								[...]
 							)
 							description = description
+
+							# 0 => normal
+							# 1 => triggered
 							state = state (0 or 1)
 
 							# Gives the type of the carried data.
@@ -301,6 +307,9 @@ c->s:	json(
 					sensors = list(
 						dict(
 							clientSensorId = clientSensorId
+
+							# 0 => normal
+							# 1 => triggered
 							state = state (0 or 1)
 
 							# Gives the type of the carried data.
@@ -310,6 +319,9 @@ c->s:	json(
 						),
 						dict(
 							clientSensorId = clientSensorId
+
+							# 0 => normal
+							# 1 => triggered
 							state = state (0 or 1)
 
 							# Gives the type of the carried data.
@@ -374,6 +386,9 @@ c->s:	json(
 				payload = dict(
 					type = "request"
 					clientSensorId = clientSensorId
+
+					# 0 => normal
+					# 1 => triggered
 					state = state (0 or 1)
 
 					hasOptionalData = (true or false)
@@ -829,6 +844,9 @@ c->s:	json(
 				payload = dict(
 					type = "request"
 					clientSensorId = clientSensorId
+
+					# 0 => normal
+					# 1 => triggered
 					state = state (0 or 1)
 
 					# Gives the type of the carried data.
@@ -987,7 +1005,11 @@ s->c:	json(
 							)
 							description = description
 							lastStateUpdated = lastStateUpdated
+
+							# 0 => normal
+							# 1 => triggered
 							state = state (0 or 1)
+
 							remoteSensorId = (id used by the client
 								for this sensor)
 
@@ -1007,7 +1029,11 @@ s->c:	json(
 							)
 							description = description
 							lastStateUpdated = lastStateUpdated
+
+							# 0 => normal
+							# 1 => triggered
 							state = state (0 or 1)
+
 							remoteSensorId = (id used by the client
 								for this sensor)
 
@@ -1196,6 +1222,8 @@ s->c:	json(
 					sensorId = sensorId
 
 					# If rulesActivated = true => always set to 1.
+					# 0 => normal
+					# 1 => triggered
 					state = state (0 or 1)
 
 					# If rulesActivated = true => always set to false.
@@ -1293,6 +1321,9 @@ s->c:	json(
 				payload = dict(
 					type = "request"
 					sensorId = sensorId
+
+					# 0 => normal
+					# 1 => triggered
 					state = state (0 or 1)
 
 					# Gives the type of the carried data.
@@ -1433,6 +1464,8 @@ s->c:	json(
 					sensorId = sensorId
 
 					# If rulesActivated = true => always set to 1.
+					# 0 => normal
+					# 1 => triggered
 					state = state (0 or 1)
 
 					# If rulesActivated = true => always set to false.
@@ -1565,6 +1598,9 @@ json(
 	dict(
 		message = "sensoralert"
 		payload = dict(
+
+			# 0 => normal
+			# 1 => triggered
 			state = state (0 or 1)
 
 			hasOptionalData = (true or false)
@@ -1630,6 +1666,9 @@ json(
 	dict(
 		message = "statechange"
 		payload = dict(
+
+			# 0 => normal
+			# 1 => triggered
 			state = state (0 or 1)
 
 			# Gives the type of the carried data.
@@ -1670,6 +1709,9 @@ json(
 	dict(
 		message = "sensoralert"
 		payload = dict(
+
+			# 0 => normal
+			# 1 => triggered
 			state = state (0 or 1)
 
 			hasOptionalData = (true or false)
@@ -1734,6 +1776,9 @@ json(
 	dict(
 		message = "statechange"
 		payload = dict(
+
+			# 0 => normal
+			# 1 => triggered
 			state = state (0 or 1)
 
 			# Gives the type of the carried data.
