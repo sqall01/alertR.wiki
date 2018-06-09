@@ -123,7 +123,7 @@ alertr@towel:~$ python alertRinstaller.py -i sensorClientRaspberryPi -t ./sensor
 ## Setup
 <a name="tutorial_setup"/>
 
-This tutorial connects two DS18B20 temperature sensor to the Raspberry Pi. I only give a short description of what has to be done. It is tested on Raspbian 9 with a 4.14.34 Linux kernel. If you use a different operating system or an older Linux kernel, please do a quick search on Google (there are tones of sites explaining how to connect the DS18B20 sensor to a Raspberry Pi).
+This tutorial connects two DS18B20 temperature sensor to the Raspberry Pi. I only give a short description of what has to be done. It is tested on Raspbian 9 with a 4.14.34 Linux kernel. If you use a different operating system or an older Linux kernel, please do a quick search on [Google](https://www.google.com/search?q=raspberry+pi+ds18b20) (there are tones of sites explaining how to connect the DS18B20 sensor to a Raspberry Pi).
 
 The circuit diagram to connect two DS18B20 to the Raspberry Pi looks like this:
 
