@@ -185,8 +185,9 @@ The sensor measured a temperature of 28.562 degrees Celsius. Now everything is f
 The following describes the configuration of the alertR Sensor Client Raspberry Pi. It shows a basic configuration that can be used as a template for own installations.
 
 
-### Certificate
 <a name="tutorial_configuration_cert"/>
+
+### Certificate
 
 For security reasons, the alertR system enforces a TLS connection. During the [installation of the alertR server](Tutorial-Server#tutorial_configuration_cert), you created a certificate file with the name `alertr_server.crt`. This file is needed by the client in order to verify the connection. Please copy it to the host you are installing this client on. This tutorial assumes that you have stored the certificate file in the following location: `/home/alertr/sensorClientRaspberryPi/config/alertr_server.crt`.
 
