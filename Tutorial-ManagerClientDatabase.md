@@ -98,7 +98,7 @@ root@towel:/home/sqall# su alertr
 
 Please note that this is only possible as root user. If you are trying this command as another user you will get a password prompt for the user alertr, which does not have a password.
 
-Afterwards you can use the installation script provided by alertR to install the client.
+Afterwards, you can use the installation script provided by alertR to install the client.
 
 ```bash
 

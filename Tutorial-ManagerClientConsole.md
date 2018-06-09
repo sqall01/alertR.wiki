@@ -64,7 +64,7 @@ root@towel:/home/sqall# pip install urwid
 
 ```
 
-Afterwards you can use the installation script provided by alertR to install the client.
+Afterwards, you can use the installation script provided by alertR to install the client.
 
 ```bash
 

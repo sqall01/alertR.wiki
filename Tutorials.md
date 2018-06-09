@@ -1,6 +1,6 @@
 # Tutorials
 
-In this document a list of existing tutorials for alertR are shown.
+In this document a list of existing official tutorials for AlertR are shown.
 
 If a tutorial is missing or you have an idea that is not shown there, feel free to write one yourself and contribute it. It would be great if other users can benefit from your contribution.
 
@@ -9,40 +9,41 @@ Note, at the moment new tutorials are written. Since not all tutorials are finis
 
 # List of Tutorials
 
-### alertR Alert Clients
+### AlertR Alert Clients
 
-* [alertR Alert Client Executer](#alert_client_executer)
-* [alertR Alert Client Push Notification](#alert_client_push)
+* [AlertR Alert Client Executer](#alert_client_executer)
+* [AlertR Alert Client Push Notification](#alert_client_push)
 
-### alertR Manager Clients
+### AlertR Manager Clients
 
-* [alertR Manager Client Console](#manager_client_console)
-* [alertR Manager Client Database](#manager_client_database)
+* [AlertR Manager Client Console](#manager_client_console)
+* [AlertR Manager Client Database](#manager_client_database)
 
-### alertR Sensor Clients
+### AlertR Sensor Clients
 
-* [alertR Sensor Client Executer](#sensor_client_executer)
-* [alertR Sensor Client Executer- lm-sensors](#sensor_client_executer_lm_sensors)
-* [alertR Sensor Client Ping](#sensor_client_ping)
-* [alertR Sensor Client Raspberry Pi - Switch (Polling)](#sensor_client_raspberry_switch_polling)
-* [alertR Sensor Client Raspberry Pi - Door Bell (Interrupt)](#sensor_client_raspberry_door_bell_interrupt)
+* [AlertR Sensor Client Executer](#sensor_client_executer)
+* [AlertR Sensor Client Executer- lm-sensors](#sensor_client_executer_lm_sensors)
+* [AlertR Sensor Client Ping](#sensor_client_ping)
+* [AlertR Sensor Client Raspberry Pi - Switch (Polling)](#sensor_client_raspberry_switch_polling)
+* [AlertR Sensor Client Raspberry Pi - Door Bell (Interrupt)](#sensor_client_raspberry_door_bell_interrupt)
+* [AlertR Sensor Client Raspberry Pi - DS18B20](#sensor_client_raspberry_ds18b20)
 
-### alertR Server
+### AlertR Server
 
-* [alertR Server](#server)
+* [AlertR Server](#server)
 
 
-## alertR Alert Client Executer
+## AlertR Alert Client Executer
 <a name="alert_client_executer"/>
 
-This tutorial describes the basic installation and configuration of the alertR Alert Client Executer. The client is described as the following by the installation script:
+This tutorial describes the basic installation and configuration of the AlertR Alert Client Executer. The client is described as the following by the installation script:
 
 ```bash
 
 sqall@towel:~$ python alertRinstaller.py -l
 
 [...]
-alertR Alert Client Executer
+AlertR Alert Client Executer
 ----------------------------
 Instance:
 alertClientExecuter
@@ -62,20 +63,20 @@ This client handles triggered alerts and is written to execute a configured scri
 
 ```
 
-[alertR Alert Client Executer Tutorial](Tutorial-AlertClientExecuter)
+[AlertR Alert Client Executer Tutorial](Tutorial-AlertClientExecuter)
 
 
-## alertR Alert Client Push Notification
+## AlertR Alert Client Push Notification
 <a name="alert_client_push"/>
 
-This tutorial describes the basic installation and configuration of the alertR Alert Client Push Notification. The client is described as the following by the installation script:
+This tutorial describes the basic installation and configuration of the AlertR Alert Client Push Notification. The client is described as the following by the installation script:
 
 ```bash
 
 sqall@towel:~$ python alertRinstaller.py -l
 
 [...]
-alertR Alert Client Push Notification
+AlertR Alert Client Push Notification
 -------------------------------------
 Instance:
 alertClientPushNotification
@@ -90,25 +91,25 @@ Dependencies:
 1: Crypto (pip packet: pycrypto) (lowest version: 2.6.1)
 
 Description:
-This client handles triggered sensor alerts and is written to send a push notification on the configured channel when it receives a sensor alert. It needs an account at https://alertr.de and the receiving devices to have the alertR app installed. For each alert you configure, you can customize the message content by using template files. Special keywords will be replaced by information about the received sensor alert.
+This client handles triggered sensor alerts and is written to send a push notification on the configured channel when it receives a sensor alert. It needs an account at https://alertr.de and the receiving devices to have the AlertR app installed. For each alert you configure, you can customize the message content by using template files. Special keywords will be replaced by information about the received sensor alert.
 [...]
 
 ```
 
-[alertR Alert Client Push Notification Tutorial](Tutorial-AlertClientPushNotification)
+[AlertR Alert Client Push Notification Tutorial](Tutorial-AlertClientPushNotification)
 
 
-## alertR Manager Client Console
+## AlertR Manager Client Console
 <a name="manager_client_console"/>
 
-This tutorial describes the basic installation and configuration of the alertR Manager Client Console. The client is described as the following by the installation script:
+This tutorial describes the basic installation and configuration of the AlertR Manager Client Console. The client is described as the following by the installation script:
 
 ```bash
 
 sqall@towel:~$ python alertRinstaller.py -l
 
 [...]
-alertR Manager Client Console
+AlertR Manager Client Console
 -----------------------------
 Instance:
 managerClientConsole
@@ -128,20 +129,20 @@ This client is a manager client for the alert system. It shows the current state
 
 ```
 
-[alertR Manager Client Console Tutorial](Tutorial-ManagerClientConsole)
+[AlertR Manager Client Console Tutorial](Tutorial-ManagerClientConsole)
 
 
-## alertR Manager Client Database
+## AlertR Manager Client Database
 <a name="manager_client_database"/>
 
-This tutorial describes the basic installation and configuration of the alertR Manger Client Database. The client is described as the following by the installation script:
+This tutorial describes the basic installation and configuration of the AlertR Manger Client Database. The client is described as the following by the installation script:
 
 ```bash
 
 sqall@towel:~$ python alertRinstaller.py -l
 
 [...]
-alertR Manger Client Database
+AlertR Manger Client Database
 -----------------------------
 Instance:
 managerClientDatabase
@@ -161,20 +162,20 @@ This client stores the state of the alert system in a database for external usag
 
 ```
 
-[alertR Manager Client Database Tutorial](Tutorial-ManagerClientDatabase)
+[AlertR Manager Client Database Tutorial](Tutorial-ManagerClientDatabase)
 
 
-## alertR Sensor Client Executer
+## AlertR Sensor Client Executer
 <a name="sensor_client_executer"/>
 
-This tutorial describes the basic installation and configuration of the alertR Sensor Client Executer. The client is described as the following by the installation script:
+This tutorial describes the basic installation and configuration of the AlertR Sensor Client Executer. The client is described as the following by the installation script:
 
 ```bash
 
 sqall@towel:~$ python alertRinstaller.py -l
 
 [...]
-alertR Sensor Client Executer
+AlertR Sensor Client Executer
 -----------------------------
 Instance:
 sensorClientExecuter
@@ -194,20 +195,20 @@ This client handles watchdog scripts as sensors and informs the server if a sens
 
 ```
 
-[alertR Sensor Client Executer Tutorial](Tutorial-SensorClientExecuter)
+[AlertR Sensor Client Executer Tutorial](Tutorial-SensorClientExecuter)
 
 
-## alertR Sensor Client Executer- lm-sensors
+## AlertR Sensor Client Executer- lm-sensors
 <a name="sensor_client_executer_lm_sensors"/>
 
-This tutorial describes the integration of the Linux tool "lm-sensors" into the alertR system. With the help of it, you are able to integrate all sensors that can be read by "lm-sensors" (for example CPU temperature) into your infrastructure and utilize them as any other of your alertR sensor. The client is described as the following by the installation script:
+This tutorial describes the integration of the Linux tool "lm-sensors" into the AlertR system. With the help of it, you are able to integrate all sensors that can be read by "lm-sensors" (for example CPU temperature) into your infrastructure and utilize them as any other of your AlertR sensor. The client is described as the following by the installation script:
 
 ```bash
 
 sqall@towel:~$ python alertRinstaller.py -l
 
 [...]
-alertR Sensor Client Executer
+AlertR Sensor Client Executer
 -----------------------------
 Instance:
 sensorClientExecuter
@@ -227,20 +228,20 @@ This client handles watchdog scripts as sensors and informs the server if a sens
 
 ```
 
-[alertR Sensor Client Executer - lm-sensors Tutorial](Tutorial-SensorClientExecuter-lm-sensors)
+[AlertR Sensor Client Executer - lm-sensors Tutorial](Tutorial-SensorClientExecuter-lm-sensors)
 
 
-## alertR Sensor Client Ping
+## AlertR Sensor Client Ping
 <a name="sensor_client_ping"/>
 
-This tutorial describes the basic installation and configuration of the alertR Sensor Client Ping. The client is described as the following by the installation script:
+This tutorial describes the basic installation and configuration of the AlertR Sensor Client Ping. The client is described as the following by the installation script:
 
 ```bash
 
 sqall@towel:~$ python alertRinstaller.py -l
 
 [...]
-alertR Sensor Client Ping
+AlertR Sensor Client Ping
 -------------------------
 Instance:
 sensorClientPing
@@ -255,25 +256,25 @@ Dependencies:
 None
 
 Description:
-This client is specialized to just ping a server as a sensor and informing the alertR server if a pinged host is reachable or not. The sensor is triggered if the server is not reachable or a time out occur.
+This client is specialized to just ping a server as a sensor and informing the AlertR server if a pinged host is reachable or not. The sensor is triggered if the server is not reachable or a time out occur.
 [...]
 
 ```
 
-[alertR Sensor Client Ping Tutorial](Tutorial-SensorClientPing)
+[AlertR Sensor Client Ping Tutorial](Tutorial-SensorClientPing)
 
 
-## alertR Sensor Client Raspberry Pi - Switch (Polling)
+## AlertR Sensor Client Raspberry Pi - Switch (Polling)
 <a name="sensor_client_raspberry_switch_polling"/>
 
-This tutorial describes the basic installation and configuration of the alertR Sensor Client Raspberry Pi. It focuses on connecting two switches (one switch that monitors a window and one mechanical switch) to the Raspberry Pi. The client is described as the following by the installation script:
+This tutorial describes the basic installation and configuration of the AlertR Sensor Client Raspberry Pi. It focuses on connecting two switches (one switch that monitors a window and one mechanical switch) to the Raspberry Pi. The client is described as the following by the installation script:
 
 ```bash
 
 sqall@towel:~$ python alertRinstaller.py -l
 
 [...]
-alertR Sensor Client Raspberry Pi
+AlertR Sensor Client Raspberry Pi
 ---------------------------------
 Instance:
 sensorClientRaspberryPi
@@ -293,20 +294,20 @@ This client handles Raspberry Pi GPIO pins as sensors. It either polls the state
 
 ```
 
-[alertR Sensor Client Raspberry Pi - Switch (Polling) Tutorial](Tutorial-sensorClientRaspberryPi-Switch)
+[AlertR Sensor Client Raspberry Pi - Switch (Polling) Tutorial](Tutorial-sensorClientRaspberryPi-Switch)
 
 
-## alertR Sensor Client Raspberry Pi - Door Bell (Interrupt)
+## AlertR Sensor Client Raspberry Pi - Door Bell (Interrupt)
 <a name="sensor_client_raspberry_door_bell_interrupt"/>
 
-This tutorial describes the basic installation and configuration of the alertR Sensor Client Raspberry Pi. It focuses on connecting a door bell to the Raspberry Pi. The client is described as the following by the installation script:
+This tutorial describes the basic installation and configuration of the AlertR Sensor Client Raspberry Pi. It focuses on connecting a door bell to the Raspberry Pi. The client is described as the following by the installation script:
 
 ```bash
 
 sqall@towel:~$ python alertRinstaller.py -l
 
 [...]
-alertR Sensor Client Raspberry Pi
+AlertR Sensor Client Raspberry Pi
 ---------------------------------
 Instance:
 sensorClientRaspberryPi
@@ -326,20 +327,53 @@ This client handles Raspberry Pi GPIO pins as sensors. It either polls the state
 
 ```
 
-[alertR Sensor Client Raspberry Pi - Door Bell (Interrupt) Tutorial](Tutorial-sensorClientRaspberryPi-DoorBellInterrupt)
+[AlertR Sensor Client Raspberry Pi - Door Bell (Interrupt) Tutorial](Tutorial-sensorClientRaspberryPi-DoorBellInterrupt)
 
 
-## alertR Server
-<a name="server"/>
+## AlertR Sensor Client Raspberry Pi - DS18B20
+<a name="sensor_client_raspberry_ds18b20"/>
 
-This tutorial describes the basic installation and configuration of the alertR Server. The client is described as the following by the installation script:
+This tutorial describes the basic installation and configuration of the AlertR Sensor Client Raspberry Pi. It focuses on connecting two DS18B20 temperature sensors to the Raspberry Pi. The client is described as the following by the installation script:
 
 ```bash
 
 sqall@towel:~$ python alertRinstaller.py -l
 
 [...]
-alertR Server
+AlertR Sensor Client Raspberry Pi
+---------------------------------
+Instance:
+sensorClientRaspberryPi
+
+Type:
+sensor
+
+Version:
+0.400-1
+
+Dependencies:
+1: RPi.GPIO (lowest version: 0.5.2)
+
+Description:
+This client handles Raspberry Pi GPIO pins as sensors. It either polls the state of a GPIO pin or uses an interrupt on a falling/rising edge and triggers an alert if the state has changed/interrupt has occurred (or a state change if it goes back from a state in which it triggers an alert to a normal state). This means it notifies the server if an alert was triggered by a sensor. A sensor connected to the GPIO pin can be anything you like for example a PIR (Passive InfraRed) sensor, a magnetic switch on a window, a water leak alarm sensor, a smoke detector and so on.
+[...]
+
+```
+
+[AlertR Sensor Client Raspberry Pi - DS18B20 Tutorial](Tutorial-SensorClientRaspberryPi-DS18B20)
+
+
+## AlertR Server
+<a name="server"/>
+
+This tutorial describes the basic installation and configuration of the AlertR Server. The client is described as the following by the installation script:
+
+```bash
+
+sqall@towel:~$ python alertRinstaller.py -l
+
+[...]
+AlertR Server
 -------------
 Instance:
 server
@@ -354,9 +388,9 @@ Dependencies:
 1: MySQLdb (pip packet: MySQL-python) (lowest version: 1.2.3)
 
 Description:
-This is the server that handles the logic of the alert system. It is mandatory in order to use alertR. It uses either MySQL or SQLite as storage backend. As user backend it uses (at the moment) only a csv file.
+This is the server that handles the logic of the alert system. It is mandatory in order to use AlertR. It uses either MySQL or SQLite as storage backend. As user backend it uses (at the moment) only a csv file.
 [...]
 
 ```
 
-[alertR Server Tutorial](Tutorial-Server)
+[AlertR Server Tutorial](Tutorial-Server)
