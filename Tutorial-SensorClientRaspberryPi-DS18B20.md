@@ -185,9 +185,8 @@ The sensor measured a temperature of 28.562 degrees Celsius. Now everything is f
 The following describes the configuration of the alertR Sensor Client Raspberry Pi. It shows a basic configuration that can be used as a template for own installations.
 
 
-<a name="tutorial_configuration_cert"/>
-
 ### Certificate
+<a name="tutorial_configuration_cert"/>
 
 For security reasons, the alertR system enforces a TLS connection. During the [installation of the alertR server](Tutorial-Server#tutorial_configuration_cert), you created a certificate file with the name `alertr_server.crt`. This file is needed by the client in order to verify the connection. Please copy it to the host you are installing this client on. This tutorial assumes that you have stored the certificate file in the following location: `/home/alertr/sensorClientRaspberryPi/config/alertr_server.crt`.
 
@@ -392,7 +391,7 @@ Section _general_ is used to configure the basic sensor settings. The _id_ attri
 
 The _alertLevel_ sections set the alertLevel the sensor triggers. In our tutorial, one sensor triggers alertLevel 0 and one alertLevel 1. But it is not limited to only one alertLevel per sensor. If another alertLevel should be triggered, an additional _alertLevel_ section is added with the corresponding alertLevel.
 
-Section _gpio_ configures the GPIO sensor settings. The _type_ attribute sets the type of the GPIO sensor. In both cases, this is set to `ds18b20`. The `ds18b20` type fetches the data of the temperature sensor and sends it to the server. The _sensorName_ attribute needs the ID of the DS18B20 sensor the data is fetched from. The _interval_ attribute is used to set the interval in seconds in which the data is fetched from the sensor. The _hasThreshold_ attribute sets if this sensor has a threshold which could be exceeded. In this tutorial, the `Temperature Living Room` sensor has none (and therefore does not trigger any sensorAlert) and the `Temperature Greenroom` has one. The _threshold_ attribute sets the temperature that triggers a sensorAlert when exceeded. The _ordering_ attribute sets what kind of threshold we have set. In our tutorial, the `Temperature Greenroom` should trigger a sensorAlert if the current temperature is below (`LT` = lower than) 10 degrees Celsius. Perhaps we have plants in our greenroom that cannot stand temperatures below that?
+Section _gpio_ configures the GPIO sensor settings. The _type_ attribute sets the type of the GPIO sensor. In both cases, this is set to `ds18b20`. The `ds18b20` type fetches the data of the temperature sensor and sends it to the server. The _sensorName_ attribute needs the ID of the DS18B20 sensor the data is fetched from. The _interval_ attribute is used to set the interval in seconds in which the data is fetched from the sensor. The _hasThreshold_ attribute sets if this sensor has a threshold which could be exceeded. In this tutorial, the `Temperature Living Room` sensor has none (and therefore does not trigger any sensorAlert) and the `Temperature Greenroom` has one. The _threshold_ attribute sets the temperature that triggers a sensorAlert when exceeded. The _ordering_ attribute sets what kind of threshold we have set. In our tutorial, the `Temperature Greenroom` should trigger a sensorAlert if the current temperature is below (`LT` = lower than) 10 degrees Celsius. This can be useful, for example, if we have plants in our greenroom that cannot stand temperatures below that.
 
 
 ### Autostart
