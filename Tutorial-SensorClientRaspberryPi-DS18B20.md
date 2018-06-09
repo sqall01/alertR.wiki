@@ -133,11 +133,9 @@ The DS18B20 temperature sensors are connected parallel. If you want to have more
 
 If you do not have a breadboard or do not want to use one for this simple circuit, you can build something lazy as I did:
 
-TODO
+![DS18B20](pics/ds18b20_luster_terminal.jpg)
 
-![DS18B20](pics/TODO.jpg)
-
-This is just a luster terminal with a resistor. It can be connected directly to the Raspberry Pi GPIO, GND and 3,3V power supply.
+This is just a luster terminal with a resistor. It can be connected directly to the Raspberry Pi GPIO, GND and 3,3V power supply. Do not be confused because of the DS18B20 sensor in this picture. It is a water proof one and looks different because of this.
 
 After everything is connected to the Raspberry Pi, we have to add some settings to the operating system. The Raspbian distribution offers modules that can communicate with the DS18B20 temperature sensor. In order to load them on start up we have to add them to the `/etc/modules` file:
 
