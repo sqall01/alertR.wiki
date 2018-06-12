@@ -1,6 +1,6 @@
-# Tutorial - alertR Sensor Client Executer - lm-sensors
+# Tutorial - AlertR Sensor Client Executer - lm-sensors
 
-This tutorial describes how to integrate sensors that can be read by the Linux tool "lm-sensors" into your alertR system. This tutorial assumes you have set up the alertR Sensor Client Executer according to the provided [alertR Sensor Client Executer Tutorial](Tutorial-SensorClientExecuter) and only describes the necessary additions.
+This tutorial describes how to integrate sensors that can be read by the Linux tool "lm-sensors" into your AlertR system. This tutorial assumes you have set up the AlertR Sensor Client Executer according to the provided [AlertR Sensor Client Executer Tutorial](Tutorial-SensorClientExecuter) and only describes the necessary additions.
 
 
 # Table of Contents
@@ -14,7 +14,7 @@ This tutorial describes how to integrate sensors that can be read by the Linux t
 # Tutorial
 <a name="tutorial"/>
 
-The following gives you a short example on how to configure the alertR Sensor Client Executer with the lm-sensors.py script. However, the lm-sensors.py offers more options than explained here (like triggering a sensor alert when a threshold is reached). Please use the "--help" argument to see the full list of options.
+The following gives you a short example on how to configure the AlertR Sensor Client Executer with the lm-sensors.py script. However, the lm-sensors.py offers more options than explained here (like triggering a sensor alert when a threshold is reached). Please use the "--help" argument to see the full list of options.
 
 
 ## Installation
@@ -108,7 +108,7 @@ Note the whitespaces in the sensor name "Physical id 0". Because of them, we hav
 ## Configuration
 <a name="tutorial_configuration"/>
 
-The corresponding sensor configuration for the alertR Sensor Client Executer looks like the following:
+The corresponding sensor configuration for the AlertR Sensor Client Executer looks like the following:
 
 ```bash
 
@@ -125,8 +125,7 @@ The corresponding sensor configuration for the alertR Sensor Client Executer loo
 			description="lm-sensors CPU"
 			alertDelay="0"
 			triggerAlert="True"
-			triggerAlertNormal="True"
-			triggerState="1" />
+			triggerAlertNormal="True" />
 
 		<alertLevel>0</alertLevel>
 
@@ -165,7 +164,7 @@ This sensor configuration is set to parse the output given by the command. The d
 ## Troubleshooting
 <a name="tutorial_troubleshooting"/>
 
-If you experience problems, please check the log file first. If it is not helpful, change the log level to DEBUG and check again. If no error can be seen, please start the alertR client manually and check if an error occurs that is not printed into the log file. This can be done by just executing the alertR client as the user that it normally runs with.
+If you experience problems, please check the log file first. If it is not helpful, change the log level to DEBUG and check again. If no error can be seen, please start the AlertR client manually and check if an error occurs that is not printed into the log file. This can be done by just executing the AlertR client as the user that it normally runs with.
 
 ```bash
 

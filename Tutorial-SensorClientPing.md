@@ -1,6 +1,6 @@
-# Tutorial - alertR Sensor Client Ping
+# Tutorial - AlertR Sensor Client Ping
 
-In this document a tutorial for the version 0.501 is given.
+In this document a tutorial for the version 0.502 is given.
 
 
 # Table of Contents
@@ -24,7 +24,7 @@ In this document a tutorial for the version 0.501 is given.
 # Tutorial
 <a name="tutorial"/>
 
-This tutorial describes the basic configuration of the alertR Sensor Client Ping. It can be used as foundation to develop an own alertR system setup. This tutorial assumes you have set up the alertR Server according to the provided [Server Tutorial](Tutorial-Server).
+This tutorial describes the basic configuration of the AlertR Sensor Client Ping. It can be used as foundation to develop an own AlertR system setup. This tutorial assumes you have set up the AlertR Server according to the provided [Server Tutorial](Tutorial-Server).
 
 The client is described as the following by the installation:
 
@@ -33,7 +33,7 @@ The client is described as the following by the installation:
 sqall@towel:~$ python alertRinstaller.py -l
 
 [...]
-alertR Sensor Client Ping
+AlertR Sensor Client Ping
 -------------------------
 Instance:
 sensorClientPing
@@ -48,7 +48,7 @@ Dependencies:
 None
 
 Description:
-This client is specialized to just ping a server as a sensor and informing the alertR server if a pinged host is reachable or not. The sensor is triggered if the server is not reachable or a time out occur.
+This client is specialized to just ping a server as a sensor and informing the AlertR server if a pinged host is reachable or not. The sensor is triggered if the server is not reachable or a time out occur.
 [...]
 
 ```
@@ -57,9 +57,9 @@ This client is specialized to just ping a server as a sensor and informing the a
 ## Installation
 <a name="tutorial_installation"/>
 
-The alertR Sensor Client Ping does not have special prerequisites. Therefore, we can install it directly.
+The AlertR Sensor Client Ping does not have special prerequisites. Therefore, we can install it directly.
 
-It is always a good idea to have an own user for a daemon. Therefore, we create a user that runs the alertR Sensor Client Ping called "alertr":
+It is always a good idea to have an own user for a daemon. Therefore, we create a user that runs the AlertR Sensor Client Ping called "alertr":
 
 ```bash
 
@@ -90,7 +90,7 @@ root@towel:/home/sqall# su alertr
 
 Please note that this is only possible as root user. If you are trying this command as another user you will get a password prompt for the user alertr, which does not have a password.
 
-Afterwards, you can use the installation script provided by alertR to install the client.
+Afterwards, you can use the installation script provided by AlertR to install the client.
 
 ```bash
 
@@ -106,19 +106,19 @@ alertr@towel:~$ python alertRinstaller.py -i sensorClientPing -t ./sensorClientP
 ## Configuration
 <a name="tutorial_configuration"/>
 
-The following describes the configuration of the alertR Sensor Client Ping. It shows a basic configuration that can be used as a template for own installations.
+The following describes the configuration of the AlertR Sensor Client Ping. It shows a basic configuration that can be used as a template for own installations.
 
 
 ### Certificate
 <a name="tutorial_configuration_cert"/>
 
-For security reasons, the alertR system enforces a TLS connection. During the [installation of the alertR server](Tutorial-Server#tutorial_configuration_cert), you created a certificate file with the name _alertr_server.crt_. This file is needed by the client in order to verify the connection. Please copy it to the host you are installing this client on. This tutorial assumes that you have stored the certificate file in the following location: _/home/alertr/sensorClientPing/config/alertr_server.crt_.
+For security reasons, the AlertR system enforces a TLS connection. During the [installation of the AlertR server](Tutorial-Server#tutorial_configuration_cert), you created a certificate file with the name _alertr_server.crt_. This file is needed by the client in order to verify the connection. Please copy it to the host you are installing this client on. This tutorial assumes that you have stored the certificate file in the following location: _/home/alertr/sensorClientPing/config/alertr_server.crt_.
 
 
 ### User Credentials
 <a name="tutorial_configuration_usercreds"/>
 
-The client has to authenticate itself before it can work with the server. Therefore, we need to set up user credentials on the alertR server for this client. We add the following line to the server user credentials file _/home/alertr/server/config/users.csv_ (which was set up during the [server installation](Tutorial-Server#tutorial_configuration_usersfile).):
+The client has to authenticate itself before it can work with the server. Therefore, we need to set up user credentials on the AlertR server for this client. We add the following line to the server user credentials file _/home/alertr/server/config/users.csv_ (which was set up during the [server installation](Tutorial-Server#tutorial_configuration_usersfile).):
 
 ```bash
 
@@ -126,13 +126,13 @@ user_ping, password_ping, sensor, sensorClientPing
 
 ```
 
-Remember to restart the alertR server in order to activate the user credentials.
+Remember to restart the AlertR server in order to activate the user credentials.
 
 
 ### AlertLevels
 <a name="tutorial_configuration_alert_levels"/>
 
-This tutorial assumes the alert levels configured in the [alertR Server tutorial](Tutorial-Server#tutorial_configuration_alert_levels). The client will use the following for its configuration:
+This tutorial assumes the alert levels configured in the [AlertR Server tutorial](Tutorial-Server#tutorial_configuration_alert_levels). The client will use the following for its configuration:
 
 | AlertLevel   | Name                | Functionality                         |
 |:------------:|:-------------------:|:-------------------------------------:|
@@ -144,7 +144,7 @@ AlertLevel _1_ is used for sensors that trigger a sensorAlert, but not an urgent
 ### Configuration File
 <a name="tutorial_configuration_configfile"/>
 
-Every alertR installation has a template configuration file with detailed comments that describe the functionality of each option. To use it as a draft, you can just copy the template file and modify your new configuration file.
+Every AlertR installation has a template configuration file with detailed comments that describe the functionality of each option. To use it as a draft, you can just copy the template file and modify your new configuration file.
 
 ```bash
 
@@ -193,9 +193,9 @@ The _general_ section is used for options such as certificate file location. In 
 
 ```
 
-Section _log_ is used to configure the log file setup. The _file_ attribute sets the location for the log file. Please note that this has to be the absolute path to the location. Make sure it exists and is writable by the user that starts the alertR client. Otherwise the client will not start. For example, the directory /var/log is usually only writable by the "root" user and users of the group "syslog". If you want the client log file in this directory, please create a sub-directory for the alertR client log file and set the correct permissions on it. The _level_ attribute sets the log level. Possible values are DEBUG, INFO, WARNING, ERROR, CRITICAL.
+Section _log_ is used to configure the log file setup. The _file_ attribute sets the location for the log file. Please note that this has to be the absolute path to the location. Make sure it exists and is writable by the user that starts the AlertR client. Otherwise the client will not start. For example, the directory /var/log is usually only writable by the "root" user and users of the group "syslog". If you want the client log file in this directory, please create a sub-directory for the AlertR client log file and set the correct permissions on it. The _level_ attribute sets the log level. Possible values are DEBUG, INFO, WARNING, ERROR, CRITICAL.
 
-Section _server_ is used to configure the server connection setup. The _host_ and _port_ attribute sets the address and port of the alertR server. The port was previously configured in the [server configuration file](Tutorial-Server#tutorial_configuration_configfile_general). The address can either be a name that can be resolved by the DNS system or an IP address. The _caFile_ attribute sets the location of the certificate file that is used to authenticate the server (see [Certificate](#tutorial_configuration_cert)). Please make sure that the location is an absolute path to the file.
+Section _server_ is used to configure the server connection setup. The _host_ and _port_ attribute sets the address and port of the AlertR server. The port was previously configured in the [server configuration file](Tutorial-Server#tutorial_configuration_configfile_general). The address can either be a name that can be resolved by the DNS system or an IP address. The _caFile_ attribute sets the location of the certificate file that is used to authenticate the server (see [Certificate](#tutorial_configuration_cert)). Please make sure that the location is an absolute path to the file.
 
 Section _client_ is used to configure the client connection setup. The _certificateRequired_ attribute determines if the client needs a certificate to connect to the server or not. The _certFile_ and _keyFile_ are used to determine the client certificate and key file. Since this tutorial is not using client certificates, we do not have to set sane values here.
 
@@ -224,9 +224,9 @@ The _smtp_ section is used for options that configure the used SMTP server. In o
 
 ```
 
-Section _general_ is used to configure the basic options of the eMail notification. The eMail notification is used if problems on the alertR client occur that can not be solved (like connection problems). The _activated_ attribute determines if the eMail notification is activated or not. If it is deactivated, the rest of the options in the whole _smtp_ section are ignored. The _fromAddr_ attribute sets the used eMail address from which the eMail notification is sent. The _toAddr_ attribute determines the eMail address the notification is sent to.
+Section _general_ is used to configure the basic options of the eMail notification. The eMail notification is used if problems on the AlertR client occur that can not be solved (like connection problems). The _activated_ attribute determines if the eMail notification is activated or not. If it is deactivated, the rest of the options in the whole _smtp_ section are ignored. The _fromAddr_ attribute sets the used eMail address from which the eMail notification is sent. The _toAddr_ attribute determines the eMail address the notification is sent to.
 
-Section _server_ is used to configure the SMTP server that is used to send the eMail notification. The _host_ attribute sets the address and the _port_ attribute sets the port of the used SMTP server. At the moment, only "127.0.0.1" is allowed as address and port 25. This means you have to set up a local SMTP server in order to send eMail notifications. Personally, I would suggest to set up a local Postfix SMTP server that can forward eMails like in this [Tutorial](https://easyengine.io/tutorials/linux/ubuntu-postfix-gmail-smtp/). Please note that the local SMTP server has to accept eMails from localhost without any authentication since it is not supported by alertR yet.
+Section _server_ is used to configure the SMTP server that is used to send the eMail notification. The _host_ attribute sets the address and the _port_ attribute sets the port of the used SMTP server. At the moment, only "127.0.0.1" is allowed as address and port 25. This means you have to set up a local SMTP server in order to send eMail notifications. Personally, I would suggest to set up a local Postfix SMTP server that can forward eMails like in this [Tutorial](https://easyengine.io/tutorials/linux/ubuntu-postfix-gmail-smtp/). Please note that the local SMTP server has to accept eMails from localhost without any authentication since it is not supported by AlertR yet.
 
 
 #### Update
@@ -248,7 +248,7 @@ The _update_ section is used to give the online repository for updates. In our t
 
 ```
 
-Section _server_ is used to configure the remote update repository. Normally, the default configuration can be used here (which is this repository). The _host_ attribute gives the remote server location of the repository. The _port_ attribute gives the port on which the repository is reachable (alertR uses HTTPS for it). The _location_ attribute sets the location on the remote repository. The _caFile_ attribute gives the local location of the certificate that is used to verify the HTTPS connection. The default value is the location on Debain/Ubuntu distributions of the current certificate that is used by Github.
+Section _server_ is used to configure the remote update repository. Normally, the default configuration can be used here (which is this repository). The _host_ attribute gives the remote server location of the repository. The _port_ attribute gives the port on which the repository is reachable (AlertR uses HTTPS for it). The _location_ attribute sets the location on the remote repository. The _caFile_ attribute gives the local location of the certificate that is used to verify the HTTPS connection. The default value is the location on Debain/Ubuntu distributions of the current certificate that is used by Github.
 
 
 #### Sensors
@@ -267,8 +267,7 @@ The _sensors_ section configures the sensors of this client. In our tutorial con
 				description="alertr.de reachable"
 				alertDelay="0"
 				triggerAlert="True"
-				triggerAlertNormal="True"
-				triggerState="1" />
+				triggerAlertNormal="True" />
 
 			<alertLevel>1</alertLevel>
 
@@ -287,8 +286,7 @@ The _sensors_ section configures the sensors of this client. In our tutorial con
 				description="router reachable"
 				alertDelay="0"
 				triggerAlert="True"
-				triggerAlertNormal="True"
-				triggerState="1" />
+				triggerAlertNormal="True" />
 
 			<alertLevel>1</alertLevel>
 
@@ -306,7 +304,7 @@ The _sensors_ section configures the sensors of this client. In our tutorial con
 
 Each configured sensor is set up in its own &lt;sensor&gt;...&lt;/sensor&gt; context. The context has three main sections: _general_, _alertLevel_ and _ping_. The following describes the settings of each section.
 
-Section _general_ is used to configure the basic sensor settings. The _id_ attribute gives the local id of the configured sensor. This id has to be unique for each sensor of this client. Since we configure two sensors, we give them the id 0 and 1. The _description_ attribute gives a short description of the sensor. The _alertDelay_ attribute sets how long in seconds the server has to wait until a sensorAlert is triggered. Normally, this is set to 0 to immediate react on a sensorAlert. But in some situations it might be necessary to react on a sensorAlert after a certain time and not directly. For our tutorial sensors we set this value to 0. The _triggerAlert_ attribute sets if the sensor triggers a sensorAlert with the state "triggered" and _triggerAlertNormal_ sets if the sensor triggers a sensorAlert with the state "normal". Both our sensors should trigger both sensorAlerts. The _triggerState_ attribute configures which internal state is used to trigger a sensorAlert. In a normal configuration, this is 1. 
+Section _general_ is used to configure the basic sensor settings. The _id_ attribute gives the local id of the configured sensor. This id has to be unique for each sensor of this client. Since we configure two sensors, we give them the id 0 and 1. The _description_ attribute gives a short description of the sensor. The _alertDelay_ attribute sets how long in seconds the server has to wait until a sensorAlert is triggered. Normally, this is set to 0 to immediate react on a sensorAlert. But in some situations it might be necessary to react on a sensorAlert after a certain time and not directly. For our tutorial sensors we set this value to 0. The _triggerAlert_ attribute sets if the sensor triggers a sensorAlert with the state "triggered" and _triggerAlertNormal_ sets if the sensor triggers a sensorAlert with the state "normal". Both our sensors should trigger both sensorAlerts.
 
 The _alertLevel_ sections set the alertLevel the sensor triggers. In our tutorial, both sensors trigger only alertLevel 1. But it is not limited to only one alertLevel. If another alertLevel should be triggered, an additional _alertLevel_ section is added with the corresponding alertLevel.
 
@@ -316,13 +314,13 @@ Section _ping_ configures the ping sensor settings. The _host_ attribute sets th
 ### Autostart
 <a name="tutorial_configuration_autostart"/>
 
-If you want the alertR client to start automatically after a reboot of the host, you have to set it up. In this tutorial, I will give two examples on how to set up the autostart of the alertR client depending on your system using systemd or just init.d.
+If you want the AlertR client to start automatically after a reboot of the host, you have to set it up. In this tutorial, I will give two examples on how to set up the autostart of the AlertR client depending on your system using systemd or just init.d.
 
 
 #### Init.d
 <a name="tutorial_configuration_autostart_initd"/>
 
-An init.d script is provided by the alertR installation. The only thing you have to do is to copy and configure it correctly. The following command copies it to the correct location, sets the permissions correctly and installs it:
+An init.d script is provided by the AlertR installation. The only thing you have to do is to copy and configure it correctly. The following command copies it to the correct location, sets the permissions correctly and installs it:
 
 ```bash
 
@@ -356,7 +354,7 @@ DAEMON=/home/alertr/sensorClientPing/alertRclient.py
 
 ```
 
-In order to work correctly, the alertR client has to be executable. With the following, we change the permissions of the alertR client:
+In order to work correctly, the AlertR client has to be executable. With the following, we change the permissions of the AlertR client:
 
 ```bash
 
@@ -389,7 +387,7 @@ The log file of the client (it is created in the directory you have configured i
 #### Systemd
 <a name="tutorial_configuration_autostart_systemd"/>
 
-If your system uses systemd for its autostart, you have to configure the alertR client a bit different. Copying the template and setting permissions is still the same:
+If your system uses systemd for its autostart, you have to configure the AlertR client a bit different. Copying the template and setting permissions is still the same:
 
 ```bash
 
@@ -423,7 +421,7 @@ root@towel:/home/alertr/sensorClientPing# systemctl enable alertRsensorPing.serv
 
 ```
 
-The alertR client can be started with the following command:
+The AlertR client can be started with the following command:
 
 ```bash
 
@@ -448,7 +446,7 @@ The log file of the client (it is created in the directory you have configured i
 ## Troubleshooting
 <a name="tutorial_troubleshooting"/>
 
-If you experience problems, please check the log file first. If it is not helpful, change the log level to DEBUG and check again. If no error can be seen, please start the alertR client manually and check if an error occurs that is not printed into the log file. This can be done by just executing the alertR client as the user that it normally runs with.
+If you experience problems, please check the log file first. If it is not helpful, change the log level to DEBUG and check again. If no error can be seen, please start the AlertR client manually and check if an error occurs that is not printed into the log file. This can be done by just executing the AlertR client as the user that it normally runs with.
 
 ```bash
 
