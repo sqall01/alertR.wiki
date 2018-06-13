@@ -121,7 +121,7 @@ The corresponding sensor configuration for the AlertR Sensor Client Executer loo
 	<sensor>
 
 		<general
-			id="2"
+			id="0"
 			description="lm-sensors CPU"
 			alertDelay="0"
 			triggerAlert="True"
