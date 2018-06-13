@@ -5,7 +5,7 @@ In this document the protocol schematics for version 0.500 are shown.
 
 # Table of Contents
 
-[Protocol Schematics: alertR System](#protocol_schematics_alertr)
+[Protocol Schematics: AlertR System](#protocol_schematics_alertr)
 * [Client: All (General)](#protocol_schematics_all)
   * [Error Response](#protocol_schematics_all_error)
   * [Communication Initialization (First Part)](#protocol_schematics_all_init)
@@ -35,24 +35,24 @@ In this document the protocol schematics for version 0.500 are shown.
   * [Sensor Alert Triggered](#protocol_schematics_alert_sensoralert)
   * [Sensor Alerts Deactivated](#protocol_schematics_alert_sensoralertsoff)
 
-[Protocol Schematics: alertR Sensor Client FIFO](#protocol_schematics_fifo_sensor)
+[Protocol Schematics: AlertR Sensor Client FIFO](#protocol_schematics_fifo_sensor)
 * [Sensor Alert Triggered](#protocol_schematics_fifo_sensor_sensoralert)
 * [State Change Of Sensor](#protocol_schematics_fifo_sensor_statechange)
 
-[Protocol Schematics: alertR Sensor Client Executer](#protocol_schematics_executer_sensor)
+[Protocol Schematics: AlertR Sensor Client Executer](#protocol_schematics_executer_sensor)
 * [Sensor Alert Triggered](#protocol_schematics_executer_sensor_sensoralert)
 * [State Change Of Sensor](#protocol_schematics_executer_sensor_statechange)
 
-[Protocol Schematics: alertR Manager Client Database](#protocol_schematics_manager_database)
+[Protocol Schematics: AlertR Manager Client Database](#protocol_schematics_manager_database)
 * [Option Change](#protocol_schematics_manager_database_option)
 
-[Protocol Schematics: alertR Alert Client Push Notification](#protocol_schematics_alert_push)
+[Protocol Schematics: AlertR Alert Client Push Notification](#protocol_schematics_alert_push)
 * [Push Notification](#protocol_schematics_alert_push_notification)
 
 
 <a name="protocol_schematics_alertr"/>
 
-# Protocol Schematics: alertR System
+# Protocol Schematics: AlertR System
 
 The RTS/CTS messages are inspired from the WiFi standards. The used connection between client and server are a shared channel. Every side can start the communication any time. This means server and client can collide when they start to communicate with each other. In order to prevent this, the communication initiator has to request the channel (RTS - request-to-send) and the other side has to grant the channel (CTS - clear-to-send). When both parties collide during the RTS/CTS messages, each one backoffs a random time between 0 and 1 second. This assures that only one party will get the channel at a given time.
 
@@ -477,7 +477,7 @@ optionalData = dict(
 
 ```
 
-__IMPORTANT__: When the output of the executed command is parsed (configuration setting for the executer sensor) then the command decides the optional data that is sent with the sensor alert message. Please refer to the [protocol schematics for the executer sensor](#protocol_schematics_executer_sensor_sensoralert) to see how to send optional data.
+__IMPORTANT__: When the output of the executed command is parsed (configuration setting for the executer sensor) then the executed command decides the optional data that is sent with the sensor alert message. Please refer to the [protocol schematics for the executer sensor](#protocol_schematics_executer_sensor_sensoralert) to see how to send optional data.
 
 
 <a name="protocol_schematics_sensor_sensoralert_optionaldata_sensorping"/>
@@ -1580,10 +1580,10 @@ c->s:	json(
 
 <a name="protocol_schematics_fifo_sensor"/>
 
-# Protocol Schematics: alertR Sensor Client FIFO
+# Protocol Schematics: AlertR Sensor Client FIFO
 
 The following describes the protocol that is used by the FIFO file of the
-alertR Sensor Client FIFO.
+AlertR Sensor Client FIFO.
 
 
 <a name="protocol_schematics_fifo_sensor_sensoralert"/>
@@ -1692,9 +1692,9 @@ sqall@pc:~/alertR/sensorClientFIFO$ echo '{"message": "statechange", "payload": 
 
 <a name="protocol_schematics_executer_sensor"/>
 
-# Protocol Schematics: alertR Sensor Client Executer
+# Protocol Schematics: AlertR Sensor Client Executer
 
-The following describes the protocol that is used by the executed command of the alertR Sensor Client Executer. The executed command has to use the following protocol as generated output to control the sensor state.
+The following describes the protocol that is used by the executed command of the AlertR Sensor Client Executer. The executed command has to use the following protocol as generated output to control the sensor state. An example implementation for this protocol is shown in the [Developer Tutorial for AlertR Sensor Client Executer Processable Output](Tutorial-Developer-SensorClientExecuterProcessableOutput).
 
 
 <a name="protocol_schematics_executer_sensor_sensoralert"/>
@@ -1802,17 +1802,17 @@ Example output of an executed command (sets state of the sensor to "triggered" a
 
 <a name="protocol_schematics_manager_database"/>
 
-# Protocol Schematics: alertR Manager Client Database
+# Protocol Schematics: AlertR Manager Client Database
 
 The following describes the protocol that is used by the UNIX TCP socket
-server of the alertR Manager Client Database. In this case, "s" (server) is the alertR Manager Client Database and "c" (client) is any entity that connects to the local UNIX TCP socket server of the alertR Manager Client Database.
+server of the AlertR Manager Client Database. In this case, "s" (server) is the AlertR Manager Client Database and "c" (client) is any entity that connects to the local UNIX TCP socket server of the AlertR Manager Client Database.
 
 
 <a name="protocol_schematics_manager_database_option"/>
 
 ### Option Change
 
-When the alertR Manager Client Database receives this message, it forwards
+When the AlertR Manager Client Database receives this message, it forwards
 the option change message to the server. Note, the only option that
 is used at the moment is the "alertSystemActive" option with the value
 0 or 1.
@@ -1844,16 +1844,16 @@ s->c:	json(
 
 <a name="protocol_schematics_alert_push"/>
 
-# Protocol Schematics: alertR Alert Client Push Notification
+# Protocol Schematics: AlertR Alert Client Push Notification
 
-The following describes the protocol that is used by the push notification service. In this case, "s" (server) is the alertr.de push service and "c" (client) is the alertR Alert Client Push Notification (or any entity that directly connects to the push service).
+The following describes the protocol that is used by the push notification service. In this case, "s" (server) is the alertr.de push service and "c" (client) is the AlertR Alert Client Push Notification (or any entity that directly connects to the push service).
 
 
 <a name="protocol_schematics_alert_push_notification"/>
 
 ### Push Notification
 
-When the alertR Alert Client Push Notification receives a sensor alert, it generates a notification message and sends it to the alertr.de push service.
+When the AlertR Alert Client Push Notification receives a sensor alert, it generates a notification message and sends it to the alertr.de push service.
 
 ```python
 
@@ -1873,7 +1873,7 @@ s->c:	json(
 		)
 ```
 
-The ENCRYPTED_DATA is encrypted via a shared secret between the alertR Alert Client Push Notification and the receiving devices. Only devices in possession of the shared secret are able to read the message. ENCRYPTED_DATA looks like the following:
+The ENCRYPTED_DATA is encrypted via a shared secret between the AlertR Alert Client Push Notification and the receiving devices. Only devices in possession of the shared secret are able to read the message. ENCRYPTED_DATA looks like the following:
 
 ```python
 
