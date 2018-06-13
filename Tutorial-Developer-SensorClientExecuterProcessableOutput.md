@@ -1,4 +1,4 @@
-# Tutorial - Developer - AlertR Sensor Client Executer
+# Tutorial - Developer - AlertR Sensor Client Executer Processable Output
 
 This tutorial describes how to write your own scripts that can be executed by the AlertR Sensor Client Executer and its output parsed to be processed by AlertR. This tutorial assumes you have set up the AlertR Sensor Client Executer according to the provided [AlertR Sensor Client Executer Tutorial](Tutorial-SensorClientExecuter) and only describes the necessary additions.
 

@@ -32,6 +32,10 @@ Note, at the moment new tutorials are written. Since not all tutorials are finis
 
 * [AlertR Server](#server)
 
+### Developers
+
+* [Developer - AlertR Sensor Client Executer Processable Output](#dev_sensor_executer_process_output)
+
 
 ## AlertR Alert Client Executer
 <a name="alert_client_executer"/>
@@ -394,3 +398,11 @@ This is the server that handles the logic of the alert system. It is mandatory i
 ```
 
 [AlertR Server Tutorial](Tutorial-Server)
+
+
+## Developer - AlertR Sensor Client Executer Processable Output
+<a name="dev_sensor_executer_process_output"/>
+
+This tutorial describes how to create a basic script that is executed by the AlertR Sensor Client Executer and its output is processed by AlertR.
+
+[Developer - AlertR Sensor Client Executer Processable Output Tutorial](Tutorial-Developer-SensorClientExecuterProcessableOutput)
