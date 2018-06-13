@@ -68,7 +68,7 @@ This sensor executes the Python interpreter with the script at `/home/sqall/dev_
 ## Sensor Script
 <a name="tutorial_sensorscript"/>
 
-The following script does not have any purpose at all. It should just demonstrate how to output data that can be processed by AlertR.
+The following shows the script `/home/sqall/dev_script.py`. This script does not have any purpose at all. It should just demonstrate how to output data that can be processed by AlertR.
 
 ```python
 #!/usr/bin/python
