@@ -116,8 +116,6 @@ The corresponding sensor configuration for the AlertR Sensor Client Executer loo
 
 <sensors>
 
-[...]
-
 	<sensor>
 
 		<general
@@ -147,8 +145,6 @@ The corresponding sensor configuration for the AlertR Sensor Client Executer loo
 		</executer>
 
 	</sensor>
-
-[...]
 
 </sensors>
 

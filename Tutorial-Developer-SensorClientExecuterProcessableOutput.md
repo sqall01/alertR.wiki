@@ -28,8 +28,6 @@ The corresponding sensor configuration for the AlertR Sensor Client Executer loo
 
 <sensors>
 
-[...]
-
     <sensor>
 
         <general
@@ -53,8 +51,6 @@ The corresponding sensor configuration for the AlertR Sensor Client Executer loo
         </executer>
 
     </sensor>
-
-[...]
 
 </sensors>
 
@@ -131,7 +127,7 @@ if __name__ == '__main__':
     main()
 ```
 
-Done. This script creates a sensor alert if a random number is over 10. Otherwise, a state change message with the state "normal" is returned.
+Done. This script creates a sensor alert if a random number is over 10. Otherwise, a state change message with the state "normal" is returned. If you want a detailed description of what messages can be passed back to the AlertR system via the output, please take a look at the [Protocol of the AlertR Sensor Client Executer](Protocol#protocol_schematics_executer_sensor).
 
 
 ## Further Information
