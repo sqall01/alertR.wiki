@@ -1,6 +1,6 @@
 # Example Configuration
 
-NOTE: This document is for version 0.300 and outdated. I am currently working on new and better tutorials. As long as the new tutorials are not finished, this document will be available.
+NOTE: This document is for version 0.300 and outdated. I am currently working on new and better tutorials. As long as the new tutorials are not finished, this document will be available. Please refer to the [Tutorials](Tutorials) page in order to see available up-to-date tutorials.
 
 In this document, we give a simple basic configuration example of the alertR server and some components. You can use it to configure alertR at your home (or wherever you want to use it).
 
