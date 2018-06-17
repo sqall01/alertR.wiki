@@ -23,6 +23,7 @@ Note, at the moment new tutorials are written. Since not all tutorials are finis
 
 * [AlertR Sensor Client Executer](#sensor_client_executer)
 * [AlertR Sensor Client Executer- lm-sensors](#sensor_client_executer_lm_sensors)
+* [AlertR Sensor Client FIFO](#sensor_client_fifo)
 * [AlertR Sensor Client Ping](#sensor_client_ping)
 * [AlertR Sensor Client Raspberry Pi - Switch (Polling)](#sensor_client_raspberry_switch_polling)
 * [AlertR Sensor Client Raspberry Pi - Door Bell (Interrupt)](#sensor_client_raspberry_door_bell_interrupt)
@@ -194,7 +195,7 @@ Dependencies:
 None
 
 Description:
-This client handles watchdog scripts as sensors and informs the server if a sensor has triggered and/or the state of a sensor has changed. This means it executes configured watchdog scripts in an interval that check a service. The sensor has two options to be triggered: 1) The sensor is triggered if the watchdog script exits with an exit code not equal to 0 or a time out. 2) The watchdog script outputs that the sensor should be triggered with the help of a well-defined protocol or a time out. For example you can execute a script that checks if the Internet connection is available and which triggers a sensor alert if no Internet connection is up.
+This client handles watchdog scripts as sensors and informs the server if a sensor has triggered and/or the state of a sensor has changed. This means it executes configured watchdog scripts in an interval that check a service. Each sensor is basically a cronjob for the AlertR system. The sensor has two options to be triggered: 1) The sensor is triggered if the watchdog script exits with an exit code not equal to 0 or a time out. 2) The watchdog script outputs that the sensor should be triggered with the help of a well-defined protocol or a time out (see the developer tutorials for examples). For instance, you can execute a script that checks if the Internet connection is available and which triggers a sensor alert if no Internet connection is up.
 [...]
 
 ```
@@ -227,12 +228,45 @@ Dependencies:
 None
 
 Description:
-This client handles watchdog scripts as sensors and informs the server if a sensor has triggered and/or the state of a sensor has changed. This means it executes configured watchdog scripts in an interval that check a service. The sensor has two options to be triggered: 1) The sensor is triggered if the watchdog script exits with an exit code not equal to 0 or a time out. 2) The watchdog script outputs that the sensor should be triggered with the help of a well-defined protocol or a time out. For example you can execute a script that checks if the Internet connection is available and which triggers a sensor alert if no Internet connection is up.
+This client handles watchdog scripts as sensors and informs the server if a sensor has triggered and/or the state of a sensor has changed. This means it executes configured watchdog scripts in an interval that check a service. Each sensor is basically a cronjob for the AlertR system. The sensor has two options to be triggered: 1) The sensor is triggered if the watchdog script exits with an exit code not equal to 0 or a time out. 2) The watchdog script outputs that the sensor should be triggered with the help of a well-defined protocol or a time out (see the developer tutorials for examples). For instance, you can execute a script that checks if the Internet connection is available and which triggers a sensor alert if no Internet connection is up.
 [...]
 
 ```
 
 [AlertR Sensor Client Executer - lm-sensors Tutorial](Tutorial-SensorClientExecuter-lm-sensors)
+
+
+## AlertR Sensor Client FIFO
+<a name="sensor_client_fifo"/>
+
+This tutorial describes the basic installation and configuration of the AlertR Sensor Client FIFO. The client is described as the following by the installation script:
+
+```bash
+
+sqall@towel:~$ python alertRinstaller.py -l
+
+[...]
+AlertR Sensor Client FIFO
+-------------------------
+Instance:
+sensorClientFIFO
+
+Type:
+sensor
+
+Version:
+0.502-0
+
+Dependencies:
+None
+
+Description:
+This client is build for the integration of already developed scripts or other software into the AlertR infrastructure as a sensor. For each sensor it creates a FIFO file on the file system and monitors it. Other scripts/programs can write into the FIFO file to change the state of the associated sensor. For example, you can use a cronjob to write into the FIFO file at specific times to trigger a sensor event, or use the ISC DHCP server to write into the FIFO file each time a client in a specific subnet requests an IP address.
+[...]
+
+```
+
+[AlertR Sensor Client FIFO Tutorial](Tutorial-SensorClientFIFO)
 
 
 ## AlertR Sensor Client Ping
