@@ -133,7 +133,7 @@ Done. This script creates a sensor alert if a random number is over 10. Otherwis
 ## Further Information
 <a name="tutorial_furtherinformation"/>
 
-If you want additional examples that have actually any purpose, please take a look into the `scripts_example` folder in the AlertR Sensor Client Executer installation directory.
+If you want additional examples that have actually any purpose, please take a look into the `scripts_example` folder in the AlertR Sensor Client Executer installation directory. Or see other tutorials that use the AlertR Sensor Client Executer like the [Tutorial for integrating lm-sensors](Tutorial-SensorClientExecuter-lm-sensors).
 
 
 ## Troubleshooting
