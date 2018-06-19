@@ -1583,7 +1583,7 @@ c->s:	json(
 # Protocol Schematics: AlertR Sensor Client FIFO
 
 The following describes the protocol that is used by the FIFO file of the
-AlertR Sensor Client FIFO.
+AlertR Sensor Client FIFO. An example implementation for this protocol is shown in the [Developer Tutorial for AlertR Sensor Client FIFO Write](Tutorial-Developer-SensorClientFIFOWrite).
 
 
 <a name="protocol_schematics_fifo_sensor_sensoralert"/>

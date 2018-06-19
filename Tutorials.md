@@ -37,6 +37,7 @@ Note, at the moment new tutorials are written. Since not all tutorials are finis
 
 * [Developer - AlertR Sensor Client Executer Output](#dev_sensor_executer_output)
 * [Developer - AlertR Sensor Client Executer Processable Output](#dev_sensor_executer_process_output)
+* [Developer - AlertR Sensor Client FIFO Write](#dev_sensor_fifo_write)
 
 
 ## AlertR Alert Client Executer
@@ -449,3 +450,14 @@ This tutorial describes how to create a basic script that is executed by the Ale
 This tutorial describes how to create a basic script that is executed by the AlertR Sensor Client Executer and its output is processed by AlertR.
 
 [Developer - AlertR Sensor Client Executer Processable Output Tutorial](Tutorial-Developer-SensorClientExecuterProcessableOutput)
+
+
+## Developer - AlertR Sensor Client FIFO Write
+<a name="dev_sensor_fifo_write"/>
+
+This tutorial describes how to create a basic script that writes into a FIFO file provided by the AlertR Sensor FIFO Executer. With a FIFO file you can trigger an event in the AlertR system as soon as it occurs in contrast to the AlertR Sensor Client Executer which executes scripts in an interval.
+
+[Developer - AlertR Sensor Client FIFO Write](Tutorial-Developer-SensorClientFIFOWrite)
+
+
+
