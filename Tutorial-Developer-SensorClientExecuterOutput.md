@@ -46,7 +46,7 @@ The corresponding sensor configuration for the AlertR Sensor Client Executer loo
             parseOutput="False"
             dataType="0">
 
-            <argument>/home/sqall/dev_script.py</argument>
+            <argument>/home/alertr/dev_script.py</argument>
 
         </executer>
 
@@ -58,13 +58,13 @@ The corresponding sensor configuration for the AlertR Sensor Client Executer loo
 
 ```
 
-This sensor executes the Python interpreter with the script at `/home/sqall/dev_script.py` as argument every 10 seconds. The output of the script is ignored and hence no type of data is set.
+This sensor executes the Python interpreter with the script at `/home/alertr/dev_script.py` as argument every 10 seconds. The output of the script is ignored and hence no type of data is set.
 
 
 ## Sensor Script
 <a name="tutorial_sensorscript"/>
 
-The following shows the script `/home/sqall/dev_script.py`. This script does not have any purpose at all. It should just demonstrate how to output data that can be processed by AlertR.
+The following shows the script `/home/alertr/dev_script.py`. This script does not have any purpose at all. It should just demonstrate how to output data that can be processed by AlertR.
 
 ```python
 #!/usr/bin/python
