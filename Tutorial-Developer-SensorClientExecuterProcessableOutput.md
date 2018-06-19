@@ -112,7 +112,7 @@ def create_state_change(value, state):
 
 # This actually does nothing. It just creates a
 # random number and triggers a sensor alert if
-# it is bigger than 10. The created number is used
+# it is greater than 10. The created number is used
 # as data for the message.
 def main():
     data = random.randint(0, 20)

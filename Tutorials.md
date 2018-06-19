@@ -35,6 +35,7 @@ Note, at the moment new tutorials are written. Since not all tutorials are finis
 
 ### Developers
 
+* [Developer - AlertR Sensor Client Executer Output](#dev_sensor_executer_output)
 * [Developer - AlertR Sensor Client Executer Processable Output](#dev_sensor_executer_process_output)
 
 
@@ -432,6 +433,14 @@ This is the server that handles the logic of the alert system. It is mandatory i
 ```
 
 [AlertR Server Tutorial](Tutorial-Server)
+
+
+## Developer - AlertR Sensor Client Executer Output
+<a name="dev_sensor_executer_output"/>
+
+This tutorial describes how to create a basic script that is executed by the AlertR Sensor Client Executer and its exit code is processed by AlertR.
+
+[Developer - AlertR Sensor Client Executer Output Tutorial](Tutorial-Developer-SensorClientExecuterOutput)
 
 
 ## Developer - AlertR Sensor Client Executer Processable Output
