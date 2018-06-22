@@ -67,7 +67,7 @@ root@towel:/home/sqall# pip install MySQL-python
 
 ```
 
-It is always a good idea to have an own user for a daemon. Therefore, we create a user that runs the AlertR server called "alertr":
+It is always a good idea to have an own user for a daemon. Therefore, we create a user that runs the AlertR Manger Client Database called `alertr`:
 
 ```bash
 

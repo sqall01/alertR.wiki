@@ -59,7 +59,7 @@ This client handles triggered alerts and is written to execute a configured scri
 
 The AlertR Alert Client Executer does not have special prerequisites. Therefore, we can install it directly.
 
-It is always a good idea to have an own user for a daemon. Therefore, we create a user that runs the AlertR Alert Client Executer called "alertr":
+It is always a good idea to have an own user for a daemon. Therefore, we create a user that runs the AlertR Alert Client Executer called `alertr`:
 
 ```bash
 
