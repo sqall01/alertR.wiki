@@ -18,6 +18,7 @@ Note, at the moment new tutorials are written. Since not all tutorials are finis
 
 * [AlertR Manager Client Console](#manager_client_console)
 * [AlertR Manager Client Database](#manager_client_database)
+* [AlertR Manager Client Keypad](#manager_client_keypad)
 
 ### AlertR Sensor Clients
 
@@ -170,6 +171,39 @@ This client stores the state of the alert system in a database for external usag
 ```
 
 [AlertR Manager Client Database Tutorial](Tutorial-ManagerClientDatabase)
+
+
+## AlertR Manager Client Keypad
+<a name="manager_client_keypad"/>
+
+This tutorial describes the basic installation and configuration of the AlertR Manager Client Keypad. It also shows a usual setup environment in which it can be used. The client is described as the following by the installation script:
+
+```bash
+
+sqall@towel:~$ python alertRinstaller.py -l
+
+[...]
+AlertR Manager Client Keypad
+----------------------------
+Instance:
+managerClientKeypad
+
+Type:
+manager
+
+Version:
+0.502-0
+
+Dependencies:
+1: urwid (pip packet: urwid) (lowest version: 1.1.1)
+
+Description:
+This client manages the state of the alarm system. It can activate or deactivate it. You have to enter a PIN before you can activate the alarm system, deactivate it or activate it with a configured delay. It is written to work as a client with keypad and small display (original for a Raspbery Pi, but is not limited to it). The client should be near an entrance to allow the user to activate/deactivate the alarm system when she leaves/enters.
+[...]
+
+```
+
+[AlertR Manager Client Keypad Tutorial](Tutorial-ManagerClientKeypad)
 
 
 ## AlertR Sensor Client Executer
