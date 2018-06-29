@@ -329,7 +329,7 @@ The script file has also to be executable:
 sqall@towel:~$ chmod 755 .xsessionrc
 ```
 
-Please note if multiple users use your workstation, you have to create this file for each one of them. Otherwise only the user that execute the command are able to see display notifications.
+Please note if multiple users use your workstation, you have to create this file for each one of them. Otherwise only the users that execute the command are able to see display notifications.
 
 
 ### Autostart
