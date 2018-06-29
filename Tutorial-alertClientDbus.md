@@ -218,7 +218,7 @@ Section _client_ is used to configure the client connection setup. The _certific
 
 Section _credentials_ is used to configure the login credentials of this client. The credentials were configured in a previous step of this [Tutorial](#tutorial_configuration_usercreds) and must be the same as in this configuration file.
 
-Section _connection_ is used to configure the connection to the server. The _persistent_ attribute is used to configure if the connection to the server has to be persistent. This means that if the client disconnects, a sensorAlert is created by the server. Since this client is running on our workstation and we want to be able to turn it off, this client is connected persistently with the AlertR server.
+Section _connection_ is used to configure the connection to the server. The _persistent_ attribute is used to configure if the connection to the server has to be persistent. This means that if the client disconnects, a sensorAlert is created by the server. Since this client is running on our workstation and we want to be able to turn it off, this client is *not* connected persistently with the AlertR server.
 
 
 #### SMTP
