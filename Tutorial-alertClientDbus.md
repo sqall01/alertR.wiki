@@ -123,13 +123,13 @@ The following describes the configuration of the AlertR Alert Client Dbus. It sh
 ### Certificate
 <a name="tutorial_configuration_cert"/>
 
-For security reasons, the AlertR system enforces a TLS connection. During the [installation of the AlertR server](Tutorial-Server#tutorial_configuration_cert), you created a certificate file with the name _alertr_server.crt_. This file is needed by the client in order to verify the connection. Please copy it to the host you are installing this client on. This tutorial assumes that you have stored the certificate file in the following location: _/home/alertr/alertClientDbus/config/alertr_server.crt_.
+For security reasons, the AlertR system enforces a TLS connection. During the [installation of the AlertR server](Tutorial-Server#tutorial_configuration_cert), you created a certificate file with the name `alertr_server.crt`. This file is needed by the client in order to verify the connection. Please copy it to the host you are installing this client on. This tutorial assumes that you have stored the certificate file in the following location: `/home/alertr/alertClientDbus/config/alertr_server.crt`.
 
 
 ### User Credentials
 <a name="tutorial_configuration_usercreds"/>
 
-The client has to authenticate itself before it can work with the server. Therefore, we need to set up user credentials on the AlertR server for this client. We add the following line to the server user credentials file _/home/alertr/server/config/users.csv_ (which was set up during the [server installation](Tutorial-Server#tutorial_configuration_usersfile).):
+The client has to authenticate itself before it can work with the server. Therefore, we need to set up user credentials on the AlertR server for this client. We add the following line to the server user credentials file `/home/alertr/server/config/users.csv` (which was set up during the [server installation](Tutorial-Server#tutorial_configuration_usersfile).):
 
 ```bash
 
@@ -210,7 +210,7 @@ The _general_ section is used for options such as certificate file location. In 
 
 ```
 
-Section _log_ is used to configure the log file setup. The _file_ attribute sets the location for the log file. Please note that this has to be the absolute path to the location. Make sure it exists and is writable by the user that starts the AlertR client. Otherwise the client will not start. For example, the directory /var/log is usually only writable by the "root" user and users of the group "syslog". If you want the client log file in this directory, please create a sub-directory for the AlertR client log file and set the correct permissions on it. The _level_ attribute sets the log level. Possible values are DEBUG, INFO, WARNING, ERROR, CRITICAL.
+Section _log_ is used to configure the log file setup. The _file_ attribute sets the location for the log file. Please note that this has to be the absolute path to the location. Make sure it exists and is writable by the user that starts the AlertR client. Otherwise the client will not start. For example, the directory `/var/log` is usually only writable by the `root` user and users of the group `syslog`. If you want the client log file in this directory, please create a sub-directory for the AlertR client log file and set the correct permissions on it. The _level_ attribute sets the log level. Possible values are DEBUG, INFO, WARNING, ERROR, CRITICAL.
 
 Section _server_ is used to configure the server connection setup. The _host_ and _port_ attribute sets the address and port of the AlertR server. The port was previously configured in the [server configuration file](Tutorial-Server#tutorial_configuration_configfile_general). The address can either be a name that can be resolved by the DNS system or an IP address. The _caFile_ attribute sets the location of the certificate file that is used to authenticate the server (see [Certificate](#tutorial_configuration_cert)). Please make sure that the location is an absolute path to the file.
 
