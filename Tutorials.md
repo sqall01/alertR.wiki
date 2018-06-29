@@ -11,6 +11,7 @@ Note, at the moment new tutorials are written. Since not all tutorials are finis
 
 ### AlertR Alert Clients
 
+* [AlertR Alert Client Dbus](#alert_client_dbus)
 * [AlertR Alert Client Executer](#alert_client_executer)
 * [AlertR Alert Client Push Notification](#alert_client_push)
 
@@ -39,6 +40,39 @@ Note, at the moment new tutorials are written. Since not all tutorials are finis
 * [Developer - AlertR Sensor Client Executer Output](#dev_sensor_executer_output)
 * [Developer - AlertR Sensor Client Executer Processable Output](#dev_sensor_executer_process_output)
 * [Developer - AlertR Sensor Client FIFO Write](#dev_sensor_fifo_write)
+
+
+## AlertR Alert Client Dbus
+<a name="alert_client_dbus"/>
+
+This tutorial describes the basic installation and configuration of the AlertR Alert Client Dbus. The client is described as the following by the installation script:
+
+```bash
+
+sqall@towel:~$ python alertRinstaller.py -l
+
+[...]
+AlertR Alert Client Dbus
+------------------------
+Instance:
+alertClientDbus
+
+Type:
+alert
+
+Version:
+0.501-0
+
+Dependencies:
+1: dbus (lowest version: 1.2.0)
+
+Description:
+This client handles triggered alerts and is written to show a message notification via D-Bus. It works with all window managers that support D-Bus and implement the freedesktop.org specification. For example, you can run it as a service on your workstation and as soon as an event happens (front door opens, door bell rings, service goes down, incoming phone call, and so on) it shows a notification on the display.
+[...]
+
+```
+
+[AlertR Alert Client Dbus Tutorial](Tutorial-AlertClientDbus)
 
 
 ## AlertR Alert Client Executer
