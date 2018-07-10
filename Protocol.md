@@ -15,8 +15,9 @@ In this document the protocol schematics for version 0.500 are shown.
   * [Sensor Status Update](#protocol_schematics_sensor_update)
   * [Sensor Alert Triggered](#protocol_schematics_sensor_sensoralert)
     * [Optional Data](#protocol_schematics_sensor_sensoralert_optionaldata)
-      * [Sensor Client FIFO](#protocol_schematics_sensor_sensoralert_optionaldata_sensorfifo)
       * [Sensor Client Executer](#protocol_schematics_sensor_sensoralert_optionaldata_sensorexecuter)
+      * [Sensor Client FIFO](#protocol_schematics_sensor_sensoralert_optionaldata_sensorfifo)
+      * [Sensor Client iCalendar](#protocol_schematics_sensor_sensoralert_optionaldata_sensoricalendar)
       * [Sensor Client Ping](#protocol_schematics_sensor_sensoralert_optionaldata_sensorping)
       * [Sensor Client Raspberry Pi](#protocol_schematics_sensor_sensoralert_optionaldata_sensorraspberrypi)
       * [Sensor Client Weather Service](#protocol_schematics_sensor_sensoralert_optionaldata_sensorweather)
@@ -450,13 +451,6 @@ s->c:	json(
 The optional data field is used by many sensors in order to give more detailed information about the occurred alarm. For example, the "message" attribute is used by multiple sensors to have a text message that can be displayed if the alert client supports it. The following gives a list of attributes that different sensors will send with their sensor alert message as optional data.
 
 
-<a name="protocol_schematics_sensor_sensoralert_optionaldata_sensorfifo"/>
-
-##### Sensor Client FIFO
-
-When the data written into the FIFO file contains the optional data field, then the sensor alert that is sent will also contain it. Please refer to the [protocol schematics for the FIFO sensor](#protocol_schematics_fifo_sensor_sensoralert) to see how to send optional data.
-
-
 <a name="protocol_schematics_sensor_sensoralert_optionaldata_sensorexecuter"/>
 
 ##### Sensor Client Executer
@@ -478,6 +472,57 @@ optionalData = dict(
 ```
 
 __IMPORTANT__: When the output of the executed command is parsed (configuration setting for the executer sensor) then the executed command decides the optional data that is sent with the sensor alert message. Please refer to the [protocol schematics for the executer sensor](#protocol_schematics_executer_sensor_sensoralert) to see how to send optional data.
+
+
+<a name="protocol_schematics_sensor_sensoralert_optionaldata_sensorfifo"/>
+
+##### Sensor Client FIFO
+
+When the data written into the FIFO file contains the optional data field, then the sensor alert that is sent will also contain it. Please refer to the [protocol schematics for the FIFO sensor](#protocol_schematics_fifo_sensor_sensoralert) to see how to send optional data.
+
+
+<a name="protocol_schematics_sensor_sensoralert_optionaldata_sensoricalendar"/>
+
+##### Sensor Client iCalendar
+
+This optional data is sent when a reminder triggers an alarm.
+
+```python
+
+[...]
+
+# Only sent/processed when hasOptionalData = true.
+# Contains additional to sensor specific data.
+optionalData = dict(
+	message = "message string"
+	calendar = "name of the calendar as string"
+	type = reminder
+	name = "name of the event as string"
+	trigger = "unix timestamp (UTC) when reminder of calendar event triggered"
+	start = "unix timestamp (UTC) when calendar event starts"
+)
+
+[...]
+
+```
+
+This optional data is sent when fetching the calendar fails multiple times.
+
+```python
+
+[...]
+
+# Only sent/processed when hasOptionalData = true.
+# Contains additional to sensor specific data.
+optionalData = dict(
+	message = "message string"
+	calendar = "name of the calendar as string"
+	type = timeout
+)
+
+[...]
+
+```
 
 
 <a name="protocol_schematics_sensor_sensoralert_optionaldata_sensorping"/>
