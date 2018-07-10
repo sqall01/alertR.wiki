@@ -402,7 +402,7 @@ This client handles Raspberry Pi GPIO pins as sensors. It either polls the state
 
 ```
 
-[AlertR Sensor Client Raspberry Pi - Switch (Polling) Tutorial](Tutorial-sensorClientRaspberryPi-Switch)
+[AlertR Sensor Client Raspberry Pi - Switch (Polling) Tutorial](Tutorial-SensorClientRaspberryPi-Switch)
 
 
 ## AlertR Sensor Client Raspberry Pi - Door Bell (Interrupt)
@@ -435,7 +435,7 @@ This client handles Raspberry Pi GPIO pins as sensors. It either polls the state
 
 ```
 
-[AlertR Sensor Client Raspberry Pi - Door Bell (Interrupt) Tutorial](Tutorial-sensorClientRaspberryPi-DoorBellInterrupt)
+[AlertR Sensor Client Raspberry Pi - Door Bell (Interrupt) Tutorial](Tutorial-SensorClientRaspberryPi-DoorBellInterrupt)
 
 
 ## AlertR Sensor Client Raspberry Pi - DS18B20
