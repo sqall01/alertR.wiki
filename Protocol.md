@@ -497,7 +497,9 @@ optionalData = dict(
 	message = "message string"
 	calendar = "name of the calendar as string"
 	type = reminder
-	name = "name of the event as string"
+	title = "title of the event as string"
+	description = "description of the event as string"
+	location = "location of the event as string"
 	trigger = "unix timestamp (UTC) when reminder of calendar event triggered"
 	start = "unix timestamp (UTC) when calendar event starts"
 )
