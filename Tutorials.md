@@ -14,6 +14,7 @@ Note, at the moment new tutorials are written. Since not all tutorials are finis
 * [AlertR Alert Client Dbus](#alert_client_dbus)
 * [AlertR Alert Client Executer](#alert_client_executer)
 * [AlertR Alert Client Push Notification](#alert_client_push)
+* [AlertR Alert Client Raspberry Pi - Siren](#alert_client_raspberry_siren)
 
 ### AlertR Manager Clients
 
@@ -139,6 +140,39 @@ This client handles triggered sensor alerts and is written to send a push notifi
 ```
 
 [AlertR Alert Client Push Notification Tutorial](Tutorial-AlertClientPushNotification)
+
+
+## AlertR Alert Client Raspberry Pi - Siren
+<a name="alert_client_raspberry_siren"/>
+
+This tutorial describes the basic installation and configuration of the AlertR Alert Client Raspberry Pi. It focuses on connecting a homemade siren to the Raspberry Pi. The client is described as the following by the installation script:
+
+```bash
+
+sqall@towel:~$ python alertRinstaller.py -l
+
+[...]
+AlertR Alert Client Raspberry Pi
+--------------------------------
+Instance:
+alertClientRaspberryPi
+
+Type:
+alert
+
+Version:
+0.501-0
+
+Dependencies:
+1: RPi.GPIO (lowest version: 0.5.2)
+
+Description:
+This client handles triggered alerts and is written to set/unset GPIO pins of a Raspberry Pi. This means it gets notified by the server if an alert was triggered by a sensor and can set/unset configured GPIO pins, for example, to activate a siren or something else.
+[...]
+
+```
+
+[AlertR Alert Client Raspberry Pi - Siren Tutorial](Tutorial-AlertClientRaspberryPi-Siren)
 
 
 ## AlertR Manager Client Console
