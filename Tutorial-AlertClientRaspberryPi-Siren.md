@@ -141,7 +141,7 @@ Please do not wonder, because the siren is too loud I placed duct tape on it whi
 
 If you want to place everything in a case the final part looks like this:
 
-![relay board raspberry siren](pics/relais_siren_circuit3.jpg)
+![relay board raspberry siren](pics/relay_siren_circuit3.jpg)
 
 Let us assume for this tutorial, the relay switch is connected to GPIO pin 11. A picture of the pin numbers can be found on [this website](http://www.raspberrypi-spy.co.uk/2012/06/simple-guide-to-the-rpi-gpio-header-and-pins/) (for the Raspberry Pi Model B/B+). The pin number is the actual number of the pin and not the name of the pin (since the name changes depending on the used Raspberry Pi revision). This means on the picture, the GPIO pin 11 is the one with the name "GPIO17".
 
