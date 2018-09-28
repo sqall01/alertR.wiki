@@ -139,7 +139,7 @@ When you connect everything to the Raspberry Pi, it looks like this:
 
 Please do not wonder, because the siren is too loud I placed duct tape on it while testing.
 
-If you want to place everything in a case the final part looks like this:
+If you want to place everything in a case the final setting looks like this:
 
 ![relay board raspberry siren](pics/relay_siren_circuit3.jpg)
 
