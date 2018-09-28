@@ -68,7 +68,7 @@ root@towel:/home/sqall# pip install RPi.GPIO
 
 ```
 
-Obviously, the AlertR Sensor Client Raspberry Pi should be installed on a Raspberry Pi. Please note that older versions of the Raspberry Pi packages need "root" permissions in order to access the GPIO pins. If you are installing the AlertR instance on an older Raspberry Pi operating system with older packages, make sure it works without "root" permissions before creating a new user account for the AlertR instance. If it only works with "root" permissions, please omit all steps that use the new "alertr" user and instead use the "root" user account.
+Obviously, the AlertR Sensor Client Raspberry Pi should be installed on a Raspberry Pi. Please note that older versions of the Raspberry Pi packages need `root` permissions in order to access the GPIO pins. If you are installing the AlertR instance on an older Raspberry Pi operating system with older packages, make sure it works without `root` permissions before creating a new user account for the AlertR instance. If it only works with `root` permissions, please omit all steps that use the new `alertr` user and instead use the `root` user account.
 
 It is always a good idea to have an own user for a daemon. Therefore, we create a user that runs the AlertR Sensor Client Raspberry Pi called "alertr":
 
