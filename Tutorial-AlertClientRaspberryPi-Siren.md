@@ -173,7 +173,12 @@ low
 
 If we connected our siren to the relay, it sounds like in the following video:
 
-TODO video
+<div align="center">
+<a href="https://www.youtube.com/watch?feature=player_embedded&v=5qQ6mZOtMd4" target="_blank">
+<img src="https://img.youtube.com/vi/5qQ6mZOtMd4/0.jpg" width="640" height="480" border="10" />
+</a>
+</div>
+<br />
 
 
 ## Configuration
