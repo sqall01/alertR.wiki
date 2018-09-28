@@ -270,4 +270,4 @@ The output should look something like this:
 
 If you experience problems, please check the log file first. If it is not helpful, change the log level to DEBUG and check again.
 
-If you still have problems and do not know how to solve them, you can use the [Github Issues](https://github.com/sqall01/alertR/issues).
+If you still have problems and do not know how to solve them, you can ask on the community page on [reddit](https://www.reddit.com/r/AlertR/) or you can use the [Github Issues](https://github.com/sqall01/alertR/issues).
