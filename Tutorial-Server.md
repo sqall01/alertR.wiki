@@ -1,6 +1,6 @@
 # Tutorial - alertR Server
 
-In this document a tutorial for the version 0.503 is given.
+In this document a tutorial for the version 0.503-5 is given.
 
 
 # Table of Contents
@@ -15,7 +15,7 @@ In this document a tutorial for the version 0.503 is given.
     * [Storage](#tutorial_configuration_configfile_storage)
     * [AlertLevels](#tutorial_configuration_configfile_alertlevels)
     * [Internal Sensors](#tutorial_configuration_configfile_internalsensors)
-  * [Users File](#tutorial_configuration_usersfile)
+  * [Users Management](#tutorial_configuration_usersfile)
   * [Autostart](#tutorial_configuration_autostart)
     * [Init.d](#tutorial_configuration_autostart_initd)
     * [Systemd](#tutorial_configuration_autostart_systemd)
@@ -439,30 +439,14 @@ Section _alertSystemActive_ is used to configure the internal sensor that trigge
 Section _versionInformer_ is used to configure the internal sensor that triggers a sensorAlert when a new version of an alertR instance is available. When this is activated, the online repository that was set up in the [update section](#tutorial_configuration_configfile_update) is regularly checked for new versions. This not only checks for a new version for the server, but also for all connected clients. The _activated_ attribute determines if this sensor is activated or not. The _description_ attribute sets the description for this sensor that is shown on each client. To set up the alertLevels which should be triggered by this sensor, a list of alertLevels is given (at least one has to be set). Obviously, the configured alertLevel has to exist.
 
 
-### Users File
+### Users Management
 <a name="tutorial_configuration_usersfile"/>
 
-The alertR server needs to authenticate the clients that connect to the server. As a result, it needs some place to store the user credentials and information about them.
+The AlertR server needs to authenticate the clients that connect to the server. As a result, it needs some place to store the user credentials and information about them.
 
-At the moment, only a .csv file is supported for the user authentication. The alertR server has a template file with detailed comments for it. To use it as a draft, you can just copy the template file and modify your new users file.
+At the moment, only a .csv file is supported for the user authentication. In order to keep it as transparent as possible, the AlertR server has an additional script called `manageUsers.py` to manage the users. It is placed directly in the installation directory.
 
-```bash
-
-alertr@towel:~/server/config$ cp users.csv.template users.csv
-
-```
-
-The file stores the client information in the following scheme:
-
-```bash
-
-USERNAME, PASSWORD, CLIENT TYPE (alert, manager, sensor), CLIENT INSTANCE
-
-```
-
-The username and the password are stored in cleartext in the file. Every client needs its own unique username (this also holds for clients of the same type/instance). The client type is used to check if the client that connects to the server is of the given type (alert, manager, sensor). This way, the alertR server only allows actions that are allowed by the type. The client instance gives the exact "description" of the connected client. If you do not know the instance of a client, you can use the installation script to list it. If you make changes in this file, you have to restart the alertR server in order to activate them.
-
-Let us assume you want the Raspberry Pi sensor client as a client of your alertR system. First we have to get the type and instance of it.
+Let us assume you want the Raspberry Pi sensor client as a client of your AlertR system. It should have the username `client_raspi_kitchen` and password `totally_secret_pw`. First we have to get the instance of it.
 
 ```bash
 
@@ -488,13 +472,69 @@ Description:
 
 ```
 
-As we can see, the type of the client is "sensor" and the instance "sensorClientRaspberryPi". An example entry in the .csv file looks like this:
+As we can see, the instance is "sensorClientRaspberryPi". In order to add it, we can use the prompt provided by `manageUsers.py` or directly via arguments. When adding it via the prompt, it looks like the following:
 
 ```bash
 
-client_raspi_kitchen, totally_secret_pw, sensor, sensorClientRaspberryPi
+alertr@towel:/home/alertr/server# python manageUsers.py -a
+
+Please make sure that the AlertR Server is not running while adding a user.
+Otherwise it can lead to an inconsistent state and a corrupted database.
+Are you sure to continue?
+(y/n): y
+
+Please enter username:
+client_raspi_kitchen
+
+Please enter password:
+
+Please verify password:
+
+####################################################################################################
+No.  | Option
+####################################################################################################
+---------------------------------------- Type: alert -----------------------------------------------
+1.   | Use instance 'alertClientDbus'.
+2.   | Use instance 'alertClientExecuter'.
+3.   | Use instance 'alertClientMail'.
+4.   | Use instance 'alertClientPushNotification'.
+5.   | Use instance 'alertClientRaspberryPi'.
+6.   | Use instance 'alertClientTemplate'.
+7.   | Use instance 'alertClientXBMC'.
+---------------------------------------- Type: manager ---------------------------------------------
+8.   | Use instance 'managerClientConsole'.
+9.   | Use instance 'managerClientDatabase'.
+10.  | Use instance 'managerClientKeypad'.
+---------------------------------------- Type: sensor ----------------------------------------------
+11.  | Use instance 'sensorClientDevelopment'.
+12.  | Use instance 'sensorClientExecuter'.
+13.  | Use instance 'sensorClientFIFO'.
+14.  | Use instance 'sensorClientICalendar'.
+15.  | Use instance 'sensorClientLightning'.
+16.  | Use instance 'sensorClientPing'.
+17.  | Use instance 'sensorClientRaspberryPi'.
+18.  | Use instance 'sensorClientWeatherService'.
+---------------------------------------- Type: other -----------------------------------------------
+19. Enter instance and node type manually.
+
+Please choose an option: 17
 
 ```
+
+If we want to add the credentials without the prompt, we can just use the argument options:
+
+```bash
+
+alertr@towel:/home/alertr/server# python manageUsers.py -a -u client_raspi_kitchen -p totally_secret_pw -t sensor -i sensorClientRaspberryPi
+
+Please make sure that the AlertR Server is not running while adding a user.
+Otherwise it can lead to an inconsistent state and a corrupted database.
+Are you sure to continue?
+(y/n): y
+
+```
+
+If you want to see all options the user management script has, just use the argument `--help`.
 
 
 ### Autostart

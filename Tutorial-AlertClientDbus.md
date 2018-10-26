@@ -129,15 +129,18 @@ For security reasons, the AlertR system enforces a TLS connection. During the [i
 ### User Credentials
 <a name="tutorial_configuration_usercreds"/>
 
-The client has to authenticate itself before it can work with the server. Therefore, we need to set up user credentials on the AlertR server for this client. We add the following line to the server user credentials file `/home/alertr/server/config/users.csv` (which was set up during the [server installation](Tutorial-Server#tutorial_configuration_usersfile).):
+The client has to authenticate itself before it can work with the server. Therefore, we need to set up user credentials on the AlertR server for this client. We execute the following command with the `manageUsers.py` script of the server which is located in the installation directory of the server (see [Users Management](Tutorial-Server#tutorial_configuration_usersfile) for further information):
 
 ```bash
 
-user_alert_dbus, password_alert_dbus, alert, alertClientDbus
+alertr@towel:/home/alertr/server# python manageUsers.py -a -u user_alert_dbus -p password_alert_dbus -t alert -i alertClientDbus
+
+Please make sure that the AlertR Server is not running while adding a user.
+Otherwise it can lead to an inconsistent state and a corrupted database.
+Are you sure to continue?
+(y/n): y
 
 ```
-
-Remember to restart the AlertR server in order to activate the user credentials.
 
 
 ### AlertLevels
