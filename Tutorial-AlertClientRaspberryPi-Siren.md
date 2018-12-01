@@ -1,6 +1,6 @@
 # Tutorial - AlertR Alert Client Raspberry Pi - Siren
 
-In this document a tutorial for the version 0.501 is given.
+In this document a tutorial for the version 0.502 is given.
 
 
 # Table of Contents
@@ -357,7 +357,8 @@ The _alerts_ section configures the alerts of this client. In our tutorial confi
 			<gpio
 				gpioPin="11"
 				gpioPinStateNormal="0"
-				gpioPinStateTriggered="1" />
+				gpioPinStateTriggered="1"
+				gpioResetStateTime="900" />
 
 		</alert>
 
@@ -371,7 +372,7 @@ Section _general_ is used to configure the basic alert settings. The _id_ attrib
 
 The _alertLevel_ sections set the alertLevel the alerts are triggered by. In our tutorial, the alert triggers by alertLevel 2.
 
-Section _gpio_ configures the GPIO pins of the alert. The _gpioPin_ attribute sets the number of the pin that is used. In our tutorial, the siren is connected to pin 11. The _gpioPinStateNormal_ attribute sets the state in which the GPIO pin is set when the alert is in the "normal" state. In our case this is 0 which means `low`. The _gpioPinStateTriggered_ attribute sets the same for the "triggered" state of the alert. In our case it is 1 which means `high` and turns on the siren.
+Section _gpio_ configures the GPIO pins of the alert. The _gpioPin_ attribute sets the number of the pin that is used. In our tutorial, the siren is connected to pin 11. The _gpioPinStateNormal_ attribute sets the state in which the GPIO pin is set when the alert is in the "normal" state. In our case this is 0 which means `low`. The _gpioPinStateTriggered_ attribute sets the same for the "triggered" state of the alert. In our case it is 1 which means `high` and turns on the siren. The _gpioResetStateTime_ attribute sets the time in seconds after which the GPIO pin is set to the "normal" state again when it was set to the "triggered" state. In our example it is set to 900 seconds (15 minutes). This means when an alarm is triggered and the siren is turned on, it will be automatically turned of after 900 seconds (or if the alarm system is deactivated in between). A value of 0 deactivates this feature.
 
 
 ### Autostart
