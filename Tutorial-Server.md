@@ -1,6 +1,6 @@
 # Tutorial - alertR Server
 
-In this document a tutorial for the version 0.503-5 is given.
+In this document a tutorial for the version 0.504 is given.
 
 
 # Table of Contents
@@ -243,6 +243,13 @@ The _general_ section is used for options such as certificate file locations. In
 			useClientCertificates="False"
 			clientCAFile="/absolute/path/to/some_CA.pem" />
 
+		<ssl
+			noSSLv2="True"
+			noSSLv3="True"
+			noTLSv1_0="True"
+			noTLSv1_1="True"
+			noTLSv1_2="False" />
+
 		<survey
 			participate="True" />
 
@@ -255,6 +262,8 @@ Section _log_ is used to configure the log file setup. The _dir_ attribute sets 
 Section _server_ is used to configure the server connection setup. The _certFile_ attribute sets the location of the certificate file and the _keyFile_ attribute the location of the corresponding key file. Both files were created during the tutorial (see [Certificate](#tutorial_configuration_cert)). Please make sure that both paths are absolute paths to the files. The _port_ attribute sets the port that is used for the server. In this tutorial, we use the port 44556.
 
 Section _client_ is used to configure the client connection setup. The _useClientCertificates_ attribute determines if the client needs a certificate to connect to the server or not. The _clientCAFile_ attribute sets the location of the client certificate that is used to verify the client connection. Since this tutorial is not using client certificates, we do not have to set a sane value here.
+
+Section _ssl_ is used to configure the TLS/SSL version for the connection. Each switch in this configuration disallows the given version. In order to be as secure as possible, we only allow the highest version that is supported by all our hosts. However, since TLSv1.3 is not widely adopted yet (OpenSSL version 1.1.1), we also allow TLSv1.2. Therefore, we set the attributes _noSSLv2_, _noSSLv3_, _noTLSv1_0_, and _noTLSv1_1_ to "True". To allow TLSv1.2 we set _noTLSv1_2_ to "False".
 
 Section _survey_ is used to configure if you are participating in the alertR survey or not. The data that is transfered are the alertR instances that your setup uses, the version and revision of each instance, and what repository you are using for updates. This is sent once a week to a central server and used to get a better notion of what of alertR is actually used. The participation to this survey is completely voluntarily, but it would help to get a better understanding on the usage of alertR (or if it is used after all).
 
