@@ -128,13 +128,13 @@ Type:
 alert
 
 Version:
-0.500-0
+0.501-2
 
 Dependencies:
-1: Crypto (pip packet: pycrypto) (lowest version: 2.6.1)
+1: lightweightpush (pip packet: lightweightpush) (lowest version: 0.0.5)
 
 Description:
-This client handles triggered sensor alerts and is written to send a push notification on the configured channel when it receives a sensor alert. It needs an account at https://alertr.de and the receiving devices to have the AlertR app installed. For each alert you configure, you can customize the message content by using template files. Special keywords will be replaced by information about the received sensor alert.
+This client handles triggered sensor alerts and is written to send an end-to-end encrypted push notification on the configured channel when it receives a sensor alert. It needs an account at https://alertr.de and the receiving devices to have the AlertR app installed. For each alert you configure, you can customize the message content by using template files. Special keywords will be replaced by information about the received sensor alert.
 [...]
 
 ```

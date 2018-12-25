@@ -46,13 +46,13 @@ Type:
 alert
 
 Version:
-0.500-0
+0.501-2
 
 Dependencies:
-1: Crypto (pip packet: pycrypto) (lowest version: 2.6.1)
+1: lightweightpush (pip packet: lightweightpush) (lowest version: 0.0.5)
 
 Description:
-This client handles triggered sensor alerts and is written to send a push notification on the configured channel when it receives a sensor alert. It needs an account at https://alertr.de and the receiving devices to have the AlertR app installed. For each alert you configure, you can customize the message content by using template files. Special keywords will be replaced by information about the received sensor alert.
+This client handles triggered sensor alerts and is written to send an end-to-end encrypted push notification on the configured channel when it receives a sensor alert. It needs an account at https://alertr.de and the receiving devices to have the AlertR app installed. For each alert you configure, you can customize the message content by using template files. Special keywords will be replaced by information about the received sensor alert.
 [...]
 
 ```
@@ -67,7 +67,7 @@ In order to install the AlertR Alert Client Push Notification, we first have to 
 
 root@towel:/home/sqall# apt-get install python-pip
 
-root@towel:/home/sqall# pip install pycrypto
+root@towel:/home/sqall# pip install lightweightpush
 
 ```
 
@@ -118,7 +118,7 @@ alertr@towel:~$ python alertRinstaller.py -i alertClientPushNotification -t ./al
 ## Setup
 <a name="tutorial_setup"/>
 
-This tutorial uses the AlertR push notification service. In order to use it, you have to register an account at [alertr.de](https://alertr.de). Without the account, you can not use this service.
+This tutorial uses the AlertR push notification service. This service is written to send an end-to-end encrypted message to your Android devices. End-to-end encrypted means, that even as you use a third party service no one but you can read the messages. In order to use it, you have to register an account at [alertr.de](https://alertr.de). Without the account, you cannot use this service.
 
 
 ## Configuration
