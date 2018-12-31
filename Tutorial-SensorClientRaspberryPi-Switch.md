@@ -1,6 +1,6 @@
 # Tutorial - AlertR Sensor Client Raspberry Pi - Switch (Polling)
 
-In this document a tutorial for the version 0.502 is given.
+In this document a tutorial for the version 0.503 is given.
 
 
 # Table of Contents
@@ -397,7 +397,8 @@ The _sensors_ section configures the sensors of this client. In our tutorial con
 			<gpio
 				type="polling"
 				gpioPin="24"
-				triggerState="1" />
+				triggerState="1"
+				stateCounter="2" />
 
 		</sensor>
 
@@ -415,7 +416,8 @@ The _sensors_ section configures the sensors of this client. In our tutorial con
 			<gpio
 				type="polling"
 				gpioPin="23"
-				triggerState="0" />
+				triggerState="0"
+				stateCounter="2" />
 
 		</sensor>
 
@@ -429,7 +431,7 @@ Section _general_ is used to configure the basic sensor settings. The _id_ attri
 
 The _alertLevel_ sections set the alertLevel the sensor triggers. In our tutorial, one sensor triggers alertLevel 1 and one alertLevel 2. But it is not limited to only one alertLevel per sensor. If another alertLevel should be triggered, an additional _alertLevel_ section is added with the corresponding alertLevel.
 
-Section _gpio_ configures the GPIO sensor settings. The _type_ attribute sets the type of the GPIO sensor. In both cases, this is set to "polling". The "polling" type fetches the state of the GPIO pin around every 0.5 seconds and reacts accordingly. The _gpioPin_ attribute sets the number of the pin that is used. In our tutorial, 24 for the window and 23 for the mechanical switch. The _triggerState_ attribute configures which internal state is used to trigger a sensorAlert. As we have seen in the [Setup Section](#tutorial_setup), the window sensor triggers a sensorAlert with the state "triggered" with the state 1 (hence the triggerState is set to 1) and the mechanical switch sensor triggers a sensorAlert with the state "triggered" with the state 0 (hence the triggerState is set to 0).
+Section _gpio_ configures the GPIO sensor settings. The _type_ attribute sets the type of the GPIO sensor. In both cases, this is set to "polling". The "polling" type fetches the state of the GPIO pin around every 0.5 seconds and reacts accordingly. The _gpioPin_ attribute sets the number of the pin that is used. In our tutorial, 24 for the window and 23 for the mechanical switch. The _triggerState_ attribute configures which internal state is used to trigger a sensorAlert. As we have seen in the [Setup Section](#tutorial_setup), the window sensor triggers a sensorAlert with the state "triggered" if the internal state is 1 (hence the triggerState is set to 1 => HIGH) and the mechanical switch sensor triggers a sensorAlert with the state "triggered" if the internal state is 0 (hence the triggerState is set to 0 => LOW). The _stateCounter_ attribute configures the number of consecutive reads of the GPIO pin that must have the same state before an alarm is triggered. What does this mean exactly? Well, the AlertR client reads around every 0.5 seconds the states of the GPIO pins (HIGH or LOW). If the state is the same as given in the _triggerState_ attribute, a sensor alert is raised. However, an electrical circuit is not perfect (e.g., bad isolation) and a state at a GPIO pin can change for a small period of time. If the AlertR client reads the state in this exact moment, a sensor alert is raised which is actually only a false-positive because of the electrical circuit. In order to compensate this, the AlertR client counts the consecutive reads with the same state at the GPIO. When a threshold is reached (configured by the _stateCounter_ attribute), the sensor alert is raised. In our example setting, we set this threshold to 2 which means the AlertR client has to read two times in a row the configured _triggerState_ before a sensor alert is raised (two times LOW for the "Mechanical Switch" and two times HIGH for the "Window" sensor). However, this also means that a sensor alert has a delay of around 1 second before it is raised. If this is too long for you and you want a direct detection, set the _stateCounter_ attribute to 1.
 
 
 ### Autostart
