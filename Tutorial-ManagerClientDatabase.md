@@ -132,7 +132,7 @@ Next we set up an own database user and database for the AlertR client:
 
 root@towel:/home/sqall# mysql -u root -proot_password
 
-mysql> CREATE DATABASE alertr_db_mgr DEFAULT CHARACTER SET utf8 DEFAULT COLLATE utf8_general_ci;
+mysql> CREATE DATABASE alertr_db_mgr DEFAULT CHARACTER SET utf8 DEFAULT COLLATE utf8_unicode_ci;
 mysql> CREATE USER 'alertr_db_mgr'@'localhost' IDENTIFIED BY 'secret_password';
 mysql> GRANT ALL ON alertr_db_mgr.* TO 'alertr_db_mgr'@'localhost';
 
