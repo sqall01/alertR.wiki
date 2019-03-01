@@ -67,6 +67,8 @@ root@towel:/home/sqall# pip install MySQL-python
 
 ```
 
+**IMPORTANT NOTE**: On newer Debian like machines the package `libmysqlclient-dev` is replaced with `default-libmysqlclient-dev`. If you cannot install the former one, just install the latter.
+
 It is always a good idea to have an own user for a daemon. Therefore, we create a user that runs the AlertR Manger Client Database called `alertr`:
 
 ```bash
