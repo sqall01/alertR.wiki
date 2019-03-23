@@ -41,6 +41,7 @@ Note, at the moment new tutorials are written. Since not all tutorials are finis
 * [Developer - AlertR Sensor Client Executer Output](#dev_sensor_executer_output)
 * [Developer - AlertR Sensor Client Executer Processable Output](#dev_sensor_executer_process_output)
 * [Developer - AlertR Sensor Client FIFO Write](#dev_sensor_fifo_write)
+* [Developer - Instrument Sensor Alerts](#dev_instrument)
 
 
 ## AlertR Alert Client Dbus
@@ -562,4 +563,9 @@ This tutorial describes how to create a basic script that writes into a FIFO fil
 [Developer - AlertR Sensor Client FIFO Write](Tutorial-Developer-SensorClientFIFOWrite)
 
 
+## Developer - Instrument Sensor Alerts
+<a name="dev_instrument"/>
 
+This tutorial describes how you can instrument every sensor alert event in AlertR. As example scenario it explains how to setup a reminder for an open window in winter in order to not forget to close it.
+
+[Developer - Instrument Sensor Alerts](Tutorial-Developer-InstrumentSensorAlerts)
