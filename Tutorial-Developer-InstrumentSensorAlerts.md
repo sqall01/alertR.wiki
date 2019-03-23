@@ -30,7 +30,7 @@ AlertR already provides all necessary components to do this. As mentioned before
 
 ![AlertR instrument sensor alert](pics/alertR_instrument_sensor_alert.jpg)
 
-Some sensor in your network triggers a sensor alert for the alert level 1. This sensor alert is sent to the server in step 1). The server forwards this sensor alert to the _AlertR Alert Client Executer_ configured to alert level 1 in step 2). The _Alert Client Executer_ executes your instrumentation script and passes the sensor alert in json format as argument to this script in step 3). Next, your script can process the sensor alert in step 4). If your script decides the processing results in a sensor alert event, it triggers a sensor alert for alert level 2 in the _AlertR Sensor Client FIFO_ in step 5). This client sends the sensor alert to the server in step 6) and the server forwards it to all clients registered for alert level 2 in step 7).
+Some sensors in your network trigger a sensor alert for the alert level 1. This sensor alert is sent to the server in step 1). The server forwards this sensor alert to the _AlertR Alert Client Executer_ configured to alert level 1 in step 2). The _Alert Client Executer_ executes your instrumentation script and passes the sensor alert in json format as argument to this script in step 3). Next, your script can process the sensor alert in step 4). If your script decides the processing results in a sensor alert event, it triggers a sensor alert for alert level 2 in the _AlertR Sensor Client FIFO_ in step 5). This client sends the sensor alert to the server in step 6) and the server forwards it to all clients registered for alert level 2 in step 7).
 
 What does this mean in our scenario? Well, the bedroom window triggers the sensor alert in alert level 1 if it gets opened. The _AlertR Alert Client Executer_ receives it and passes it to my instrumentation script. The instrumentation script checks if we do not have summer and waits 10 minutes. After the 10 minutes (and we are outside of summer), it triggers a sensor alert in the _AlertR Sensor Client FIFO_ for alert level 2 which then notifies me (for example, sending a push notification, sending an email or playing a sound in the apartment).
 
@@ -45,9 +45,9 @@ So, how do we actually set everything up. Well, first we have to define the aler
 | 1            | Window Opened       | Used to signaling a open window       |
 | 2            | Window Reminder     | Used to remind about open window      |
 
-AlertLevel _1_ is used too trigger our processing script that instruments the event that the window were opened.
+AlertLevel _1_ is used to trigger our processing script that instruments the event that the window was opened.
 
-AlertLevel _2_ is used by our instrumentation script to be triggered. This can for example notify us about the open window by a push notification, playing a sound or what ever else we want.
+AlertLevel _2_ is used by our instrumentation script to be triggered. This can for example notify us about the open window by a push notification, playing a sound or whatever else we want.
 
 
 ### AlertR Server
@@ -93,13 +93,13 @@ The alert level configuration of the server then looks something like this:
 
 ```
 
-The important part here is that the alert levels trigger always. Otherwise, our instrumentation would only work if the alarm system is activated. Also, the alert level 1 has to be triggered for both states: _triggered_ and _normal_. Otherwise, we only would detect if the window was opened or was closed, but not both cases. A complete _AlertR Server_ configuration in detail can be seen in the [tutorial](Tutorial-Server).
+The important part here is that the alert levels trigger always. Otherwise, our instrumentation would only work if the alarm system is activated. Also, the alert level 1 has to be triggered for both states: _triggered_ and _normal_. Otherwise, we only would detect if the window was opened or was closed, but not both cases. A complete _AlertR Server_ example configuration can be seen in the [tutorial](Tutorial-Server) in detail.
 
 
 ### AlertR Sensor Client Raspberry Pi
 <a name="tutorial_configuration_pi"/>
 
-Next, we take a look at the _AlertR Sensor Client Raspberry Pi_ configuration. An example configuration to read the switches of our windows would look like this:
+Next, we take a look at the _AlertR Sensor Client Raspberry Pi_ configuration. An example configuration to read the switches of our window would look like this:
 
 ```xml
 
@@ -128,7 +128,7 @@ Next, we take a look at the _AlertR Sensor Client Raspberry Pi_ configuration. A
 
 ```
 
-The setup of a Raspberry Pi with the AlertR sensor client is explained in detail in the [AlertR Sensor Client Raspberry Pi tutorial](Tutorial-SensorClientRaspberryPi-Switch). The important part in this configuration is, that we trigger a sensor alert for both states: _triggered_ and _normal_ (caused by the options _triggerAlert_ and _triggerAlertNormal_ set to True). The sensor alert should be triggered for the alert level 1, which signalizes that the bedroom window was opened or closed.
+The setup of a Raspberry Pi with the AlertR sensor client is explained in detail in the [AlertR Sensor Client Raspberry Pi tutorial](Tutorial-SensorClientRaspberryPi-Switch). The important part in this configuration is that we trigger a sensor alert for both states: _triggered_ and _normal_ (caused by the options _triggerAlert_ and _triggerAlertNormal_ set to True). The sensor alert should be triggered for the alert level 1 which signalizes that the bedroom window was opened or closed.
 
 
 ### AlertR Alert Client Executer
