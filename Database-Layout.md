@@ -282,6 +282,8 @@ table **nodes**
 * rev
 * newestVersion (the newest version that is available in the configured repository)
 * newestRev (the newest revision that is available in the configured repository)
+* username (username used by the client; is also the unique identifier of the client)
+* persistent (0 = no, 1 = yes)
 
 
 <a name="database_layout_db_manager_sensors"/>
