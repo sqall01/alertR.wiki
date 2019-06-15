@@ -4,7 +4,7 @@ In this document a list of existing official tutorials for AlertR are shown.
 
 If a tutorial is missing or you have an idea that is not shown there, feel free to write one yourself and contribute it. It would be great if other users can benefit from your contribution.
 
-Note, at the moment new tutorials are written. Since not all tutorials are finished yet, you can also check out the old [Example Configuration](Example-Configuration) file that holds configuration notes for the Version 0.300.
+Please make sure you read the [Installation](Installation) documentation to understand how the installation works. As a starting point, use the [Server Tutorial](#server) and then add easy to use clients such as the [AlertR Sensor Client Ping](#sensor_client_ping) and [AlertR Manager Client Console](#manager_client_console) to your test configuration.
 
 
 # List of Tutorials
