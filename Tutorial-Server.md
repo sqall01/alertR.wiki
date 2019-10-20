@@ -64,7 +64,7 @@ In order to install the alertR server, we first have to fulfill all prerequisite
 
 root@towel:/home/sqall# apt-get install python-pip libmysqlclient-dev
 
-root@towel:/home/sqall# pip install MySQL-python
+root@towel:/home/sqall# pip install MySQL-python bcrypt
 
 ```
 
