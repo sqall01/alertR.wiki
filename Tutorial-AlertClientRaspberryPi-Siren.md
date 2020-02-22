@@ -1,6 +1,6 @@
 # Tutorial - AlertR Alert Client Raspberry Pi - Siren
 
-In this document a tutorial for the version 0.502 is given.
+In this document a tutorial for the version 0.600 is given.
 
 
 # Table of Contents
@@ -31,7 +31,7 @@ The client is described as the following by the installation:
 
 ```bash
 
-sqall@towel:~$ python alertRinstaller.py -l
+sqall@towel:~$ python3 alertRinstaller.py -l
 
 [...]
 AlertR Alert Client Raspberry Pi
@@ -43,10 +43,11 @@ Type:
 alert
 
 Version:
-0.501-0
+0.600-0
 
 Dependencies:
-1: RPi.GPIO (lowest version: 0.5.2)
+1: requests (pip packet: requests) (lowest version: 2.20.0)
+2: RPi.GPIO (pip packet: RPi.GPIO) (lowest version: 0.5.2)
 
 Description:
 This client handles triggered alerts and is written to set/unset GPIO pins of a Raspberry Pi. This means it gets notified by the server if an alert was triggered by a sensor and can set/unset configured GPIO pins, for example, to activate a siren or something else.
@@ -62,9 +63,9 @@ In order to install the AlertR Alert Client Raspberry Pi, we first have to fulfi
 
 ```bash
 
-root@towel:/home/sqall# apt-get install python-pip
+root@towel:/home/sqall# apt-get install python3-pip
 
-root@towel:/home/sqall# pip install RPi.GPIO
+root@towel:/home/sqall# pip install RPi.GPIO requests
 
 ```
 
@@ -94,7 +95,9 @@ Is the information correct? [Y/n] y
 Additionally, the user has to be in the group `gpio` in order to access the GPIO pins:
 
 ```bash
+
 root@towel:/home/sqall# addgroup alertr gpio
+
 ```
 
 To switch into this user in the terminal you can use the following command:
@@ -115,7 +118,7 @@ alertr@towel:~$ wget https://raw.githubusercontent.com/sqall01/alertR/master/ale
 
 alertr@towel:~$ mkdir alertClientRaspberryPi
 
-alertr@towel:~$ python alertRinstaller.py -i alertClientRaspberryPi -t ./alertClientRaspberryPi/
+alertr@towel:~$ python3 alertRinstaller.py -i alertClientRaspberryPi -t ./alertClientRaspberryPi/
 
 ```
 
@@ -164,7 +167,7 @@ When we execute the script, it will switch the GPIO pin first to `low` for 5 sec
 
 ```bash
 
-alertr@towel:~/alertClientRaspberryPi/helperScripts $ python raspberryPiGpioOutputTest.py 
+alertr@towel:~/alertClientRaspberryPi/helperScripts $ python3 raspberryPiGpioOutputTest.py 
 low
 high
 low
@@ -200,7 +203,7 @@ The client has to authenticate itself before it can work with the server. Theref
 
 ```bash
 
-alertr@towel:/home/alertr/server# python manageUsers.py -a -u user_alert_pi -p password_alert_pi -t alert -i alertClientRaspberryPi
+alertr@towel:/home/alertr/server# python3 manageUsers.py -a -u user_alert_pi -p password_alert_pi -t alert -i alertClientRaspberryPi
 
 Please make sure that the AlertR Server is not running while adding a user.
 Otherwise it can lead to an inconsistent state and a corrupted database.
@@ -230,6 +233,8 @@ Every AlertR installation has a template configuration file with detailed commen
 ```bash
 
 alertr@towel:~/alertClientRaspberryPi/config$ cp config.xml.template config.xml
+
+alertr@towel:~/alertClientRaspberryPi/config$ chmod 700 config.xml
 
 ```
 
@@ -322,19 +327,16 @@ The _update_ section is used to give the online repository for updates. In our t
 
 ```xml
 
-	<update>
+    <update>
 
-		<server
-			host="raw.githubusercontent.com"
-			port="443"
-			location="/sqall01/alertR/master/"
-			caFile="/etc/ssl/certs/DigiCert_High_Assurance_EV_Root_CA.pem" />
+        <server
+            url="https://raw.githubusercontent.com/sqall01/alertR/master/" />
 
-	</update>
+    </update>
 
 ```
 
-Section _server_ is used to configure the remote update repository. Normally, the default configuration can be used here (which is this repository). The _host_ attribute gives the remote server location of the repository. The _port_ attribute gives the port on which the repository is reachable (AlertR uses HTTPS for it). The _location_ attribute sets the location on the remote repository. The _caFile_ attribute gives the local location of the certificate that is used to verify the HTTPS connection. The default value is the location on Debain/Ubuntu distributions of the current certificate that is used by Github.
+Section _server_ is used to configure the remote update repository. Normally, the default configuration can be used here (which is this repository). The _url_ attribute gives the remote server location of the repository. Only the `https` protocol is allowed here if you want to change it.
 
 
 #### Alerts
@@ -357,8 +359,22 @@ The _alerts_ section configures the alerts of this client. In our tutorial confi
 			<gpio
 				gpioPin="11"
 				gpioPinStateNormal="0"
-				gpioPinStateTriggered="1"
-				gpioResetStateTime="900" />
+				gpioPinStateTriggered="1" />
+
+                <triggered
+                    activated="True"
+                    state="1" />
+
+                <normal
+                    activated="False"
+                    state="1" />
+
+                <off
+                    activated="True" />
+
+                <reset
+                    activated="True"
+                    time="900" />
 
 		</alert>
 
@@ -372,7 +388,11 @@ Section _general_ is used to configure the basic alert settings. The _id_ attrib
 
 The _alertLevel_ sections set the alertLevel the alerts are triggered by. In our tutorial, the alert triggers by alertLevel 2.
 
-Section _gpio_ configures the GPIO pins of the alert. The _gpioPin_ attribute sets the number of the pin that is used. In our tutorial, the siren is connected to pin 11. The _gpioPinStateNormal_ attribute sets the state in which the GPIO pin is set when the alert is in the "normal" state. In our case this is 0 which means `low`. The _gpioPinStateTriggered_ attribute sets the same for the "triggered" state of the alert. In our case it is 1 which means `high` and turns on the siren. The _gpioResetStateTime_ attribute sets the time in seconds after which the GPIO pin is set to the "normal" state again when it was set to the "triggered" state. In our example it is set to 900 seconds (15 minutes). This means when an alarm is triggered and the siren is turned on, it will be automatically turned of after 900 seconds (or if the alarm system is deactivated in between). A value of 0 deactivates this feature.
+Section _gpio_ configures the GPIO pins of the alert. The _gpioPin_ attribute sets the number of the pin that is used. In our tutorial, the siren is connected to pin 11. The _gpioPinStateNormal_ attribute sets the state in which the GPIO pin is set when the alert is in the "normal" state. In our case this is 0 which means `low`. The _gpioPinStateTriggered_ attribute sets the same for the "triggered" state of the alert. In our case it is 1 which means `high` and turns on the siren.
+The _triggered_ option configures if the GPIO pin should be set to HIGH or LOW when a sensor alert event with the state "triggered" is received. The _activated_ attribute sets if this event is handled or not. The _state_ attribute configures the state the GPIO pin should be set to. This can either be 0 (for "normal") or 1 (for "triggered"). This is translated to HIGH and LOW with the setting configured in _gpioPinStateNormal_ and _gpioPinStateTriggered_. In our example, the GPIO pin should be set to "triggered" which is translated with the help of _gpioPinStateTriggered_ to HIGH.
+The _normal_ option configures if the GPIO pin should be set to HIGH or LOW when a sensor alert event with the state "normal" is received. The _activated_ attribute sets if this event is handled or not. The _state_ attribute configures the state the GPIO pin should be set to. This can either be 0 (for "normal") or 1 (for "triggered"). This is translated to HIGH and LOW with the setting configured in _gpioPinStateNormal_ and _gpioPinStateTriggered_. In our example this option is deactivated.
+The _off_ option configures if the GPIO pin should be set to HIGH or LOW when the alarm system deactivation event is received. It is translated with the help if the _gpioPinStateNormal_ to HIGH or LOW. The _activated_ attribute sets if this event is handled or not. In our example, the GPIO pin is set to LOW when a alarm system deactivation event is received. 
+The _reset_ option configures if the GPIO pin is set to the "normal" state again when it was set to the "triggered" state after a given period of time. The _activated_ attribute sets if the reset is used. The _time_ attribute gives the time in seconds after which the GPIO pin is reset to the "normal" state. In our example it is set to 900 seconds (15 minutes). This means when an alarm is triggered and the siren is turned on, it will be automatically turned of after 900 seconds (or if the alarm system is deactivated in between).
 
 
 ### Autostart

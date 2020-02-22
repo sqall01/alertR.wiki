@@ -1,8 +1,8 @@
 # MagicMirror
 
-![alertR MagicMirror](pics/magicmirror.jpg)
+![AlertR MagicMirror](pics/magicmirror.jpg)
 
-If you want to integrate alertR to your MagicMirror, these modules for the MagicMirror framework already exist:
+If you want to integrate AlertR to your MagicMirror, these modules for the MagicMirror framework already exist:
 
 * [MMM-alertRsensoralerts](https://github.com/sqall01/MMM-alertRsensoralerts)
 * [MMM-alertRsensors](https://github.com/sqall01/MMM-alertRsensors)

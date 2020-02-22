@@ -38,7 +38,7 @@ The lm-sensors.py script is located in the "scripts_example/lm-sensors/" directo
 
 ```bash
 
-sqall@towel:~/sensorClientExecuter/scripts_example/lm-sensors$ python lm-sensors.py -p
+sqall@towel:~/sensorClientExecuter/scripts_example/lm-sensors$ python3 lm-sensors.py -p
 
 Device: acpitz-virtual-0
 Adapter: Virtual device
@@ -96,7 +96,7 @@ To see if everything works correctly, we can manually execute the command with t
 
 ```bash
 
-sqall@towel:~/sensorClientExecuter/scripts_example/lm-sensors$ python lm-sensors.py -d coretemp-isa-0000 -s "Physical id 0" -k temp1_input
+sqall@towel:~/sensorClientExecuter/scripts_example/lm-sensors$ python3 lm-sensors.py -d coretemp-isa-0000 -s "Physical id 0" -k temp1_input
 
 {"message": "statechange", "payload": {"dataType": 2, "state": 0, "data": 48.0}}
 
@@ -110,7 +110,7 @@ Note the whitespaces in the sensor name "Physical id 0". Because of them, we hav
 
 The corresponding sensor configuration for the AlertR Sensor Client Executer looks like the following:
 
-```bash
+```xml
 
 [...]
 
@@ -128,7 +128,7 @@ The corresponding sensor configuration for the AlertR Sensor Client Executer loo
 		<alertLevel>0</alertLevel>
 
 		<executer
-			execute="/usr/bin/python"
+			execute="/usr/bin/python3"
 			timeout="5"
 			intervalToCheck="10"
 			parseOutput="True"
@@ -154,7 +154,7 @@ The corresponding sensor configuration for the AlertR Sensor Client Executer loo
 
 Note the missing quotes for the sensor name "Physical id 0". Arguments given in the configuration file do not need quotes if they have whitespaces or other special characters.
 
-This sensor configuration is set to parse the output given by the command. The data given back by the lm-sensors.py script is always of type float. Therefore, we set the dataType to 2 (2 = float). As command we execute the interpreter "/usr/bin/python" with the lm-sensors.py script and its parameter as arguments.
+This sensor configuration is set to parse the output given by the command. The data given back by the lm-sensors.py script is always of type float. Therefore, we set the dataType to 2 (2 = float). As command we execute the interpreter `/usr/bin/python3` with the lm-sensors.py script and its parameter as arguments.
 
 
 ## Troubleshooting

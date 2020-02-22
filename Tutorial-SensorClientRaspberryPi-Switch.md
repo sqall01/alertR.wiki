@@ -1,6 +1,6 @@
 # Tutorial - AlertR Sensor Client Raspberry Pi - Switch (Polling)
 
-In this document a tutorial for the version 0.503 is given.
+In this document a tutorial for the version 0.600 is given.
 
 
 # Table of Contents
@@ -31,7 +31,7 @@ The client is described as the following by the installation:
 
 ```bash
 
-sqall@towel:~$ python alertRinstaller.py -l
+sqall@towel:~$ python3 alertRinstaller.py -l
 
 [...]
 AlertR Sensor Client Raspberry Pi
@@ -43,13 +43,14 @@ Type:
 sensor
 
 Version:
-0.400-1
+0.600-0
 
 Dependencies:
-1: RPi.GPIO (lowest version: 0.5.2)
+1: requests (pip packet: requests) (lowest version: 2.20.0)
+2: RPi.GPIO (pip packet: RPi.GPIO) (lowest version: 0.5.2)
 
 Description:
-This client handles Raspberry Pi GPIO pins as sensors. It either polls the state of a GPIO pin or uses an interrupt on a falling/rising edge and triggers an alert if the state has changed/interrupt has occurred (or a state change if it goes back from a state in which it triggers an alert to a normal state). This means it notifies the server if an alert was triggered by a sensor. A sensor connected to the GPIO pin can be anything you like for example a PIR (Passive InfraRed) sensor, a magnetic switch on a window, a water leak alarm sensor, a smoke detector and so on.
+This client handles Raspberry Pi GPIO pins as sensors. It either polls the state of a GPIO pin or uses an interrupt on a falling/rising edge and triggers an alert if the state has changed/interrupt has occurred (or a state change if it goes back from a state in which it triggers an alert to a normal state). This means it notifies the server if an alert was triggered by a sensor. A sensor connected to the GPIO pin can be anything you like, for example, a PIR (Passive InfraRed) sensor, a magnetic switch on a window, a water leak alarm sensor, a smoke detector and so on.
 [...]
 
 ```
@@ -62,9 +63,9 @@ In order to install the AlertR Sensor Client Raspberry Pi, we first have to fulf
 
 ```bash
 
-root@towel:/home/sqall# apt-get install python-pip
+root@towel:/home/sqall# apt-get install python3-pip
 
-root@towel:/home/sqall# pip install RPi.GPIO
+root@towel:/home/sqall# pip3 install RPi.GPIO requests
 
 ```
 
@@ -94,7 +95,9 @@ Is the information correct? [Y/n] y
 Additionally, the user has to be in the group `gpio` in order to access the GPIO pins:
 
 ```bash
+
 root@towel:/home/sqall# addgroup alertr gpio
+
 ```
 
 To switch into this user in the terminal you can use the following command:
@@ -115,7 +118,7 @@ alertr@towel:~$ wget https://raw.githubusercontent.com/sqall01/alertR/master/ale
 
 alertr@towel:~$ mkdir sensorClientRaspberryPi
 
-alertr@towel:~$ python alertRinstaller.py -i sensorClientRaspberryPi -t ./sensorClientRaspberryPi/
+alertr@towel:~$ python3 alertRinstaller.py -i sensorClientRaspberryPi -t ./sensorClientRaspberryPi/
 
 ```
 
@@ -158,7 +161,7 @@ When we execute the script when the window is closed and then open it, the outpu
 
 ```bash
 
-alertr@towel:~/sensorClientRaspberryPi/helperScripts$ python raspberryPiGpioInputTest.py 
+alertr@towel:~/sensorClientRaspberryPi/helperScripts$ python3 raspberryPiGpioInputTest.py 
 0
 0
 0
@@ -197,7 +200,7 @@ When we now execute the script and press the switch, the output should look like
 
 ```bash
 
-alertr@towel:~/sensorClientRaspberryPi/helperScripts$ python raspberryPiGpioInputTest.py 
+alertr@towel:~/sensorClientRaspberryPi/helperScripts$ python3 raspberryPiGpioInputTest.py 
 1
 1
 1
@@ -239,7 +242,7 @@ The client has to authenticate itself before it can work with the server. Theref
 
 ```bash
 
-alertr@towel:/home/alertr/server# python manageUsers.py -a -u user_switch_pi -p password_switch_pi -t sensor -i sensorClientRaspberryPi
+alertr@towel:/home/alertr/server# python3 manageUsers.py -a -u user_switch_pi -p password_switch_pi -t sensor -i sensorClientRaspberryPi
 
 Please make sure that the AlertR Server is not running while adding a user.
 Otherwise it can lead to an inconsistent state and a corrupted database.
@@ -272,6 +275,8 @@ Every AlertR installation has a template configuration file with detailed commen
 ```bash
 
 alertr@towel:~/sensorClientRaspberryPi/config$ cp config.xml.template config.xml
+
+alertr@towel:~/sensorClientRaspberryPi/config$ chmod 700 config.xml
 
 ```
 
@@ -359,19 +364,16 @@ The _update_ section is used to give the online repository for updates. In our t
 
 ```xml
 
-	<update>
+    <update>
 
-		<server
-			host="raw.githubusercontent.com"
-			port="443"
-			location="/sqall01/alertR/master/"
-			caFile="/etc/ssl/certs/DigiCert_High_Assurance_EV_Root_CA.pem" />
+        <server
+            url="https://raw.githubusercontent.com/sqall01/alertR/master/" />
 
-	</update>
+    </update>
 
 ```
 
-Section _server_ is used to configure the remote update repository. Normally, the default configuration can be used here (which is this repository). The _host_ attribute gives the remote server location of the repository. The _port_ attribute gives the port on which the repository is reachable (AlertR uses HTTPS for it). The _location_ attribute sets the location on the remote repository. The _caFile_ attribute gives the local location of the certificate that is used to verify the HTTPS connection. The default value is the location on Debain/Ubuntu distributions of the current certificate that is used by Github.
+Section _server_ is used to configure the remote update repository. Normally, the default configuration can be used here (which is this repository). The _url_ attribute gives the remote server location of the repository. Only the `https` protocol is allowed here if you want to change it.
 
 
 #### Sensors

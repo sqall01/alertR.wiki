@@ -151,10 +151,21 @@ Then we have to setup the _AlertR Alert Client Executer_ to execute our instrume
             <executer
                 execute="/usr/bin/python3">
 
-                <triggerArgument>/home/alertr/window_processing.py</triggerArgument>
-                <triggerArgument>$SENSORALERT$</triggerArgument>
+                <triggered
+                    activated="True">
+                    <argument>/home/alertr/window_processing.py</argument>
+                    <argument>$SENSORALERT$</argument>
+                </triggered>
 
-                <stopArgument>/home/alertr/window_processing.py</stopArgument>
+                <normal
+                    activated="True">
+                    <argument>/home/alertr/window_processing.py</argument>
+                    <argument>$SENSORALERT$</argument>
+                </normal>
+
+                <off
+                    activated="False">
+                </off>
 
             </executer>
 
@@ -164,7 +175,7 @@ Then we have to setup the _AlertR Alert Client Executer_ to execute our instrume
 
 ```
 
-Everything used here is explained in detail in the [AlertR Alert Client Executer tutorial](Tutorial-AlertClientExecuter). The important part shortly summarized: When a sensor alert with alert level 1 is received, our Python3 instrumentation script is executed with the sensor alert in json format as argument (caused by the keyword `$SENSORALERT$`). Of course, your instrumentation script can use any programming language you like. I just really like Python ;). In our case, the `$SENSORALERT$` keyword is only used if the alert is triggered. When the alert is stopped (by deactivating the alarm system) we do not want any further argument passing to our script (we use this in our instrumentation to filter out what we want to process).
+Everything used here is explained in detail in the [AlertR Alert Client Executer tutorial](Tutorial-AlertClientExecuter). The important part shortly summarized: When a sensor alert with alert level 1 is received (for state "triggered" as well as state "normal"), our Python3 instrumentation script is executed with the sensor alert in json format as argument (caused by the keyword `$SENSORALERT$`). Of course, your instrumentation script can use any programming language you like. I just really like Python ;). When the alarm system is deactivated, we do not execute anything.
 
 
 ### AlertR Sensor Client FIFO

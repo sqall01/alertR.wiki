@@ -1,6 +1,6 @@
 # Tutorial - AlertR Sensor Client Ping
 
-In this document a tutorial for the version 0.502 is given.
+In this document a tutorial for the version 0.600 is given.
 
 
 # Table of Contents
@@ -30,7 +30,7 @@ The client is described as the following by the installation:
 
 ```bash
 
-sqall@towel:~$ python alertRinstaller.py -l
+sqall@towel:~$ python3 alertRinstaller.py -l
 
 [...]
 AlertR Sensor Client Ping
@@ -42,10 +42,10 @@ Type:
 sensor
 
 Version:
-0.400-1
+0.600-0
 
 Dependencies:
-None
+1: requests (pip packet: requests) (lowest version: 2.20.0)
 
 Description:
 This client is specialized to just ping a server as a sensor and informing the AlertR server if a pinged host is reachable or not. The sensor is triggered if the server is not reachable or a time out occur.
@@ -57,7 +57,15 @@ This client is specialized to just ping a server as a sensor and informing the A
 ## Installation
 <a name="tutorial_installation"/>
 
-The AlertR Sensor Client Ping does not have special prerequisites. Therefore, we can install it directly.
+In order to install the AlertR Sensor Client Ping, we first have to fulfill all prerequisites. On a Debian/Ubuntu Linux you can install everything with the following commands:
+
+```bash
+
+root@towel:/home/sqall# apt-get install python3-pip
+
+root@towel:/home/sqall# pip3 install requests
+
+```
 
 It is always a good idea to have an own user for a daemon. Therefore, we create a user that runs the AlertR Sensor Client Ping called "alertr":
 
@@ -98,7 +106,7 @@ alertr@towel:~$ wget https://raw.githubusercontent.com/sqall01/alertR/master/ale
 
 alertr@towel:~$ mkdir sensorClientPing
 
-alertr@towel:~$ python alertRinstaller.py -i sensorClientPing -t ./sensorClientPing/
+alertr@towel:~$ python3 alertRinstaller.py -i sensorClientPing -t ./sensorClientPing/
 
 ```
 
@@ -122,7 +130,7 @@ The client has to authenticate itself before it can work with the server. Theref
 
 ```bash
 
-alertr@towel:/home/alertr/server# python manageUsers.py -a -u user_ping -p password_ping -t sensor -i sensorClientPing
+alertr@towel:/home/alertr/server# python3 manageUsers.py -a -u user_ping -p password_ping -t sensor -i sensorClientPing
 
 Please make sure that the AlertR Server is not running while adding a user.
 Otherwise it can lead to an inconsistent state and a corrupted database.
@@ -152,6 +160,8 @@ Every AlertR installation has a template configuration file with detailed commen
 ```bash
 
 alertr@towel:~/sensorClientPing/config$ cp config.xml.template config.xml
+
+alertr@towel:~/sensorClientPing/config$ chmod 700 config.xml
 
 ```
 
@@ -239,19 +249,16 @@ The _update_ section is used to give the online repository for updates. In our t
 
 ```xml
 
-	<update>
+    <update>
 
-		<server
-			host="raw.githubusercontent.com"
-			port="443"
-			location="/sqall01/alertR/master/"
-			caFile="/etc/ssl/certs/DigiCert_High_Assurance_EV_Root_CA.pem" />
+        <server
+            url="https://raw.githubusercontent.com/sqall01/alertR/master/" />
 
-	</update>
+    </update>
 
 ```
 
-Section _server_ is used to configure the remote update repository. Normally, the default configuration can be used here (which is this repository). The _host_ attribute gives the remote server location of the repository. The _port_ attribute gives the port on which the repository is reachable (AlertR uses HTTPS for it). The _location_ attribute sets the location on the remote repository. The _caFile_ attribute gives the local location of the certificate that is used to verify the HTTPS connection. The default value is the location on Debain/Ubuntu distributions of the current certificate that is used by Github.
+Section _server_ is used to configure the remote update repository. Normally, the default configuration can be used here (which is this repository). The _url_ attribute gives the remote server location of the repository. Only the `https` protocol is allowed here if you want to change it.
 
 
 #### Sensors

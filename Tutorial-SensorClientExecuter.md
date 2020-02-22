@@ -1,6 +1,6 @@
 # Tutorial - AlertR Sensor Client Executer
 
-In this document a tutorial for the version 0.503 is given.
+In this document a tutorial for the version 0.600 is given.
 
 
 # Table of Contents
@@ -30,7 +30,7 @@ The client is described as the following by the installation:
 
 ```bash
 
-sqall@towel:~$ python alertRinstaller.py -l
+sqall@towel:~$ python3 alertRinstaller.py -l
 
 [...]
 AlertR Sensor Client Executer
@@ -42,10 +42,10 @@ Type:
 sensor
 
 Version:
-0.502-0
+0.600-0
 
 Dependencies:
-None
+1: requests (pip packet: requests) (lowest version: 2.20.0)
 
 Description:
 This client handles watchdog scripts as sensors and informs the server if a sensor has triggered and/or the state of a sensor has changed. This means it executes configured watchdog scripts in an interval that check a service. Each sensor is basically a cronjob for the AlertR system. The sensor has two options to be triggered: 1) The sensor is triggered if the watchdog script exits with an exit code not equal to 0 or a time out. 2) The watchdog script outputs that the sensor should be triggered with the help of a well-defined protocol or a time out (see the developer tutorials for examples). For instance, you can execute a script that checks if the Internet connection is available and which triggers a sensor alert if no Internet connection is up.
@@ -57,7 +57,15 @@ This client handles watchdog scripts as sensors and informs the server if a sens
 ## Installation
 <a name="tutorial_installation"/>
 
-The AlertR Sensor Client Executer does not have special prerequisites. Therefore, we can install it directly.
+In order to install the AlertR Sensor Client Executer, we first have to fulfill all prerequisites. On a Debian/Ubuntu Linux you can install everything with the following commands:
+
+```bash
+
+root@towel:/home/sqall# apt-get install python3-pip
+
+root@towel:/home/sqall# pip3 install requests
+
+```
 
 It is always a good idea to have an own user for a daemon. Therefore, we create a user that runs the AlertR Sensor Client Executer called "alertr":
 
@@ -98,7 +106,7 @@ alertr@towel:~$ wget https://raw.githubusercontent.com/sqall01/alertR/master/ale
 
 alertr@towel:~$ mkdir sensorClientExecuter
 
-alertr@towel:~$ python alertRinstaller.py -i sensorClientExecuter -t ./sensorClientExecuter/
+alertr@towel:~$ python3 alertRinstaller.py -i sensorClientExecuter -t ./sensorClientExecuter/
 
 ```
 
@@ -122,7 +130,7 @@ The client has to authenticate itself before it can work with the server. Theref
 
 ```bash
 
-alertr@towel:/home/alertr/server# python manageUsers.py -a -u user_executer -p password_executer -t sensor -i sensorClientExecuter
+alertr@towel:/home/alertr/server# python3 manageUsers.py -a -u user_executer -p password_executer -t sensor -i sensorClientExecuter
 
 Please make sure that the AlertR Server is not running while adding a user.
 Otherwise it can lead to an inconsistent state and a corrupted database.
@@ -155,6 +163,8 @@ Every AlertR installation has a template configuration file with detailed commen
 ```bash
 
 alertr@towel:~/sensorClientExecuter/config$ cp config.xml.template config.xml
+
+alertr@towel:~/sensorClientExecuter/config$ chmod 700 config.xml
 
 ```
 
@@ -242,19 +252,16 @@ The _update_ section is used to give the online repository for updates. In our t
 
 ```xml
 
-	<update>
+    <update>
 
-		<server
-			host="raw.githubusercontent.com"
-			port="443"
-			location="/sqall01/alertR/master/"
-			caFile="/etc/ssl/certs/DigiCert_High_Assurance_EV_Root_CA.pem" />
+        <server
+            url="https://raw.githubusercontent.com/sqall01/alertR/master/" />
 
-	</update>
+    </update>
 
 ```
 
-Section _server_ is used to configure the remote update repository. Normally, the default configuration can be used here (which is this repository). The _host_ attribute gives the remote server location of the repository. The _port_ attribute gives the port on which the repository is reachable (AlertR uses HTTPS for it). The _location_ attribute sets the location on the remote repository. The _caFile_ attribute gives the local location of the certificate that is used to verify the HTTPS connection. The default value is the location on Debain/Ubuntu distributions of the current certificate that is used by Github.
+Section _server_ is used to configure the remote update repository. Normally, the default configuration can be used here (which is this repository). The _url_ attribute gives the remote server location of the repository. Only the `https` protocol is allowed here if you want to change it.
 
 
 #### Sensors
@@ -278,7 +285,7 @@ The _sensors_ section configures the sensors of this client. In our tutorial con
 			<alertLevel>1</alertLevel>
 
 			<executer
-				execute="/usr/bin/python"
+				execute="/usr/bin/python3"
 				timeout="5"
 				intervalToCheck="10"
 				parseOutput="False"

@@ -22,7 +22,7 @@ The following gives you a short example on how to configure the AlertR Sensor Cl
 
 The corresponding sensor configuration for the AlertR Sensor Client Executer looks like the following:
 
-```bash
+```xml
 
 [...]
 
@@ -40,7 +40,7 @@ The corresponding sensor configuration for the AlertR Sensor Client Executer loo
         <alertLevel>0</alertLevel>
 
         <executer
-            execute="/usr/bin/python"
+            execute="/usr/bin/python3"
             timeout="5"
             intervalToCheck="10"
             parseOutput="True"
@@ -67,7 +67,7 @@ This sensor executes the Python interpreter with the script at `/home/alertr/dev
 The following shows the script `/home/alertr/dev_script.py`. This script does not have any purpose at all. It should just demonstrate how to output data that can be processed by AlertR.
 
 ```python
-#!/usr/bin/python
+#!/usr/bin/python3
 
 import json
 import random

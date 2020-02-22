@@ -1,6 +1,6 @@
 # Tutorial - AlertR Manager Client Keypad
 
-In this document a tutorial for the version 0.502 is given.
+In this document a tutorial for the version 0.600 is given.
 
 
 # Table of Contents
@@ -29,7 +29,7 @@ The client is described as the following by the installation:
 
 ```bash
 
-sqall@towel:~$ python alertRinstaller.py -l
+sqall@towel:~$ python3 alertRinstaller.py -l
 
 [...]
 AlertR Manager Client Keypad
@@ -41,13 +41,14 @@ Type:
 manager
 
 Version:
-0.502-0
+0.600-0
 
 Dependencies:
-1: urwid (pip packet: urwid) (lowest version: 1.1.1)
+1: requests (pip packet: requests) (lowest version: 2.20.0)
+2: urwid (pip packet: urwid) (lowest version: 2.1.0)
 
 Description:
-This client manages the state of the alarm system. It can activate or deactivate it. You have to enter a PIN before you can activate the alarm system, deactivate it or activate it with a configured delay. It is written to work as a client with keypad and small display (original for a Raspbery Pi, but is not limited to it). The client should be near an entrance to allow the user to activate/deactivate the alarm system when she leaves/enters.
+This client manages the state of the alarm system. It can activate or deactivate it. You have to enter a PIN before you can activate the alarm system, deactivate it or activate it with a configured delay. It is written to work as a client with keypad and small display (original for a Raspberry Pi, but is not limited to it). The client should be near an entrance to allow the user to activate/deactivate the alarm system when she leaves/enters.
 [...]
 
 ```
@@ -60,9 +61,9 @@ In order to install the AlertR Manager Client Keypad, we first have to fulfill a
 
 ```bash
 
-root@towel:/home/sqall# apt-get install python-pip
+root@towel:/home/sqall# apt-get install python3-pip
 
-root@towel:/home/sqall# pip install urwid
+root@towel:/home/sqall# pip3 install urwid requests
 
 ```
 
@@ -105,7 +106,7 @@ alertr@towel:~$ wget https://raw.githubusercontent.com/sqall01/alertR/master/ale
 
 alertr@towel:~$ mkdir managerClientKeypad
 
-alertr@towel:~$ python alertRinstaller.py -i managerClientKeypad -t ./managerClientKeypad/
+alertr@towel:~$ python3 alertRinstaller.py -i managerClientKeypad -t ./managerClientKeypad/
 
 ```
 
@@ -139,7 +140,7 @@ The client has to authenticate itself before it can work with the server. Theref
 
 ```bash
 
-alertr@towel:/home/alertr/server# python manageUsers.py -a -u user_keypad -p password_keypad -t manager -i managerClientKeypad
+alertr@towel:/home/alertr/server# python3 manageUsers.py -a -u user_keypad -p password_keypad -t manager -i managerClientKeypad
 
 Please make sure that the AlertR Server is not running while adding a user.
 Otherwise it can lead to an inconsistent state and a corrupted database.
@@ -157,6 +158,8 @@ Every AlertR installation has a template configuration file with detailed commen
 ```bash
 
 alertr@towel:~/managerClientKeypad/config$ cp config.xml.template config.xml
+
+alertr@towel:~/managerClientKeypad/config$ chmod 700 config.xml
 
 ```
 
@@ -249,19 +252,16 @@ The _update_ section is used to give the online repository for updates. In our t
 
 ```xml
 
-	<update>
+    <update>
 
-		<server
-			host="raw.githubusercontent.com"
-			port="443"
-			location="/sqall01/alertR/master/"
-			caFile="/etc/ssl/certs/DigiCert_High_Assurance_EV_Root_CA.pem" />
+        <server
+            url="https://raw.githubusercontent.com/sqall01/alertR/master/" />
 
-	</update>
+    </update>
 
 ```
 
-Section _server_ is used to configure the remote update repository. Normally, the default configuration can be used here (which is this repository). The _host_ attribute gives the remote server location of the repository. The _port_ attribute gives the port on which the repository is reachable (AlertR uses HTTPS for it). The _location_ attribute sets the location on the remote repository. The _caFile_ attribute gives the local location of the certificate that is used to verify the HTTPS connection. The default value is the location on Debain/Ubuntu distributions of the current certificate that is used by Github.
+Section _server_ is used to configure the remote update repository. Normally, the default configuration can be used here (which is this repository). The _url_ attribute gives the remote server location of the repository. Only the `https` protocol is allowed here if you want to change it.
 
 
 #### Manager

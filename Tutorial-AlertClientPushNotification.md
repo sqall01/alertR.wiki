@@ -1,6 +1,6 @@
 # Tutorial - AlertR Alert Client Push Notification
 
-In this document a tutorial for the version 0.501 is given.
+In this document a tutorial for the version 0.600 is given.
 
 
 # Table of Contents
@@ -34,11 +34,11 @@ The client is described as the following by the installation:
 
 ```bash
 
-sqall@towel:~$ python alertRinstaller.py -l
+sqall@towel:~$ python3 alertRinstaller.py -l
 
 [...]
 AlertR Alert Client Push Notification
-----------------------------
+-------------------------------------
 Instance:
 alertClientPushNotification
 
@@ -46,10 +46,11 @@ Type:
 alert
 
 Version:
-0.501-2
+0.600-0
 
 Dependencies:
-1: lightweightpush (pip packet: lightweightpush) (lowest version: 0.0.5)
+1: requests (pip packet: requests) (lowest version: 2.20.0)
+2: lightweightpush (pip packet: lightweightpush) (lowest version: 0.0.5)
 
 Description:
 This client handles triggered sensor alerts and is written to send an end-to-end encrypted push notification on the configured channel when it receives a sensor alert. It needs an account at https://alertr.de and the receiving devices to have the AlertR app installed. For each alert you configure, you can customize the message content by using template files. Special keywords will be replaced by information about the received sensor alert.
@@ -65,9 +66,9 @@ In order to install the AlertR Alert Client Push Notification, we first have to 
 
 ```bash
 
-root@towel:/home/sqall# apt-get install python-pip
+root@towel:/home/sqall# apt-get install python3-pip
 
-root@towel:/home/sqall# pip install lightweightpush
+root@towel:/home/sqall# pip3 install lightweightpush requests
 
 ```
 
@@ -110,7 +111,7 @@ alertr@towel:~$ wget https://raw.githubusercontent.com/sqall01/alertR/master/ale
 
 alertr@towel:~$ mkdir alertClientPushNotification
 
-alertr@towel:~$ python alertRinstaller.py -i alertClientPushNotification -t ./alertClientPushNotification/
+alertr@towel:~$ python3 alertRinstaller.py -i alertClientPushNotification -t ./alertClientPushNotification/
 
 ```
 
@@ -136,15 +137,18 @@ For security reasons, the AlertR system enforces a TLS connection. During the [i
 ### User Credentials
 <a name="tutorial_configuration_usercreds"/>
 
-The client has to authenticate itself before it can work with the server. Therefore, we need to set up user credentials on the AlertR server for this client. We add the following line to the server user credentials file _/home/alertr/server/config/users.csv_ (which was set up during the [server installation](Tutorial-Server#tutorial_configuration_usersfile).):
+The client has to authenticate itself before it can work with the server. Therefore, we need to set up user credentials on the AlertR server for this client. We execute the following command with the `manageUsers.py` script of the server which is located in the installation directory of the server (see [Users Management](Tutorial-Server#tutorial_configuration_usersfile) for further information):
 
 ```bash
 
-user_alert_push, password_alert_push, alert, alertClientPushNotification
+alertr@towel:/home/alertr/server# python3 manageUsers.py -a -u user_alert_push -p password_alert_push -t alert -i alertClientPushNotification
+
+Please make sure that the AlertR Server is not running while adding a user.
+Otherwise it can lead to an inconsistent state and a corrupted database.
+Are you sure to continue?
+(y/n): y
 
 ```
-
-Remember to restart the AlertR server in order to activate the user credentials.
 
 
 ### AlertLevels
@@ -229,6 +233,8 @@ Every AlertR installation has a template configuration file with detailed commen
 ```bash
 
 alertr@towel:~/alertClientPushNotification/config$ cp config.xml.template config.xml
+
+alertr@towel:~/alertClientPushNotification/config$ chmod 700 config.xml
 
 ```
 
@@ -321,19 +327,16 @@ The _update_ section is used to give the online repository for updates. In our t
 
 ```xml
 
-	<update>
+    <update>
 
-		<server
-			host="raw.githubusercontent.com"
-			port="443"
-			location="/sqall01/alertR/master/"
-			caFile="/etc/ssl/certs/DigiCert_High_Assurance_EV_Root_CA.pem" />
+        <server
+            url="https://raw.githubusercontent.com/sqall01/alertR/master/" />
 
-	</update>
+    </update>
 
 ```
 
-Section _server_ is used to configure the remote update repository. Normally, the default configuration can be used here (which is this repository). The _host_ attribute gives the remote server location of the repository. The _port_ attribute gives the port on which the repository is reachable (AlertR uses HTTPS for it). The _location_ attribute sets the location on the remote repository. The _caFile_ attribute gives the local location of the certificate that is used to verify the HTTPS connection. The default value is the location on Debain/Ubuntu distributions of the current certificate that is used by Github.
+Section _server_ is used to configure the remote update repository. Normally, the default configuration can be used here (which is this repository). The _url_ attribute gives the remote server location of the repository. Only the `https` protocol is allowed here if you want to change it.
 
 
 #### Alerts
@@ -430,7 +433,7 @@ The "Number of Notifications" setting sets the number of notifications that is s
 After the AlertR client and the Android app are configured, we can send a test notification. For this, the AlertR client provides a testing script that uses your AlertR client configuration to send messages. The "testPushConfiguration.py" script is located in the installation directory of your installation. With the following command we can execute it:
 
 ```bash
-alertr@towel:~/alertClientPushNotification$ python testPushConfiguration.py
+alertr@towel:~/alertClientPushNotification$ python3 testPushConfiguration.py
 
 ```
 

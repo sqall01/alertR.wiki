@@ -1,6 +1,6 @@
 # Protocol
 
-In this document the protocol schematics for version 0.500 are shown.
+In this document the protocol schematics for version 0.600 are shown.
 
 
 # Table of Contents

@@ -4,7 +4,7 @@ In this document a list of existing official tutorials for AlertR are shown.
 
 If a tutorial is missing or you have an idea that is not shown there, feel free to write one yourself and contribute it. It would be great if other users can benefit from your contribution.
 
-Please make sure you read the [Installation](Installation) documentation to understand how the installation works. As a starting point, use the [Server Tutorial](#server) and then add easy to use clients such as the [AlertR Sensor Client Ping](#sensor_client_ping) and [AlertR Manager Client Console](#manager_client_console) to your test configuration.
+Please make sure you read the [Installation](Installation) documentation to understand how the installation process works as well as how [Infrastructure](Infrastructure) of an AlertR installation looks like. As a starting point, use the [Server Tutorial](#server) and then add easy to use clients such as the [AlertR Sensor Client Ping](#sensor_client_ping) and [AlertR Manager Client Console](#manager_client_console) to your test configuration.
 
 
 # List of Tutorials
@@ -51,7 +51,7 @@ This tutorial describes the basic installation and configuration of the AlertR A
 
 ```bash
 
-sqall@towel:~$ python alertRinstaller.py -l
+sqall@towel:~$ python3 alertRinstaller.py -l
 
 [...]
 AlertR Alert Client Dbus
@@ -63,10 +63,11 @@ Type:
 alert
 
 Version:
-0.501-0
+0.600-0
 
 Dependencies:
-1: dbus (lowest version: 1.2.0)
+1: requests (pip packet: requests) (lowest version: 2.20.0)
+2: dbus(lowest version: 1.2.0)
 
 Description:
 This client handles triggered alerts and is written to show a message notification via D-Bus. It works with all window managers that support D-Bus and implement the freedesktop.org specification. For example, you can run it as a service on your workstation and as soon as an event happens (front door opens, door bell rings, service goes down, incoming phone call, and so on) it shows a notification on the display.
@@ -84,7 +85,7 @@ This tutorial describes the basic installation and configuration of the AlertR A
 
 ```bash
 
-sqall@towel:~$ python alertRinstaller.py -l
+sqall@towel:~$ python3 alertRinstaller.py -l
 
 [...]
 AlertR Alert Client Executer
@@ -96,13 +97,13 @@ Type:
 alert
 
 Version:
-0.400-1
+0.600-0
 
 Dependencies:
-None
+1: requests (pip packet: requests) (lowest version: 2.20.0)
 
 Description:
-This client handles triggered alerts and is written to execute a configured script or command with arguments. The arguments are configured and the command is executed on a triggered sensor alert event or when all alerts are stopped. For example you can start a init script on a Linux system when a sensor alert was triggered and when all alerts are stopped the init script is stopped.
+This client handles triggered alerts and is written to execute a configured script or command with arguments. The arguments are configured and the command is executed on a triggered sensor alert event or when all alerts are stopped. For example, you can start a init script on a Linux system when a sensor alert was triggered and when all alerts are stopped the init script is stopped.
 [...]
 
 ```
@@ -117,7 +118,7 @@ This tutorial describes the basic installation and configuration of the AlertR A
 
 ```bash
 
-sqall@towel:~$ python alertRinstaller.py -l
+sqall@towel:~$ python3 alertRinstaller.py -l
 
 [...]
 AlertR Alert Client Push Notification
@@ -129,10 +130,11 @@ Type:
 alert
 
 Version:
-0.501-2
+0.600-0
 
 Dependencies:
-1: lightweightpush (pip packet: lightweightpush) (lowest version: 0.0.5)
+1: requests (pip packet: requests) (lowest version: 2.20.0)
+2: lightweightpush (pip packet: lightweightpush) (lowest version: 0.0.5)
 
 Description:
 This client handles triggered sensor alerts and is written to send an end-to-end encrypted push notification on the configured channel when it receives a sensor alert. It needs an account at https://alertr.de and the receiving devices to have the AlertR app installed. For each alert you configure, you can customize the message content by using template files. Special keywords will be replaced by information about the received sensor alert.
@@ -150,7 +152,7 @@ This tutorial describes the basic installation and configuration of the AlertR A
 
 ```bash
 
-sqall@towel:~$ python alertRinstaller.py -l
+sqall@towel:~$ python3 alertRinstaller.py -l
 
 [...]
 AlertR Alert Client Raspberry Pi
@@ -162,10 +164,11 @@ Type:
 alert
 
 Version:
-0.501-0
+0.600-0
 
 Dependencies:
-1: RPi.GPIO (lowest version: 0.5.2)
+1: requests (pip packet: requests) (lowest version: 2.20.0)
+2: RPi.GPIO (pip packet: RPi.GPIO) (lowest version: 0.5.2)
 
 Description:
 This client handles triggered alerts and is written to set/unset GPIO pins of a Raspberry Pi. This means it gets notified by the server if an alert was triggered by a sensor and can set/unset configured GPIO pins, for example, to activate a siren or something else.
@@ -183,7 +186,7 @@ This tutorial describes the basic installation and configuration of the AlertR M
 
 ```bash
 
-sqall@towel:~$ python alertRinstaller.py -l
+sqall@towel:~$ python3 alertRinstaller.py -l
 
 [...]
 AlertR Manager Client Console
@@ -195,10 +198,11 @@ Type:
 manager
 
 Version:
-0.400-1
+0.600-0
 
 Dependencies:
-1: urwid (pip packet: urwid) (lowest version: 1.1.1)
+1: requests (pip packet: requests) (lowest version: 2.20.0)
+2: urwid (pip packet: urwid) (lowest version: 2.1.0)
 
 Description:
 This client is a manager client for the alert system. It shows the current state of all sensors, the sensor and alert clients and if the alert system is activated or not.
@@ -216,7 +220,7 @@ This tutorial describes the basic installation and configuration of the AlertR M
 
 ```bash
 
-sqall@towel:~$ python alertRinstaller.py -l
+sqall@towel:~$ python3 alertRinstaller.py -l
 
 [...]
 AlertR Manger Client Database
@@ -228,13 +232,14 @@ Type:
 manager
 
 Version:
-0.400-1
+0.600-0
 
 Dependencies:
-1: MySQLdb (pip packet: MySQL-python) (lowest version: 1.2.3)
+1: requests (pip packet: requests) (lowest version: 2.20.0)
+2: MySQLdb (pip packet: mysqlclient) (lowest version: 1.4.6)
 
 Description:
-This client stores the state of the alert system in a database for external usage. It uses a MySQL db to store all information about the alert system and events that occur (for example a client that disconnected from the alert system). External components, such as a website, can use the information in the database for their purposes. In the case of a website, it can process the data and show a visualization to the user. In order to let external components interact with the alert system, the manager client contains a local UNIX socket server which can be contacted.
+This client stores the state of the alert system in a database for external usage. It uses a MySQL db to store all information about the alert system and events that occur (for example, a client that disconnected from the alert system). External components, such as a website, can use the information in the database for their purposes. In the case of a website, it can process the data and show a visualization to the user. In order to let external components interact with the alert system, the manager client contains a local UNIX socket server which can be contacted.
 [...]
 
 ```
@@ -249,7 +254,7 @@ This tutorial describes the basic installation and configuration of the AlertR M
 
 ```bash
 
-sqall@towel:~$ python alertRinstaller.py -l
+sqall@towel:~$ python3 alertRinstaller.py -l
 
 [...]
 AlertR Manager Client Keypad
@@ -261,13 +266,14 @@ Type:
 manager
 
 Version:
-0.502-0
+0.600-0
 
 Dependencies:
-1: urwid (pip packet: urwid) (lowest version: 1.1.1)
+1: requests (pip packet: requests) (lowest version: 2.20.0)
+2: urwid (pip packet: urwid) (lowest version: 2.1.0)
 
 Description:
-This client manages the state of the alarm system. It can activate or deactivate it. You have to enter a PIN before you can activate the alarm system, deactivate it or activate it with a configured delay. It is written to work as a client with keypad and small display (original for a Raspbery Pi, but is not limited to it). The client should be near an entrance to allow the user to activate/deactivate the alarm system when she leaves/enters.
+This client manages the state of the alarm system. It can activate or deactivate it. You have to enter a PIN before you can activate the alarm system, deactivate it or activate it with a configured delay. It is written to work as a client with keypad and small display (original for a Raspberry Pi, but is not limited to it). The client should be near an entrance to allow the user to activate/deactivate the alarm system when she leaves/enters.
 [...]
 
 ```
@@ -282,7 +288,7 @@ This tutorial describes the basic installation and configuration of the AlertR S
 
 ```bash
 
-sqall@towel:~$ python alertRinstaller.py -l
+sqall@towel:~$ python3 alertRinstaller.py -l
 
 [...]
 AlertR Sensor Client Executer
@@ -294,10 +300,10 @@ Type:
 sensor
 
 Version:
-0.502-0
+0.600-0
 
 Dependencies:
-None
+1: requests (pip packet: requests) (lowest version: 2.20.0)
 
 Description:
 This client handles watchdog scripts as sensors and informs the server if a sensor has triggered and/or the state of a sensor has changed. This means it executes configured watchdog scripts in an interval that check a service. Each sensor is basically a cronjob for the AlertR system. The sensor has two options to be triggered: 1) The sensor is triggered if the watchdog script exits with an exit code not equal to 0 or a time out. 2) The watchdog script outputs that the sensor should be triggered with the help of a well-defined protocol or a time out (see the developer tutorials for examples). For instance, you can execute a script that checks if the Internet connection is available and which triggers a sensor alert if no Internet connection is up.
@@ -315,7 +321,7 @@ This tutorial describes the integration of the Linux tool "lm-sensors" into the 
 
 ```bash
 
-sqall@towel:~$ python alertRinstaller.py -l
+sqall@towel:~$ python3 alertRinstaller.py -l
 
 [...]
 AlertR Sensor Client Executer
@@ -327,10 +333,10 @@ Type:
 sensor
 
 Version:
-0.502-0
+0.600-0
 
 Dependencies:
-None
+1: requests (pip packet: requests) (lowest version: 2.20.0)
 
 Description:
 This client handles watchdog scripts as sensors and informs the server if a sensor has triggered and/or the state of a sensor has changed. This means it executes configured watchdog scripts in an interval that check a service. Each sensor is basically a cronjob for the AlertR system. The sensor has two options to be triggered: 1) The sensor is triggered if the watchdog script exits with an exit code not equal to 0 or a time out. 2) The watchdog script outputs that the sensor should be triggered with the help of a well-defined protocol or a time out (see the developer tutorials for examples). For instance, you can execute a script that checks if the Internet connection is available and which triggers a sensor alert if no Internet connection is up.
@@ -348,7 +354,7 @@ This tutorial describes the basic installation and configuration of the AlertR S
 
 ```bash
 
-sqall@towel:~$ python alertRinstaller.py -l
+sqall@towel:~$ python3 alertRinstaller.py -l
 
 [...]
 AlertR Sensor Client FIFO
@@ -360,10 +366,10 @@ Type:
 sensor
 
 Version:
-0.502-0
+0.600-0
 
 Dependencies:
-None
+1: requests (pip packet: requests) (lowest version: 2.20.0)
 
 Description:
 This client is build for the integration of already developed scripts or other software into the AlertR infrastructure as a sensor. For each sensor it creates a FIFO file on the file system and monitors it. Other scripts/programs can write into the FIFO file to change the state of the associated sensor. For example, you can use a cronjob to write into the FIFO file at specific times to trigger a sensor event, or use the ISC DHCP server to write into the FIFO file each time a client in a specific subnet requests an IP address.
@@ -381,7 +387,7 @@ This tutorial describes the basic installation and configuration of the AlertR S
 
 ```bash
 
-sqall@towel:~$ python alertRinstaller.py -l
+sqall@towel:~$ python3 alertRinstaller.py -l
 
 [...]
 AlertR Sensor Client Ping
@@ -393,10 +399,10 @@ Type:
 sensor
 
 Version:
-0.400-1
+0.600-0
 
 Dependencies:
-None
+1: requests (pip packet: requests) (lowest version: 2.20.0)
 
 Description:
 This client is specialized to just ping a server as a sensor and informing the AlertR server if a pinged host is reachable or not. The sensor is triggered if the server is not reachable or a time out occur.
@@ -414,7 +420,7 @@ This tutorial describes the basic installation and configuration of the AlertR S
 
 ```bash
 
-sqall@towel:~$ python alertRinstaller.py -l
+sqall@towel:~$ python3 alertRinstaller.py -l
 
 [...]
 AlertR Sensor Client Raspberry Pi
@@ -426,13 +432,14 @@ Type:
 sensor
 
 Version:
-0.400-1
+0.600-0
 
 Dependencies:
-1: RPi.GPIO (lowest version: 0.5.2)
+1: requests (pip packet: requests) (lowest version: 2.20.0)
+2: RPi.GPIO (pip packet: RPi.GPIO) (lowest version: 0.5.2)
 
 Description:
-This client handles Raspberry Pi GPIO pins as sensors. It either polls the state of a GPIO pin or uses an interrupt on a falling/rising edge and triggers an alert if the state has changed/interrupt has occurred (or a state change if it goes back from a state in which it triggers an alert to a normal state). This means it notifies the server if an alert was triggered by a sensor. A sensor connected to the GPIO pin can be anything you like for example a PIR (Passive InfraRed) sensor, a magnetic switch on a window, a water leak alarm sensor, a smoke detector and so on.
+This client handles Raspberry Pi GPIO pins as sensors. It either polls the state of a GPIO pin or uses an interrupt on a falling/rising edge and triggers an alert if the state has changed/interrupt has occurred (or a state change if it goes back from a state in which it triggers an alert to a normal state). This means it notifies the server if an alert was triggered by a sensor. A sensor connected to the GPIO pin can be anything you like, for example, a PIR (Passive InfraRed) sensor, a magnetic switch on a window, a water leak alarm sensor, a smoke detector and so on.
 [...]
 
 ```
@@ -447,7 +454,7 @@ This tutorial describes the basic installation and configuration of the AlertR S
 
 ```bash
 
-sqall@towel:~$ python alertRinstaller.py -l
+sqall@towel:~$ python3 alertRinstaller.py -l
 
 [...]
 AlertR Sensor Client Raspberry Pi
@@ -459,13 +466,14 @@ Type:
 sensor
 
 Version:
-0.400-1
+0.600-0
 
 Dependencies:
-1: RPi.GPIO (lowest version: 0.5.2)
+1: requests (pip packet: requests) (lowest version: 2.20.0)
+2: RPi.GPIO (pip packet: RPi.GPIO) (lowest version: 0.5.2)
 
 Description:
-This client handles Raspberry Pi GPIO pins as sensors. It either polls the state of a GPIO pin or uses an interrupt on a falling/rising edge and triggers an alert if the state has changed/interrupt has occurred (or a state change if it goes back from a state in which it triggers an alert to a normal state). This means it notifies the server if an alert was triggered by a sensor. A sensor connected to the GPIO pin can be anything you like for example a PIR (Passive InfraRed) sensor, a magnetic switch on a window, a water leak alarm sensor, a smoke detector and so on.
+This client handles Raspberry Pi GPIO pins as sensors. It either polls the state of a GPIO pin or uses an interrupt on a falling/rising edge and triggers an alert if the state has changed/interrupt has occurred (or a state change if it goes back from a state in which it triggers an alert to a normal state). This means it notifies the server if an alert was triggered by a sensor. A sensor connected to the GPIO pin can be anything you like, for example, a PIR (Passive InfraRed) sensor, a magnetic switch on a window, a water leak alarm sensor, a smoke detector and so on.
 [...]
 
 ```
@@ -480,7 +488,7 @@ This tutorial describes the basic installation and configuration of the AlertR S
 
 ```bash
 
-sqall@towel:~$ python alertRinstaller.py -l
+sqall@towel:~$ python3 alertRinstaller.py -l
 
 [...]
 AlertR Sensor Client Raspberry Pi
@@ -492,13 +500,14 @@ Type:
 sensor
 
 Version:
-0.400-1
+0.600-0
 
 Dependencies:
-1: RPi.GPIO (lowest version: 0.5.2)
+1: requests (pip packet: requests) (lowest version: 2.20.0)
+2: RPi.GPIO (pip packet: RPi.GPIO) (lowest version: 0.5.2)
 
 Description:
-This client handles Raspberry Pi GPIO pins as sensors. It either polls the state of a GPIO pin or uses an interrupt on a falling/rising edge and triggers an alert if the state has changed/interrupt has occurred (or a state change if it goes back from a state in which it triggers an alert to a normal state). This means it notifies the server if an alert was triggered by a sensor. A sensor connected to the GPIO pin can be anything you like for example a PIR (Passive InfraRed) sensor, a magnetic switch on a window, a water leak alarm sensor, a smoke detector and so on.
+This client handles Raspberry Pi GPIO pins as sensors. It either polls the state of a GPIO pin or uses an interrupt on a falling/rising edge and triggers an alert if the state has changed/interrupt has occurred (or a state change if it goes back from a state in which it triggers an alert to a normal state). This means it notifies the server if an alert was triggered by a sensor. A sensor connected to the GPIO pin can be anything you like, for example, a PIR (Passive InfraRed) sensor, a magnetic switch on a window, a water leak alarm sensor, a smoke detector and so on.
 [...]
 
 ```
@@ -513,7 +522,7 @@ This tutorial describes the basic installation and configuration of the AlertR S
 
 ```bash
 
-sqall@towel:~$ python alertRinstaller.py -l
+sqall@towel:~$ python3 alertRinstaller.py -l
 
 [...]
 AlertR Server
@@ -525,13 +534,14 @@ Type:
 server
 
 Version:
-0.400-1
+0.600-0
 
 Dependencies:
-1: MySQLdb (pip packet: MySQL-python) (lowest version: 1.2.3)
+1: bcrypt (pip packet: bcrypt) (lowest version: 3.1.4)
+2: requests (pip packet: requests) (lowest version: 2.20.0)
 
 Description:
-This is the server that handles the logic of the alert system. It is mandatory in order to use AlertR. It uses either MySQL or SQLite as storage backend. As user backend it uses (at the moment) only a csv file.
+This is the server that handles the logic of the alert system. It is mandatory in order to use AlertR. It uses either SQLite as storage backend and a CSV file as user backend.
 [...]
 
 ```

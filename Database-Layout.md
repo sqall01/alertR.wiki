@@ -1,11 +1,11 @@
 # Database Layout
 
-In this document the database layout is shown for version 0.500.
+In this document the database layout is shown for version 0.600.
 
 
 # Table of Contents
 
-[Database Layout - alertR Server](#database_layout_server) 
+[Database Layout - AlertR Server](#database_layout_server) 
 * [Internals](#database_layout_server_internals) 
 * [Options](#database_layout_server_options) 
 * [Nodes](#database_layout_server_nodes) 
@@ -20,7 +20,7 @@ In this document the database layout is shown for version 0.500.
 * [AlertsAlertLevels](#database_layout_server_alerts_alert_levels) 
 * [Managers](#database_layout_server_managers)
 
-[Database Layout - alertR Manger Client Database](#database_layout_db_manager)
+[Database Layout - AlertR Manger Client Database](#database_layout_db_manager)
 * [Internals](#database_layout_db_manager_internals)
 * [Options](#database_layout_db_manager_options)
 * [Nodes](#database_layout_db_manager_nodes)
@@ -62,9 +62,9 @@ In this document the database layout is shown for version 0.500.
 
 <a name="database_layout_server"/>
 
-# Database Layout - alertR Server
+# Database Layout - AlertR Server
 
-In the following the database layout of the alertR server is described.
+In the following the database layout of the AlertR server is described.
 
 
 <a name="database_layout_server_internals"/>
@@ -237,9 +237,9 @@ table **managers**
 
 <a name="database_layout_db_manager"/>
 
-# Database Layout - alertR Manger Client Database
+# Database Layout - AlertR Manger Client Database
 
-In the following the database layout of the alertR Manger Client Database is described.
+In the following the database layout of the AlertR Manger Client Database is described.
 
 
 <a name="database_layout_db_manager_internals"/>

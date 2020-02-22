@@ -1,6 +1,6 @@
 # Tutorial - AlertR Manger Client Database
 
-In this document a tutorial for the version 0.501 is given.
+In this document a tutorial for the version 0.600 is given.
 
 
 # Table of Contents
@@ -30,7 +30,7 @@ The client is described as the following by the installation:
 
 ```bash
 
-sqall@towel:~$ python alertRinstaller.py -l
+sqall@towel:~$ python3 alertRinstaller.py -l
 
 [...]
 AlertR Manger Client Database
@@ -42,13 +42,14 @@ Type:
 manager
 
 Version:
-0.400-1
+0.600-0
 
 Dependencies:
-1: MySQLdb (pip packet: MySQL-python) (lowest version: 1.2.3)
+1: requests (pip packet: requests) (lowest version: 2.20.0)
+2: MySQLdb (pip packet: mysqlclient) (lowest version: 1.4.6)
 
 Description:
-This client stores the state of the alert system in a database for external usage. It uses a MySQL db to store all information about the alert system and events that occur (for example a client that disconnected from the alert system). External components, such as a website, can use the information in the database for their purposes. In the case of a website, it can process the data and show a visualization to the user. In order to let external components interact with the alert system, the manager client contains a local UNIX socket server which can be contacted.
+This client stores the state of the alert system in a database for external usage. It uses a MySQL db to store all information about the alert system and events that occur (for example, a client that disconnected from the alert system). External components, such as a website, can use the information in the database for their purposes. In the case of a website, it can process the data and show a visualization to the user. In order to let external components interact with the alert system, the manager client contains a local UNIX socket server which can be contacted.
 [...]
 
 ```
@@ -61,9 +62,9 @@ In order to install the AlertR Manger Client Database, we first have to fulfill 
 
 ```bash
 
-root@towel:/home/sqall# apt-get install python-pip libmysqlclient-dev
+root@towel:/home/sqall# apt-get install python3-pip libmysqlclient-dev
 
-root@towel:/home/sqall# pip install MySQL-python
+root@towel:/home/sqall# pip3 install mysqlclient requests
 
 ```
 
@@ -108,7 +109,7 @@ alertr@towel:~$ wget https://raw.githubusercontent.com/sqall01/alertR/master/ale
 
 alertr@towel:~$ mkdir managerClientDatabase
 
-alertr@towel:~$ python alertRinstaller.py -i managerClientDatabase -t ./managerClientDatabase/
+alertr@towel:~$ python3 alertRinstaller.py -i managerClientDatabase -t ./managerClientDatabase/
 
 ```
 
@@ -160,7 +161,7 @@ The client has to authenticate itself before it can work with the server. Theref
 
 ```bash
 
-alertr@towel:/home/alertr/server# python manageUsers.py -a -u user_database -p password_database -t manager -i managerClientDatabase
+alertr@towel:/home/alertr/server# python3 manageUsers.py -a -u user_database -p password_database -t manager -i managerClientDatabase
 
 Please make sure that the AlertR Server is not running while adding a user.
 Otherwise it can lead to an inconsistent state and a corrupted database.
@@ -178,6 +179,8 @@ Every AlertR installation has a template configuration file with detailed commen
 ```bash
 
 alertr@towel:~/managerClientDatabase/config$ cp config.xml.template config.xml
+
+alertr@towel:~/managerClientDatabase/config$ chmod 700 config.xml
 
 ```
 
@@ -266,29 +269,20 @@ Section _server_ is used to configure the SMTP server that is used to send the e
 #### Update
 <a name="tutorial_configuration_configfile_update"/>
 
-The _update_ section is used for options such as update checking. In our tutorial configuration, the section looks like this:
+The _update_ section is used to give the online repository for updates. In our tutorial configuration, the section looks like this:
 
 ```xml
 
-	<update>
+    <update>
 
-		<general
-			activated="True"
-			interval="86400" />
+        <server
+            url="https://raw.githubusercontent.com/sqall01/alertR/master/" />
 
-		<server
-			host="raw.githubusercontent.com"
-			port="443"
-			location="/sqall01/alertR/master/"
-			caFile="/etc/ssl/certs/DigiCert_High_Assurance_EV_Root_CA.pem" />
-
-	</update>
+    </update>
 
 ```
 
-Section _general_ is used to configure the update checking setup. The _activated_ attribute defines if the update checking should be activated. If it is activated, the AlertR instance will check regularly the Internet repository if a new version is available. The _interval_ gives the seconds the AlertR instance waits before checking for updates.
-
-Section _server_ is used to configure the remote update repository. Normally, the default configuration can be used here (which is this repository). The _host_ attribute gives the remote server location of the repository. The _port_ attribute gives the port on which the repository is reachable (AlertR uses HTTPS for it). The _location_ attribute sets the location on the remote repository. The _caFile_ attribute gives the local location of the certificate that is used to verify the HTTPS connection. The default value is the location on Debain/Ubuntu distributions of the current certificate that is used by Github.
+Section _server_ is used to configure the remote update repository. Normally, the default configuration can be used here (which is this repository). The _url_ attribute gives the remote server location of the repository. Only the `https` protocol is allowed here if you want to change it.
 
 
 #### Manager

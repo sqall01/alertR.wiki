@@ -1,6 +1,6 @@
 # Tutorial - AlertR Alert Client Executer
 
-In this document a tutorial for the version 0.501 is given.
+In this document a tutorial for the version 0.600 is given.
 
 
 # Table of Contents
@@ -30,7 +30,7 @@ The client is described as the following by the installation:
 
 ```bash
 
-sqall@towel:~$ python alertRinstaller.py -l
+sqall@towel:~$ python3 alertRinstaller.py -l
 
 [...]
 AlertR Alert Client Executer
@@ -42,13 +42,13 @@ Type:
 alert
 
 Version:
-0.400-1
+0.600-0
 
 Dependencies:
-None
+1: requests (pip packet: requests) (lowest version: 2.20.0)
 
 Description:
-This client handles triggered alerts and is written to execute a configured script or command with arguments. The arguments are configured and the command is executed on a triggered sensor alert event or when all alerts are stopped. For example you can start a init script on a Linux system when a sensor alert was triggered and when all alerts are stopped the init script is stopped.
+This client handles triggered alerts and is written to execute a configured script or command with arguments. The arguments are configured and the command is executed on a triggered sensor alert event or when all alerts are stopped. For example, you can start a init script on a Linux system when a sensor alert was triggered and when all alerts are stopped the init script is stopped.
 [...]
 
 ```
@@ -57,7 +57,15 @@ This client handles triggered alerts and is written to execute a configured scri
 ## Installation
 <a name="tutorial_installation"/>
 
-The AlertR Alert Client Executer does not have special prerequisites. Therefore, we can install it directly.
+In order to install the AlertR Alert Client Executer, we first have to fulfill all prerequisites. On a Debian/Ubuntu Linux you can install everything with the following commands:
+
+```bash
+
+root@towel:/home/sqall# apt-get install python3-pip
+
+root@towel:/home/sqall# pip3 install requests
+
+```
 
 It is always a good idea to have an own user for a daemon. Therefore, we create a user that runs the AlertR Alert Client Executer called `alertr`:
 
@@ -98,7 +106,7 @@ alertr@towel:~$ wget https://raw.githubusercontent.com/sqall01/alertR/master/ale
 
 alertr@towel:~$ mkdir alertClientExecuter
 
-alertr@towel:~$ python alertRinstaller.py -i alertClientExecuter -t ./alertClientExecuter/
+alertr@towel:~$ python3 alertRinstaller.py -i alertClientExecuter -t ./alertClientExecuter/
 
 ```
 
@@ -122,7 +130,7 @@ The client has to authenticate itself before it can work with the server. Theref
 
 ```bash
 
-alertr@towel:/home/alertr/server# python manageUsers.py -a -u user_alert_exec -p password_alert_exec -t alert -i alertClientExecuter
+alertr@towel:/home/alertr/server# python3 manageUsers.py -a -u user_alert_exec -p password_alert_exec -t alert -i alertClientExecuter
 
 Please make sure that the AlertR Server is not running while adding a user.
 Otherwise it can lead to an inconsistent state and a corrupted database.
@@ -155,6 +163,8 @@ Every AlertR installation has a template configuration file with detailed commen
 ```bash
 
 alertr@towel:~/alertClientExecuter/config$ cp config.xml.template config.xml
+
+alertr@towel:~/alertClientDbus/config$ chmod 700 config.xml
 
 ```
 
@@ -247,19 +257,16 @@ The _update_ section is used to give the online repository for updates. In our t
 
 ```xml
 
-	<update>
+    <update>
 
-		<server
-			host="raw.githubusercontent.com"
-			port="443"
-			location="/sqall01/alertR/master/"
-			caFile="/etc/ssl/certs/DigiCert_High_Assurance_EV_Root_CA.pem" />
+        <server
+            url="https://raw.githubusercontent.com/sqall01/alertR/master/" />
 
-	</update>
+    </update>
 
 ```
 
-Section _server_ is used to configure the remote update repository. Normally, the default configuration can be used here (which is this repository). The _host_ attribute gives the remote server location of the repository. The _port_ attribute gives the port on which the repository is reachable (AlertR uses HTTPS for it). The _location_ attribute sets the location on the remote repository. The _caFile_ attribute gives the local location of the certificate that is used to verify the HTTPS connection. The default value is the location on Debain/Ubuntu distributions of the current certificate that is used by Github.
+Section _server_ is used to configure the remote update repository. Normally, the default configuration can be used here (which is this repository). The _url_ attribute gives the remote server location of the repository. Only the `https` protocol is allowed here if you want to change it.
 
 
 #### Alerts
@@ -281,13 +288,25 @@ The _alerts_ section configures the alerts of this client. In our tutorial confi
 			<alertLevel>2</alertLevel>
 
 			<executer
-				execute="/usr/bin/python">
+				execute="/usr/bin/python3">
 
-				<triggerArgument>/home/alertr/alertClientExecuter/scripts/notify.py</triggerArgument>
-				<triggerArgument>start</triggerArgument>
+                <triggered
+                    activated="True">
 
-				<stopArgument>/home/alertr/alertClientExecuter/scripts/notify.py</stopArgument>
-				<stopArgument>stop</stopArgument>
+                    <argument>/home/alertr/alertClientExecuter/scripts/notify.py</argument>
+                    <argument>start</argument>
+                </triggered>
+
+                <normal
+                    activated="False">
+                </normal>
+
+                <off
+                    activated="True">
+
+					<argument>/home/alertr/alertClientExecuter/scripts/notify.py</argument>
+					<argument>stop</argument>
+                </off>
 
 			</executer>
 
@@ -304,11 +323,23 @@ The _alerts_ section configures the alerts of this client. In our tutorial confi
 			<executer
 				execute="/bin/bash">
 
-				<triggerArgument>/home/alertr/alertClientExecuter/scripts/important.sh</triggerArgument>
-				<triggerArgument>start</triggerArgument>
+                <triggered
+                    activated="True">
 
-				<stopArgument>/home/alertr/alertClientExecuter/scripts/important.sh</stopArgument>
-				<stopArgument>stop</stopArgument>
+                    <argument>/home/alertr/alertClientExecuter/scripts/important.sh</argument>
+                    <argument>$SENSORALERT$</argument>
+                </triggered>
+
+                <normal
+                    activated="True">
+
+                    <argument>/home/alertr/alertClientExecuter/scripts/important.sh</argument>
+                    <argument>$SENSORALERT$</argument>
+                </normal>
+
+                <off
+                    activated="False">
+                </off>
 
 			</executer>
 
@@ -324,7 +355,7 @@ Section _general_ is used to configure the basic alert settings. The _id_ attrib
 
 The _alertLevel_ sections set the alertLevel the alerts are triggered by. In our tutorial, both alerts trigger by alertLevel 2 and the first alert triggers also by alertLevel 1.
 
-Section _executer_ configures the executer alert settings. The _execute_ attribute sets the program that should be executed by a received sensorAlert. Normally, a script can be used directly in here. However, we encountered sometimes problems with this (even when a shebang was set and the script file was executable). To prevent this problem, we use the script interpreter as a program that should be executed and the script itself is used as first argument. The _triggerArgument_ attribute sets one argument used for the program when a sensorAlert is triggered and the alert is executed. As first argument, we use the script file in both alerts. As second argument, we use the argument "start". The _stopArgument_ attribute sets one argument used for the program when all alerts should be stopped. As first argument, we use again the script file in both alerts. As second argument, we use the argument "stop".
+Section _executer_ configures the executer alert settings. The _execute_ attribute sets the program that should be executed by a received sensorAlert. Normally, a script can be used directly in here. However, we encountered sometimes problems with this (even when a shebang was set and the script file was executable). To prevent this problem, we use the script interpreter as a program that should be executed and the script itself is used as first argument. The arguments given to the command are divided into three options: _triggered_, _normal_, and _off_. The _triggered_ arguments are used when a sensor alert for the state "triggered" (state = 1) is received and the _normal_ arguments are used when a sensor alert for the state "normal" (state = 0) is received. The _off_ arguments are used if the alarm system is deactivated. For each option the _activated_ flag sets if the command is executed when such an event is received (sensor alert "triggered", sensor alert "normal", or alarm system off). The _argument_ attribute sets one argument used for the program executed. As first argument, we use the script file in both alerts. In the case of our first configured alert, we give the executed program the parameter "start" when a sensor alert for the "triggered" state is received, and the "stop" parameter if an alarm system deactivated event is received. In the case of the second configured alert, we give the executed program the received sensor alert in json format as parameter (defined by the special parameter `$SENSORALERT$`). This is done for a received sensor alert for the "triggered" and "normal" state. In case of an alarm deactivation event, nothing is executed.
 
 
 ### Autostart

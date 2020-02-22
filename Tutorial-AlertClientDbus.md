@@ -1,6 +1,6 @@
 # Tutorial - AlertR Alert Client Dbus
 
-In this document a tutorial for the version 0.501 is given.
+In this document a tutorial for the version 0.600 is given.
 
 
 # Table of Contents
@@ -31,7 +31,7 @@ The client is described as the following by the installation:
 
 ```bash
 
-sqall@towel:~$ python alertRinstaller.py -l
+sqall@towel:~$ python3 alertRinstaller.py -l
 
 [...]
 AlertR Alert Client Dbus
@@ -43,10 +43,11 @@ Type:
 alert
 
 Version:
-0.501-0
+0.600-0
 
 Dependencies:
-1: dbus (lowest version: 1.2.0)
+1: requests (pip packet: requests) (lowest version: 2.20.0)
+2: dbus(lowest version: 1.2.0)
 
 Description:
 This client handles triggered alerts and is written to show a message notification via D-Bus. It works with all window managers that support D-Bus and implement the freedesktop.org specification. For example, you can run it as a service on your workstation and as soon as an event happens (front door opens, door bell rings, service goes down, incoming phone call, and so on) it shows a notification on the display.
@@ -66,7 +67,9 @@ In order to install the AlertR Sensor Client Dbus, we first have to fulfill all 
 
 ```bash
 
-root@towel:/home/sqall# apt-get install python-dbus
+root@towel:/home/sqall# apt-get install python3-dbus python3-pip
+
+root@towel:/home/sqall# pip3 install requests
 
 ```
 
@@ -109,7 +112,7 @@ alertr@towel:~$ wget https://raw.githubusercontent.com/sqall01/alertR/master/ale
 
 alertr@towel:~$ mkdir alertClientDbus
 
-alertr@towel:~$ python alertRinstaller.py -i alertClientDbus -t ./alertClientDbus/
+alertr@towel:~$ python3 alertRinstaller.py -i alertClientDbus -t ./alertClientDbus/
 
 ```
 
@@ -133,7 +136,7 @@ The client has to authenticate itself before it can work with the server. Theref
 
 ```bash
 
-alertr@towel:/home/alertr/server# python manageUsers.py -a -u user_alert_dbus -p password_alert_dbus -t alert -i alertClientDbus
+alertr@towel:/home/alertr/server# python3 manageUsers.py -a -u user_alert_dbus -p password_alert_dbus -t alert -i alertClientDbus
 
 Please make sure that the AlertR Server is not running while adding a user.
 Otherwise it can lead to an inconsistent state and a corrupted database.
@@ -166,6 +169,8 @@ Every AlertR installation has a template configuration file with detailed commen
 ```bash
 
 alertr@towel:~/alertClientDbus/config$ cp config.xml.template config.xml
+
+alertr@towel:~/alertClientDbus/config$ chmod 700 config.xml
 
 ```
 
@@ -258,19 +263,16 @@ The _update_ section is used to give the online repository for updates. In our t
 
 ```xml
 
-	<update>
+    <update>
 
-		<server
-			host="raw.githubusercontent.com"
-			port="443"
-			location="/sqall01/alertR/master/"
-			caFile="/etc/ssl/certs/DigiCert_High_Assurance_EV_Root_CA.pem" />
+        <server
+            url="https://raw.githubusercontent.com/sqall01/alertR/master/" />
 
-	</update>
+    </update>
 
 ```
 
-Section _server_ is used to configure the remote update repository. Normally, the default configuration can be used here (which is this repository). The _host_ attribute gives the remote server location of the repository. The _port_ attribute gives the port on which the repository is reachable (AlertR uses HTTPS for it). The _location_ attribute sets the location on the remote repository. The _caFile_ attribute gives the local location of the certificate that is used to verify the HTTPS connection. The default value is the location on Debain/Ubuntu distributions of the current certificate that is used by Github.
+Section _server_ is used to configure the remote update repository. Normally, the default configuration can be used here (which is this repository). The _url_ attribute gives the remote server location of the repository. Only the `https` protocol is allowed here if you want to change it.
 
 
 #### Alerts
