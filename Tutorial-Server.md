@@ -1,6 +1,6 @@
 # Tutorial - AlertR Server
 
-In this document a tutorial for the version 0.600 is given.
+In this document a tutorial for the version 0.600-1 is given.
 
 
 # Table of Contents
@@ -19,6 +19,9 @@ In this document a tutorial for the version 0.600 is given.
     * [Init.d](#tutorial_configuration_autostart_initd)
     * [Systemd](#tutorial_configuration_autostart_systemd)
 * [Troubleshooting](#tutorial_troubleshooting)
+* [Utils](#tutorial_utils)
+  * [Graph Export](#tutorial_utils_exportgraph)
+  * [Manage Users](#tutorial_utils_manageusers)
 
 
 # Tutorial
@@ -42,7 +45,7 @@ Type:
 server
 
 Version:
-0.600-0
+0.600-1
 
 Dependencies:
 1: bcrypt (pip packet: bcrypt) (lowest version: 3.1.4)
@@ -664,3 +667,33 @@ alertr@towel:~/server$ ./alertRserver.py
 ```
 
 If you still have problems and do not know how to solve them, you can ask on the community page on [reddit](https://www.reddit.com/r/AlertR/) or you can use the [Github Issues](https://github.com/sqall01/alertR/issues).
+
+
+## Utils
+<a name="tutorial_utils"/>
+
+The server has some additional programs to help manage your AlertR system.
+
+
+### Graph Export
+<a name="tutorial_utils_exportgraph"/>
+
+The server provides a utility script called `graphExport.py` which allows you to export your Alert, Alert Level, and Sensor setup as graph. This is useful if your setup is getting a complexity where it is beginning to get hard to oversee what Sensor triggers which action. The graph is exported as `.dot` file, however, if you do not want to install a dot-viewer you can also export the graph as `.png` file.
+
+The script allows you to export the whole setup (which can get rather confusing depending on the size and setting), or filtered version focusing on only a single Alert/Alert Level/Sensor (see the help output of the script for the corresponding parameters).
+
+An export filtered for an Alert Level might look like this:
+
+![Graph export filtered by Alert Level](pics/graph_alert_level.png)
+
+An export filtered for a Sensor might look like this:
+
+![Graph export filtered by Sensor](pics/graph_sensor.png)
+
+
+### Manage Users
+<a name="tutorial_utils_manageusers"/>
+
+The server provides a utility script called `manageUsers.py` to add, modify, or delete AlertR user accounts. It is currently the only way to manage your AlertR user accounts. This utility script allows you to perform the desired action directly by providing it with the data via arguments or in an interactive way where it asks you for the needed data. If you choose the interactive way, it tries to connect to the configured AlertR repository in order to gather information about the available AlertR instances to make the configuration easier. However, if you do not want to make this connection, you can disable it (see the help output of the script for the corresponding parameters).
+
+Note that adding a user with this utility script does not require the server to be stopped. However, deleting or modifying does or otherwise your database gets corrupted. Please keep this in mind if you use this script (and choose to ignore the warning message).
