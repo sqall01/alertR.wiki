@@ -1,4 +1,4 @@
-# Tutorial - AlertR Manger Client Database
+# Tutorial - AlertR Manager Client Database
 
 In this document a tutorial for the version 0.600 is given.
 
@@ -24,7 +24,7 @@ In this document a tutorial for the version 0.600 is given.
 # Tutorial
 <a name="tutorial"/>
 
-This tutorial describes the basic configuration of the AlertR Manger Client Database. It can be used as foundation to develop an own AlertR system setup. This tutorial assumes you have set up the AlertR Server according to the provided [Server Tutorial](Tutorial-Server).
+This tutorial describes the basic configuration of the AlertR Manager Client Database. It can be used as foundation to develop an own AlertR system setup. This tutorial assumes you have set up the AlertR Server according to the provided [Server Tutorial](Tutorial-Server).
 
 The client is described as the following by the installation:
 
@@ -33,7 +33,7 @@ The client is described as the following by the installation:
 sqall@towel:~$ python3 alertRinstaller.py -l
 
 [...]
-AlertR Manger Client Database
+AlertR Manager Client Database
 -----------------------------
 Instance:
 managerClientDatabase
@@ -58,7 +58,7 @@ This client stores the state of the alert system in a database for external usag
 ## Installation
 <a name="tutorial_installation"/>
 
-In order to install the AlertR Manger Client Database, we first have to fulfill all prerequisites. On a Debian/Ubuntu Linux you can install everything with the following commands:
+In order to install the AlertR Manager Client Database, we first have to fulfill all prerequisites. On a Debian/Ubuntu Linux you can install everything with the following commands:
 
 ```bash
 
@@ -70,7 +70,7 @@ root@towel:/home/sqall# pip3 install mysqlclient requests
 
 **IMPORTANT NOTE**: On newer Debian like machines the package `libmysqlclient-dev` is replaced with `default-libmysqlclient-dev`. If you cannot install the former one, just install the latter.
 
-It is always a good idea to have an own user for a daemon. Therefore, we create a user that runs the AlertR Manger Client Database called `alertr`:
+It is always a good idea to have an own user for a daemon. Therefore, we create a user that runs the AlertR Manager Client Database called `alertr`:
 
 ```bash
 
@@ -117,7 +117,7 @@ alertr@towel:~$ python3 alertRinstaller.py -i managerClientDatabase -t ./manager
 ## Setup
 <a name="tutorial_setup"/>
 
-The AlertR Manger Client Database uses a MySQL server to store its data. This data can be used by other applications, such as a website, to show the current state of the AlertR system. In order to get the AlertR client to work, we have to install and set up a MySQL server first. In this tutorial, we install the MySQL server on the same host as the AlertR client. With the following command we can install the database on a Debian-like system.
+The AlertR Manager Client Database uses a MySQL server to store its data. This data can be used by other applications, such as a website, to show the current state of the AlertR system. In order to get the AlertR client to work, we have to install and set up a MySQL server first. In this tutorial, we install the MySQL server on the same host as the AlertR client. With the following command we can install the database on a Debian-like system.
 
 ```bash
 
