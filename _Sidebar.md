@@ -28,6 +28,7 @@
 
 #### Developer Tutorials:
 * [Instrument Sensor Alerts](https://github.com/sqall01/alertR/wiki/Tutorial-Developer-InstrumentSensorAlerts)<br>
-* [Sensor Client Executer Output](https://github.com/sqall01/alertR/wiki/Tutorial-Developer-SensorClientExecuterOutput)<br>
-* [Sensor Client Executer Processable Output](https://github.com/sqall01/alertR/wiki/Tutorial-Developer-SensorClientExecuterProcessableOutput)<br>
-* [Sensor Client FIFO Write](https://github.com/sqall01/alertR/wiki/Tutorial-Developer-SensorClientFIFOWrite)<br>
+##### Sensor Client:
+* [Executer Output](https://github.com/sqall01/alertR/wiki/Tutorial-Developer-SensorClientExecuterOutput)<br>
+* [Executer Processable Output](https://github.com/sqall01/alertR/wiki/Tutorial-Developer-SensorClientExecuterProcessableOutput)<br>
+* [FIFO Write](https://github.com/sqall01/alertR/wiki/Tutorial-Developer-SensorClientFIFOWrite)<br>
