@@ -7,7 +7,7 @@
 [Update](https://github.com/sqall01/alertR/wiki/Update)<br>
 [Versioning](https://github.com/sqall01/alertR/wiki/Versioning)<br>
 #### [Tutorials](https://github.com/sqall01/alertR/wiki/Tutorials):
-##### [Server](https://github.com/sqall01/alertR/wiki/Tutorial-Server)<br>
+* [Server](https://github.com/sqall01/alertR/wiki/Tutorial-Server)<br>
 ##### Alert Client:
 * [Dbus](https://github.com/sqall01/alertR/wiki/Tutorial-AlertClientDbus)<br>
 * [Executer](https://github.com/sqall01/alertR/wiki/Tutorial-AlertClientExecuter)<br>
