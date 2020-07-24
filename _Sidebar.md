@@ -6,25 +6,28 @@
 [Protocol](https://github.com/sqall01/alertR/wiki/Protocol)<br>
 [Update](https://github.com/sqall01/alertR/wiki/Update)<br>
 [Versioning](https://github.com/sqall01/alertR/wiki/Versioning)<br>
-[Tutorials](https://github.com/sqall01/alertR/wiki/Tutorials):
-* [AlertClientDbus](https://github.com/sqall01/alertR/wiki/Tutorial-AlertClientDbus)<br>
-* [AlertClientExecuter](https://github.com/sqall01/alertR/wiki/Tutorial-AlertClientExecuter)<br>
-* [AlertClientPushNotification](https://github.com/sqall01/alertR/wiki/Tutorial-AlertClientPushNotification)<br>
-* [AlertClientRaspberryPi Siren](https://github.com/sqall01/alertR/wiki/Tutorial-AlertClientRaspberryPi-Siren)<br>
-* [ManagerClientConsole](https://github.com/sqall01/alertR/wiki/Tutorial-ManagerClientConsole)<br>
-* [ManagerClientDatabase](https://github.com/sqall01/alertR/wiki/Tutorial-ManagerClientDatabase)<br>
-* [ManagerClientKeypad](https://github.com/sqall01/alertR/wiki/Tutorial-ManagerClientKeypad)<br>
-* [SensorClientExecuter](https://github.com/sqall01/alertR/wiki/Tutorial-SensorClientExecuter)<br>
-* [SensorClientExecuter lm sensors](https://github.com/sqall01/alertR/wiki/Tutorial-SensorClientExecuter-lm-sensors)<br>
-* [SensorClientFIFO](https://github.com/sqall01/alertR/wiki/Tutorial-SensorClientFIFO)<br>
-* [SensorClientPing](https://github.com/sqall01/alertR/wiki/Tutorial-SensorClientPing)<br>
-* [SensorClientRaspberryPi DoorBellInterrupt](https://github.com/sqall01/alertR/wiki/Tutorial-SensorClientRaspberryPi-DoorBellInterrupt)<br>
-* [SensorClientRaspberryPi DS18B20](https://github.com/sqall01/alertR/wiki/Tutorial-SensorClientRaspberryPi-DS18B20)<br>
-* [SensorClientRaspberryPi Switch](https://github.com/sqall01/alertR/wiki/Tutorial-SensorClientRaspberryPi-Switch)<br>
-* [Server](https://github.com/sqall01/alertR/wiki/Tutorial-Server)<br>
+#### [Tutorials](https://github.com/sqall01/alertR/wiki/Tutorials):
+##### Alert Client:
+* [Dbus](https://github.com/sqall01/alertR/wiki/Tutorial-AlertClientDbus)<br>
+* [Executer](https://github.com/sqall01/alertR/wiki/Tutorial-AlertClientExecuter)<br>
+* [Push Notification](https://github.com/sqall01/alertR/wiki/Tutorial-AlertClientPushNotification)<br>
+* [RaspberryPi Siren](https://github.com/sqall01/alertR/wiki/Tutorial-AlertClientRaspberryPi-Siren)<br>
+##### Manager Client:
+* [Console](https://github.com/sqall01/alertR/wiki/Tutorial-ManagerClientConsole)<br>
+* [Database](https://github.com/sqall01/alertR/wiki/Tutorial-ManagerClientDatabase)<br>
+* [Keypad](https://github.com/sqall01/alertR/wiki/Tutorial-ManagerClientKeypad)<br>
+##### Sensor Client:
+* [Executer](https://github.com/sqall01/alertR/wiki/Tutorial-SensorClientExecuter)<br>
+* [Executer lm sensors](https://github.com/sqall01/alertR/wiki/Tutorial-SensorClientExecuter-lm-sensors)<br>
+* [FIFO](https://github.com/sqall01/alertR/wiki/Tutorial-SensorClientFIFO)<br>
+* [Ping](https://github.com/sqall01/alertR/wiki/Tutorial-SensorClientPing)<br>
+* [RaspberryPi Door Bell (Interrupt)](https://github.com/sqall01/alertR/wiki/Tutorial-SensorClientRaspberryPi-DoorBellInterrupt)<br>
+* [RaspberryPi DS18B20 (1-Wire)](https://github.com/sqall01/alertR/wiki/Tutorial-SensorClientRaspberryPi-DS18B20)<br>
+* [RaspberryPi Switch (Polling)](https://github.com/sqall01/alertR/wiki/Tutorial-SensorClientRaspberryPi-Switch)<br>
+##### [Server](https://github.com/sqall01/alertR/wiki/Tutorial-Server)<br>
 
 Developer Tutorials:
-* [InstrumentSensorAlerts](https://github.com/sqall01/alertR/wiki/Tutorial-Developer-InstrumentSensorAlerts)<br>
-* [SensorClientExecuterOutput](https://github.com/sqall01/alertR/wiki/Tutorial-Developer-SensorClientExecuterOutput)<br>
-* [SensorClientExecuterProcessableOutput](https://github.com/sqall01/alertR/wiki/Tutorial-Developer-SensorClientExecuterProcessableOutput)<br>
-* [SensorClientFIFOWrite](https://github.com/sqall01/alertR/wiki/Tutorial-Developer-SensorClientFIFOWrite)<br>
+* [Instrument Sensor Alerts](https://github.com/sqall01/alertR/wiki/Tutorial-Developer-InstrumentSensorAlerts)<br>
+* [Sensor Client Executer Output](https://github.com/sqall01/alertR/wiki/Tutorial-Developer-SensorClientExecuterOutput)<br>
+* [Sensor Client Executer Processable Output](https://github.com/sqall01/alertR/wiki/Tutorial-Developer-SensorClientExecuterProcessableOutput)<br>
+* [Sensor Client FIFO Write](https://github.com/sqall01/alertR/wiki/Tutorial-Developer-SensorClientFIFOWrite)<br>
