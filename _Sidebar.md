@@ -1,3 +1,5 @@
+## Content:
+
 [Home](https://github.com/sqall01/alertR/wiki)<br>
 [Database Layout](https://github.com/sqall01/alertR/wiki/Database-Layout)<br>
 [Infrastructure](https://github.com/sqall01/alertR/wiki/Infrastructure)<br>
@@ -8,7 +10,7 @@
 [Versioning](https://github.com/sqall01/alertR/wiki/Versioning)<br>
 
 ## [Tutorials](https://github.com/sqall01/alertR/wiki/Tutorials):
-* [Server](https://github.com/sqall01/alertR/wiki/Tutorial-Server)<br>
+
 ##### Alert Client:
 * [Dbus](https://github.com/sqall01/alertR/wiki/Tutorial-AlertClientDbus)<br>
 * [Executer](https://github.com/sqall01/alertR/wiki/Tutorial-AlertClientExecuter)<br>
@@ -28,6 +30,10 @@
 * [RaspberryPi Door Bell (Interrupt)](https://github.com/sqall01/alertR/wiki/Tutorial-SensorClientRaspberryPi-DoorBellInterrupt)<br>
 * [RaspberryPi DS18B20 (1-Wire)](https://github.com/sqall01/alertR/wiki/Tutorial-SensorClientRaspberryPi-DS18B20)<br>
 * [RaspberryPi Switch (Polling)](https://github.com/sqall01/alertR/wiki/Tutorial-SensorClientRaspberryPi-Switch)<br>
+
+##### Server:
+
+* [Server](https://github.com/sqall01/alertR/wiki/Tutorial-Server)<br>
 
 ### Developer Tutorials:
 * [Instrument Sensor Alerts](https://github.com/sqall01/alertR/wiki/Tutorial-Developer-InstrumentSensorAlerts)<br>
