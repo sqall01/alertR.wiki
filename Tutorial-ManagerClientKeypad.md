@@ -1,10 +1,11 @@
 # Tutorial - AlertR Manager Client Keypad
 
-In this document a tutorial for the version 0.600 is given.
+(For version 0.600)
 
+This tutorial describes the basic configuration of the AlertR Manager Client Keypad. It can be used as foundation to develop an own AlertR system setup. This tutorial assumes you have set up the AlertR Server according to the provided [Server Tutorial](Tutorial-Server).
 
 # Table of Contents
-[Tutorial](#tutorial)
+* [Description](#description)
 * [Installation](#tutorial_installation)
 * [Setup](#tutorial_setup)
 * [Configuration](#tutorial_configuration)
@@ -20,10 +21,8 @@ In this document a tutorial for the version 0.600 is given.
 * [Troubleshooting](#tutorial_troubleshooting)
 
 
-# Tutorial
-<a name="tutorial"/>
-
-This tutorial describes the basic configuration of the AlertR Manager Client Keypad. It can be used as foundation to develop an own AlertR system setup. This tutorial assumes you have set up the AlertR Server according to the provided [Server Tutorial](Tutorial-Server).
+## Description
+<a name="description"/>
 
 The client is described as the following by the installation:
 

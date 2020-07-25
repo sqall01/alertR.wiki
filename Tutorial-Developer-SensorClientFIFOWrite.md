@@ -4,15 +4,15 @@ This tutorial describes how to write your own scripts that writes into the FIFO 
 
 
 # Table of Contents
-[Tutorial](#tutorial)
+* [Description](#description)
 * [Configuration](#tutorial_configuration)
 * [Sensor Script](#tutorial_sensorscript)
 * [Further Information](#tutorial_furtherinformation)
 * [Troubleshooting](#tutorial_troubleshooting)
 
 
-# Tutorial
-<a name="tutorial"/>
+## Description
+<a name="description"/>
 
 The following gives you a short example on how to configure the AlertR Sensor Client FIFO and write a script that writes processable data for AlertR. The script is written in Python, but it can be any programming language you like. I just find Python most convenient to show what has to be done.
 

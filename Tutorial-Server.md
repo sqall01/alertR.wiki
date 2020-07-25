@@ -1,10 +1,11 @@
 # Tutorial - AlertR Server
 
-In this document a tutorial for the version 0.600-1 is given.
+(For version 0.600-1)
 
+This tutorial describes the basic configuration of the AlertR server. It can be used as foundation to develop an own AlertR system setup. If you are not familiar yet with the basic AlertR terminology and how the infrastructure looks like, please read the article [Infrastructure](Infrastructure) first.
 
 # Table of Contents
-[Tutorial](#tutorial)
+* [Description](#description)
 * [Installation](#tutorial_installation)
 * [Configuration](#tutorial_configuration)
   * [Certificate](#tutorial_configuration_cert)
@@ -24,10 +25,8 @@ In this document a tutorial for the version 0.600-1 is given.
   * [Manage Users](#tutorial_utils_manageusers)
 
 
-# Tutorial
-<a name="tutorial"/>
-
-This tutorial describes the basic configuration of the AlertR server. It can be used as foundation to develop an own AlertR system setup. If you are not familiar yet with the basic AlertR terminology and how the infrastructure looks like, please read the article [Infrastructure](Infrastructure) first.
+## Description
+<a name="description"/>
 
 The server is described as the following by the installation:
 

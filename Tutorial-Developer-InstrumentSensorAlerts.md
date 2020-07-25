@@ -4,7 +4,7 @@ This tutorial describes how you can instrument a sensor alert event in the Alert
 
 
 # Table of Contents
-[Tutorial](#tutorial)
+* [Description](#description)
 * [Overview](#tutorial_overview)
 * [Configuration](#tutorial_configuration)
   * [AlertR Server](#tutorial_configuration_server)
@@ -16,8 +16,8 @@ This tutorial describes how you can instrument a sensor alert event in the Alert
 * [Troubleshooting](#tutorial_troubleshooting)
 
 
-# Tutorial
-<a name="tutorial"/>
+## Description
+<a name="description"/>
 
 The following gives you an example on how to instrument sensor alert events and process them externally with a script you wrote. This allows you to extend your alarm system to your needs in a flexible manner. The example shown in this tutorial is a simpler version of an instrumentation I deployed in my own network.
 
