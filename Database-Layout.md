@@ -431,8 +431,7 @@ table **alertLevels**
 * alertLevel (primary key)
 * name
 * triggerAlways (sets if this alert level always triggers a sensor alert) (0 = no, 1 = yes)
-* smtpActivated (sets if an eMail notification should be sent) (0 = no, 1 = yes)
-* toAddr (the address to which the eMail notification is sent to)
+* rulesActivated (0 = no, 1 = yes)
 
 
 <a name="database_layout_db_manager_events"/>
