@@ -36,6 +36,10 @@ In this document the protocol schematics for version 0.700 are shown.
   * [Sensor Alert Triggered](#protocol_schematics_alert_sensoralert)
   * [Sensor Alerts Deactivated](#protocol_schematics_alert_sensoralertsoff)
 
+[Protocol Schematics: AlertR Server Alert Level Instrumentation](#protocol_schematics_server_alert_level_instrumentation)
+* [Script Argument](#protocol_schematics_server_alert_level_instrumentation_arg)
+* [Script Return Values](#protocol_schematics_server_alert_level_instrumentation_return)
+
 [Protocol Schematics: AlertR Sensor Client FIFO](#protocol_schematics_fifo_sensor)
 * [Sensor Alert Triggered](#protocol_schematics_fifo_sensor_sensoralert)
 * [State Change Of Sensor](#protocol_schematics_fifo_sensor_statechange)
@@ -1614,6 +1618,166 @@ c->s:   json(
                 )
             )
         )
+```
+
+
+<a name="protocol_schematics_server_alert_level_instrumentation"/>
+
+# Protocol Schematics: AlertR Server Alert Level Instrumentation
+
+The following describes the protocol that is used to communicate with the instrumentation scripts executed
+by the AlertR server when Alert Level instrumentation is activated.
+
+
+<a name="protocol_schematics_server_alert_level_instrumentation_arg"/>
+
+### Script Argument
+
+When the AlertR Server executes an Alert Level instrumentation script, it passes the Sensor Alert object as argument
+in JSON format. The following shows the layout of this argument:
+
+```
+{
+    "sensorId": <int>,
+
+    "sensorAlertId": <int>,
+
+    "nodeId": <int>,
+
+    "description": <string>,
+
+    # Flag indicates if this sensor alert also holds
+    # the data the sensor has. For example, the data send
+    # with this alarm message could be the data that triggered
+    # the alarm, but not necessarily the data the sensor
+    # currently holds. Therefore, this flag indicates
+    # if the data contained by this message is also the
+    # current data of the sensor and can be used
+    # to update the data the sensor has.
+    "hasLatestData": <bool>,
+
+    # Flag indicates if this sensor alert also changes
+    # the state the sensor has. For example, a timeout sensor
+    # could watch multiple hosts and has the state "triggered"
+    # when at least one host has timed out. When one host
+    # connects back and still at least one host is timed out,
+    # the sensor can issue a sensor alert for the "normal"
+    # state of the host that connected back, but the sensor
+    # can still has the state "triggered".
+    "changeState": <bool>,
+
+    # Sets if optional data is set in Sensor Alert.
+    "hasOptionalData": <bool>,
+
+    # A dictionary that is only set if hasOptionalData is set.
+    "optionalData": {...}
+    
+    # UTC timestamp when Sensor Alert was received.
+    "timeReceived": <int>,
+
+    # List of Alert Levels the Sensor Alert belongs to.
+    "alertLevels": [<int>, <int>, ...],
+
+    # List of Alert Levels the Sensor Alert triggers (satisfy trigger condition).
+    "triggeredAlertLevels": [<int>, <int>, ...],
+
+    # Delay this Sensor Alert has to wait.
+    "alertDelay": <int>,
+
+    # 0 = normal, 1 = triggered
+    "state": <int>,
+
+    # Gives the type of the carried data (0 = none, 1 = int, 2 = float).
+    "dataType": <int>,
+
+    # Only set if dataType is not 0.
+    "data": <None/int/float>,
+}
+```
+
+
+<a name="protocol_schematics_server_alert_level_instrumentation_return"/>
+
+### Script Return Values
+
+When the instrumentation script finishes execution, it has to output the results. The results are again the
+Sensor Alert object in JSON format. However, the instrumentation script has two options:
+
+1. If the Sensor Alert should no longer be processed (meaning it will be suppressed) the following output should be created:
+
+```
+{}
+```
+
+2. If the Sensor Alert was processed and necessary changes were performed, the following layout is expected.
+__IMPORTANT:__ Note that some fields are immutable and cannot be changed by the instrumentation.
+
+```
+{
+    # IMMUTABLE
+    "sensorId": <int>,
+
+    # IMMUTABLE
+    "sensorAlertId": <int>,
+
+    # IMMUTABLE
+    "nodeId": <int>,
+
+    # IMMUTABLE
+    "description": <string>,
+
+    # Flag indicates if this sensor alert also holds
+    # the data the sensor has. For example, the data send
+    # with this alarm message could be the data that triggered
+    # the alarm, but not necessarily the data the sensor
+    # currently holds. Therefore, this flag indicates
+    # if the data contained by this message is also the
+    # current data of the sensor and can be used
+    # to update the data the sensor has.
+    "hasLatestData": <bool>,
+
+    # Flag indicates if this sensor alert also changes
+    # the state the sensor has. For example, a timeout sensor
+    # could watch multiple hosts and has the state "triggered"
+    # when at least one host has timed out. When one host
+    # connects back and still at least one host is timed out,
+    # the sensor can issue a sensor alert for the "normal"
+    # state of the host that connected back, but the sensor
+    # can still has the state "triggered".
+    "changeState": <bool>,
+
+    # Sets if optional data is set in Sensor Alert.
+    "hasOptionalData": <bool>,
+
+    # A dictionary that is only set if hasOptionalData is set.
+    "optionalData": {...}
+    
+    # IMMUTABLE
+    # UTC timestamp when Sensor Alert was received.
+    "timeReceived": <int>,
+
+    # IMMUTABLE
+    # List of Alert Levels the Sensor Alert belongs to.
+    "alertLevels": [<int>, <int>, ...],
+
+    # IMMUTABLE
+    # List of Alert Levels the Sensor Alert triggers (satisfy trigger condition).
+    "triggeredAlertLevels": [<int>, <int>, ...],
+
+    # IMMUTABLE
+    # Delay this Sensor Alert has to wait.
+    "alertDelay": <int>,
+
+    # 0 = normal, 1 = triggered
+    "state": <int>,
+
+    # IMMUTABLE
+    # Gives the type of the carried data (0 = none, 1 = int, 2 = float).
+    "dataType": <int>,
+
+    # Only set if dataType is not 0.
+    "data": <None/int/float>,
+}
 ```
 
 
