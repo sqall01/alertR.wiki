@@ -74,13 +74,17 @@ The RTS/CTS messages are inspired from the WiFi standards. The used connection b
 The error response of a client or server.
 
 ```python
-c->s/s->c:  json(
-                dict(
-                    clientTime/serverTime = <unixtimestamp of client/server utc>
-                    message = <type of message this one respond to>
-                    error = "error description message"
-                )
-            )
+c->s/s->c:
+{
+    # unixtimestamp of client/server utc
+    "clientTime"/"serverTime": <int>,
+
+    # type of message this one respond to
+    "message": <string>,
+
+    # error description message
+    "error": <string>,
+}
 ```
 
 
@@ -91,40 +95,53 @@ c->s/s->c:  json(
 A client initializes communication to the server (all clients).
 
 ```python
-# first version verification and authentication
-c->s:   json(
-            dict(
-                clientTime = <unixtimestamp of client utc>
+# First part: version verification and authentication
+c->s:
+{
+    # unixtimestamp of client utc
+    "clientTime": <int>,
 
-                # Size refers to the next message send by the initator
-                # to the receiver (in this case the registration
-                # "c->s" message).
-                size = <size of message in Bytes>
+    # Size refers to the next message send by the initator
+    # to the receiver (in this case the registration
+    # "c->s" message).
+    "size": <int>,
 
-                message = "initialization"
-                payload = dict(
-                    type = "request"
-                    version = x.y
-                    rev = z
-                    username = username
-                    password = password
-                )
-            )
-        )
-s->c:   json(
-            dict(
-                serverTime = <unixtimestamp of server utc>
-                message = "initialization"
-                payload = dict(
-                    type = "response"
-                    result = "ok"
-                    version = x.y
-                    rev = z
-                )
-            )
-        )
+    "message": "initialization",
 
-# second registration
+    "payload": {
+        "type": "request",
+
+        # x.y for example 0.700
+        "version": <float>,
+
+        "rev": <int>
+
+        "username": <string>,
+
+        "password": <string>,
+    }
+}
+
+s->c:
+{
+    # unixtimestamp of server utc
+    "serverTime": <int>,
+
+    "message": "initialization",
+
+    "payload": {
+        "type": "response",
+
+        "result": "ok",
+
+        # x.y for example 0.700
+        "version": <float>,
+
+        "rev": <int>
+    }
+}
+
+# Second part: registration
 # for the details of the registration part of the communication look in the section of each client
 ```
 
@@ -136,50 +153,64 @@ s->c:   json(
 A client Ping request that is sent to the server.
 
 ```python
-c->s:   json(
-            dict(
-                clientTime = <unixtimestamp of client utc>
+c->s:
+{
+    # unixtimestamp of client utc
+    "clientTime": <int>,
 
-                # Size refers to the next message send by the initator
-                # to the receiver (in this case the next "c->s" message).
-                size = <size of message in Bytes>
+    # Size refers to the next message send by the initator
+    # to the receiver (in this case the next "c->s" message).
+    "size": <int>,
 
-                message = "ping"
-                payload = dict(
-                    type = "rts"
-                    id = <uniqueId>
-                )
-            )
-        )
-s->c:   json(
-            dict(
-                serverTime = <unixtimestamp of server utc>
-                message = "ping"
-                payload = dict(
-                    type = "cts"
-                    id = <uniqueId from the rts message>
-                )
-            )
-        )
-c->s:   json(
-            dict(
-                clientTime = <unixtimestamp of client utc>
-                message = "ping"
-                payload = dict(
-                    type = "request"
-                )
-            )
-        )
-s->c:   json(
-            dict(
-                serverTime = <unixtimestamp of server utc>
-                message = "ping"
-                payload = dict(
-                    type = "response"
-                    result = "ok"
-                )
-            )
-        )
+    "message": "ping",
+
+    "payload": {
+        "type": "rts"
+
+        # Unique ID
+        "id": <int>
+    }
+}
+
+s->c:
+{
+    # unixtimestamp of server utc
+    "serverTime": <int>,
+
+    "message": "ping",
+
+    "payload": {
+        "type": "cts"
+
+        # Unique ID from the rts message.
+        "id": <int>
+    }
+}
+
+c->s:
+{
+    # unixtimestamp of client utc
+    "clientTime": <int>,
+
+    "message": "ping",
+
+    "payload": {
+        "type": "request",
+    }
+}
+
+s->c:
+{
+    # unixtimestamp of server utc
+    "serverTime": <int>,
+
+    "message": "ping",
+
+    "payload": {
+        "type": "response"
+        "result": "ok"
+    }
+}
 ```
 
 
@@ -195,79 +226,91 @@ s->c:   json(
 The client initializes the communication to the server.
 
 ```python
-# first version verification and authentication
-# for the details of the version verification and authentication part of the communication look in the "all clients" section
+# First part: version verification and authentication
+# For the details of the version verification and authentication part of the communication look in the "all clients" section.
 
-# second registration
-c->s:   json(
-            dict(
-                clientTime = <unixtimestamp of client utc>
-                message = "initialization"
-                payload = dict(
-                    type = "request"
-                    hostname = hostname
-                    nodeType = "sensor"
-                    instance = <instance name, i.e. sensorClientPing>
+# Second part: registration
+c->s:
+{
+    # unixtimestamp of client utc
+    "clientTime": <int>,
 
-                    # Flag indicates if this client has constantly a connection
-                    # to the server or is allowed to go offline
-                    # (NOTE: sensor clients are always considered "persistent")
-                    persistent = (0 or 1)
+    "message": "initialization",
 
-                    sensors = list(
-                        dict(
-                            clientSensorId = clientSensorId
-                            alertDelay = alertDelay
-                            alertLevels = list(
-                                alertLevel1,
-                                alertLevel2,
-                                [...]
-                            )
-                            description = description
+    "payload": {
+        "type": "request",
 
-                            # 0 => normal
-                            # 1 => triggered
-                            state = state (0 or 1)
+        "hostname": <string>,
+        "nodeType": "sensor",
 
-                            # Gives the type of the carried data.
-                            # If type is "none", data field is not set.
-                            dataType = (0 = none, 1 = int, 2 = float)
-                            data = <int/float> (not processed if type "none")
-                        ),
-                        dict(
-                            clientSensorId = clientSensorId
-                            alertDelay = alertDelay
-                            alertLevels = list(
-                                alertLevel1,
-                                alertLevel2,
-                                [...]
-                            )
-                            description = description
+        # Instance name, e.g., sensorClientPing>
+        "instance": <string>,
 
-                            # 0 => normal
-                            # 1 => triggered
-                            state = state (0 or 1)
+        # Flag indicates if this client has constantly a connection
+        # to the server or is allowed to go offline
+        # (NOTE: sensor clients are always considered "persistent")
+        # 0 => False
+        # 1 => True
+        "persistent": <int>,
 
-                            # Gives the type of the carried data.
-                            # If type is "none", data field is not set.
-                            dataType = (0 = none, 1 = int, 2 = float)
-                            data = <int/float> (not processed if type "none")
-                        ),
-                        [...]
-                    )
-                )
-            )
-        )
-s->c:   json(
-            dict(
-                serverTime = <unixtimestamp of server utc>
-                message = "initialization"
-                payload = dict(
-                    type = "response"
-                    result = "ok"
-                )
-            )
-        )
+        "sensors": [
+            {
+                "clientSensorId": <string>,
+                "alertDelay": <int>,
+
+                # List of Alert Levels the Sensor belongs to.
+                "alertLevels": [<int>, <int>, ...]
+
+                "description": <string>,
+
+                # 0 => normal
+                # 1 => triggered
+                "state": <int>,
+
+                # Gives the type of the carried data (0 = none, 1 = int, 2 = float).
+                "dataType": <int>,
+
+                # Only set if dataType is not 0.
+                "data": <None/int/float>,
+            },
+
+            {
+                "clientSensorId": <string>,
+                "alertDelay": <int>,
+
+                # List of Alert Levels the Sensor belongs to.
+                "alertLevels": [<int>, <int>, ...]
+
+                "description": <string>,
+
+                # 0 => normal
+                # 1 => triggered
+                "state": <int>,
+
+                # Gives the type of the carried data (0 = none, 1 = int, 2 = float).
+                "dataType": <int>,
+
+                # Only set if dataType is not 0.
+                "data": <None/int/float>,
+            },
+
+            # [...]
+        ]
+    }
+}
+
+s->c:
+{
+    # unixtimestamp of server utc
+    "serverTime": <int>,
+
+    "message": "initialization",
+
+    "payload": {
+        "type": "response"
+        "result": "ok"
+    }
+}
 ```
 
 
@@ -278,77 +321,96 @@ s->c:   json(
 The client sends a complete sensor status update.
 
 ```python
-c->s:   json(
-            dict(
-                clientTime = <unixtimestamp of client utc>
+c->s:
+{
+    # unixtimestamp of client utc
+    "clientTime": <int>,
 
-                # Size refers to the next message send by the initator
-                # to the receiver (in this case the next "c->s" message).
-                size = <size of message in Bytes>
+    # Size refers to the next message send by the initator
+    # to the receiver (in this case the next "c->s" message).
+    "size": <int>,
 
-                message = "status"
-                payload = dict(
-                    type = "rts"
-                    id = <uniqueId>
-                )
-            )
-        )
-s->c:   json(
-            dict(
-                serverTime = <unixtimestamp of server utc>
-                message = "status"
-                payload = dict(
-                    type = "cts"
-                    id = <uniqueId from the rts message>
-                )
-            )
-        )
-c->s:   json(
-            dict(
-                clientTime = <unixtimestamp of client utc>
-                message = "status"
-                payload = dict(
-                    type = "request"
-                    sensors = list(
-                        dict(
-                            clientSensorId = clientSensorId
+    "message": "status",
 
-                            # 0 => normal
-                            # 1 => triggered
-                            state = state (0 or 1)
+    "payload": {
+        "type": "rts"
 
-                            # Gives the type of the carried data.
-                            # If type is "none", data field is not set.
-                            dataType = (0 = none, 1 = int, 2 = float)
-                            data = <int/float> (not processed if type "none")
-                        ),
-                        dict(
-                            clientSensorId = clientSensorId
+        # Unique ID
+        "id": <int>
+    }
+}
 
-                            # 0 => normal
-                            # 1 => triggered
-                            state = state (0 or 1)
+s->c:
+{
+    # unixtimestamp of server utc
+    "serverTime": <int>,
 
-                            # Gives the type of the carried data.
-                            # If type is "none", data field is not set.
-                            dataType = (0 = none, 1 = int, 2 = float)
-                            data = <int/float> (not processed if type "none")
-                        ),
-                        [...]
-                    )
-                )
-            )
-        )
-s->c:   json(
-            dict(
-                serverTime = <unixtimestamp of server utc>
-                message = "status"
-                payload = dict(
-                    type = "response"
-                    result = "ok"
-                )
-            )
-        )
+    "message": "status",
+
+    "payload": {
+        "type": "cts"
+
+        # Unique ID from the rts message.
+        "id": <int>
+    }
+}
+
+c->s:
+{
+    # unixtimestamp of client utc
+    "clientTime": <int>,
+
+    "message": "status",
+
+    "payload": {
+        "type": "request",
+
+        "sensors": [
+            {
+                "clientSensorId": <string>,
+
+                # 0 => normal
+                # 1 => triggered
+                "state": <int>,
+
+                # Gives the type of the carried data (0 = none, 1 = int, 2 = float).
+                "dataType": <int>,
+
+                # Only set if dataType is not 0.
+                "data": <None/int/float>,
+            },
+
+            {
+                "clientSensorId": <string>,
+
+                # 0 => normal
+                # 1 => triggered
+                "state": <int>,
+
+                # Gives the type of the carried data (0 = none, 1 = int, 2 = float).
+                "dataType": <int>,
+
+                # Only set if dataType is not 0.
+                "data": <None/int/float>,
+            },
+
+            # [...]
+        ]
+    }
+}
+
+s->c:
+{
+    # unixtimestamp of server utc
+    "serverTime": <int>,
+
+    "message": "status",
+
+    "payload": {
+        "type": "response"
+        "result": "ok"
+    }
+}
 ```
 
 
@@ -359,92 +421,101 @@ s->c:   json(
 The client sends the notification to the server that a sensor alert has been triggered.
 
 ```python
-c->s:   json(
-            dict(
-                clientTime = <unixtimestamp of client utc>
+c->s:
+{
+    # unixtimestamp of client utc
+    "clientTime": <int>,
 
-                # Size refers to the next message send by the initator
-                # to the receiver (in this case the next "c->s" message).
-                size = <size of message in Bytes>
+    # Size refers to the next message send by the initator
+    # to the receiver (in this case the next "c->s" message).
+    "size": <int>,
 
-                message = "sensoralert"
-                payload = dict(
-                    type = "rts"
-                    id = <uniqueId>
-                )
-            )
-        )
-s->c:   json(
-            dict(
-                serverTime = <unixtimestamp of server utc>
-                message = "sensoralert"
-                payload = dict(
-                    type = "cts"
-                    id = <uniqueId from the rts message>
-                )
-            )
-        )
-c->s:   json(
-            dict(
-                clientTime = <unixtimestamp of client utc>
-                message = "sensoralert"
-                payload = dict(
-                    type = "request"
-                    clientSensorId = clientSensorId
+    "message": "sensoralert",
 
-                    # 0 => normal
-                    # 1 => triggered
-                    state = state (0 or 1)
+    "payload": {
+        "type": "rts"
 
-                    hasOptionalData = (true or false)
+        # Unique ID
+        "id": <int>
+    }
+}
 
-                    # Only sent/processed when hasOptionalData = true.
-                    # Contains additional to sensor specific data.
-                    optionalData = dict(
-                        # Optional: message that for example can be displayed
-                        # by notification alert clients.
-                        message = "message string"
+s->c:
+{
+    # unixtimestamp of server utc
+    "serverTime": <int>,
 
-                        [...] 
-                    )
+    "message": "sensoralert",
 
-                    # Gives the type of the carried data.
-                    # If type is "none", data field is not set.
-                    dataType = (0 = none, 1 = int, 2 = float)
-                    data = <int/float> (not processed if type "none")
+    "payload": {
+        "type": "cts"
 
-                    # Flag indicates if this sensor alert also holds
-                    # the data the sensor has. For example, the data send
-                    # with this alarm message could be the data that triggered
-                    # the alarm, but not necessarily the data the sensor
-                    # currently holds. Therefore, this flag indicates
-                    # if the data contained by this message is also the
-                    # current data of the sensor and can be used for example
-                    # to update the data the sensor has.
-                    hasLatestData = (true or false)
+        # Unique ID from the rts message.
+        "id": <int>
+    }
+}
 
-                    # Flag indicates if this sensor alert also changes
-                    # the state the sensor has. For example, a timeout sensor
-                    # could watch multiple hosts and has the state "triggered"
-                    # when at least one host has timed out. When one host
-                    # connects back and still at least one host is timed out,
-                    # the sensor can issue a sensor alert for the "normal"
-                    # state of the host that connected back, but the sensor
-                    # can still has the state "triggered".
-                    changeState = (true or false)
-                )
-            )
-        )
-s->c:   json(
-            dict(
-                serverTime = <unixtimestamp of server utc>
-                message = "sensoralert"
-                payload = dict(
-                    type = "response"
-                    result = "ok"
-                )
-            )
-        )
+c->s:
+{
+    # unixtimestamp of client utc
+    "clientTime": <int>,
+
+    "message": "sensoralert",
+
+    "payload": {
+        "type": "request",
+
+        "clientSensorId": <int>,
+
+        # 0 = normal, 1 = triggered
+        "state": <int>,
+
+        # Sets if optional data is set in Sensor Alert.
+        "hasOptionalData": <bool>,
+
+        # A dictionary that is only set if hasOptionalData is set.
+        "optionalData": {...}
+
+        # Gives the type of the carried data (0 = none, 1 = int, 2 = float).
+        "dataType": <int>,
+
+        # Only set if dataType is not 0.
+        "data": <None/int/float>,
+
+        # Flag indicates if this sensor alert also holds
+        # the data the sensor has. For example, the data send
+        # with this alarm message could be the data that triggered
+        # the alarm, but not necessarily the data the sensor
+        # currently holds. Therefore, this flag indicates
+        # if the data contained by this message is also the
+        # current data of the sensor and can be used
+        # to update the data the sensor has.
+        "hasLatestData": <bool>,
+
+        # Flag indicates if this sensor alert also changes
+        # the state the sensor has. For example, a timeout sensor
+        # could watch multiple hosts and has the state "triggered"
+        # when at least one host has timed out. When one host
+        # connects back and still at least one host is timed out,
+        # the sensor can issue a sensor alert for the "normal"
+        # state of the host that connected back, but the sensor
+        # can still has the state "triggered".
+        "changeState": <bool>,
+    }
+}
+
+s->c:
+{
+    # unixtimestamp of server utc
+    "serverTime": <int>,
+
+    "message": "sensoralert",
+
+    "payload": {
+        "type": "response"
+        "result": "ok"
+    }
+}
 ```
 
 
@@ -463,15 +534,16 @@ This optional data is sent when the executer sensor does not parse the output of
 
 ```python
 
-[...]
+# [...]
 
 # Only sent/processed when hasOptionalData = true.
 # Contains additional to sensor specific data.
-optionalData = dict(
-    exitCode = "exit code of command process as integer"
-)
+"optionalData": {
+    # Exit code of command process as integer.
+    "exitCode": <int>
+}
 
-[...]
+# [...]
 
 ```
 
@@ -493,22 +565,36 @@ This optional data is sent when a reminder triggers an alarm.
 
 ```python
 
-[...]
+# [...]
 
 # Only sent/processed when hasOptionalData = true.
 # Contains additional to sensor specific data.
-optionalData = dict(
-    message = "message string"
-    calendar = "name of the calendar as string"
-    type = reminder
-    title = "title of the event as string"
-    description = "description of the event as string"
-    location = "location of the event as string"
-    trigger = "unix timestamp (UTC) when reminder of calendar event triggered"
-    start = "unix timestamp (UTC) when calendar event starts"
-)
+"optionalData": {
+    # message string
+    "message": <string>,
 
-[...]
+    # name of the calendar as string
+    "calendar": <string>,
+
+    "type": "reminder",
+
+    # title of the event as string
+    "title": <string>,
+
+    # description of the event as string
+    "description": <string>,
+
+    # location of the event as string
+    "location": <string>,
+
+    # unix timestamp (UTC) when reminder of calendar event triggered
+    "trigger": <int>,
+
+    # unix timestamp (UTC) when calendar event starts
+    "start": <int>,
+}
+
+# [...]
 
 ```
 
@@ -516,17 +602,21 @@ This optional data is sent when fetching the calendar fails multiple times.
 
 ```python
 
-[...]
+# [...]
 
 # Only sent/processed when hasOptionalData = true.
 # Contains additional to sensor specific data.
-optionalData = dict(
-    message = "message string"
-    calendar = "name of the calendar as string"
-    type = timeout
-)
+"optionalData": {
+    # message string
+    "message": <string>,
 
-[...]
+    # name of the calendar as string
+    "calendar": <string>, 
+
+    "type": "timeout",
+}
+
+# [...]
 
 ```
 
@@ -539,17 +629,23 @@ This optional data is sent when the ping sensor triggers an alarm.
 
 ```python
 
-[...]
+# [...]
 
 # Only sent/processed when hasOptionalData = true.
 # Contains additional to sensor specific data.
-optionalData = dict(
-    host = "address of host pinged as string"
-    reason = processtimeout/reachable/notreachable
-    exitCode = "exit code of ping process as integer"
-)
+"optionalData": {
 
-[...]
+    # address of host pinged as string
+    "host": <string>,
+
+    # processtimeout/reachable/notreachable
+    "reason": <string>, 
+
+    # exit code of ping process as integer
+    "exitCode": <int>,
+}
+
+# [...]
 
 ```
 
@@ -562,15 +658,17 @@ This optional data is sent when an alarm for a DS18b20 sensor occurs.
 
 ```python
 
-[...]
+# [...]
 
 # Only sent/processed when hasOptionalData = true.
 # Contains additional to sensor specific data.
-optionalData = dict(
-    sensorName = "name of DS18b20 sensor as string"
-)
+"optionalData": {
 
-[...]
+    # name of DS18b20 sensor as string
+    "sensorName": <string>,
+}
+
+# [...]
 
 ```
 
@@ -583,19 +681,28 @@ This optional data is sent when an alarm is generated by a temperature or humidi
 
 ```python
 
-[...]
+# [...]
 
 # Only sent/processed when hasOptionalData = true.
 # Contains additional to sensor specific data.
-optionalData = dict(
-    country = "country as string"
-    city = "city as string"
-    lon = "longitude of the city"
-    lat = "latitude of the city"
-    type = temperature/humidity
-)
+"optionalData": {
+    # country as string
+    "country": <string>,
 
-[...]
+    # city as string
+    "city": <string>,
+
+    # longitude of the city
+    "lon": <float>,
+
+    # latitude of the city
+    "lat": <float>,
+
+    # temperature/humidity
+    "type": <string>,
+}
+
+# [...]
 
 ```
 
@@ -603,21 +710,33 @@ This optional data is sent when an alarm is generated by a temperature forecast 
 
 ```python
 
-[...]
+# [...]
 
 # Only sent/processed when hasOptionalData = true.
 # Contains additional to sensor specific data.
-optionalData = dict(
-    country = "country as string"
-    city = "city as string"
-    lon = "longitude of the city"
-    lat = "latitude of the city"
-    type = forecasttemp
-    kind = LOW/HIGH
-    day = "day of forecast as integer"
-)
+"optionalData": {
+    # country as string
+    "country": <string>,
 
-[...]
+    # city as string
+    "city": <string>,
+
+    # longitude of the city
+    "lon": <float>,
+
+    # latitude of the city
+    "lat": <float>,
+
+    "type": "forecasttemp",
+
+    # LOW/HIGH
+    "kind": <string>,
+
+    # day of forecast as integer
+    "day": <int>,
+}
+
+# [...]
 
 ```
 
@@ -625,20 +744,30 @@ This optional data is sent when an alarm is generated by a rain forecast sensor.
 
 ```python
 
-[...]
+# [...]
 
 # Only sent/processed when hasOptionalData = true.
 # Contains additional to sensor specific data.
-optionalData = dict(
-    country = "country as string"
-    city = "city as string"
-    lon = "longitude of the city"
-    lat = "latitude of the city"
-    type = forecastrain
-    day = "day of forecast as integer"
-)
+"optionalData": {
+    # country as string
+    "country": <string>,
 
-[...]
+    # city as string
+    "city": <string>,
+
+    # longitude of the city
+    "lon": <float>,
+
+    # latitude of the city
+    "lat": <float>,
+
+    "type": "forecastrain",
+
+    # day of forecast as integer
+    "day": <int>,
+}
+
+# [...]
 
 ```
 
@@ -651,19 +780,28 @@ This optional data is sent when a node timed out.
 
 ```python
 
-[...]
+# [...]
 
 # Only sent/processed when hasOptionalData = true.
 # Contains additional to sensor specific data.
-optionalData = dict(
-    message = "message string"
-    hostname = "hostname of node as string"
-    username = "username of node as string"
-    instance = "instance of node as string"
-    nodeType = "type of node as string"
-)
+"optionalData": {
+    # message string
+    "message": <string>,
 
-[...]
+    # hostname of node as string
+    "hostname": <string>,
+
+    # username of node as string
+    "username": <string>,
+
+    # instance of node as string
+    "instance": <string>,
+
+    # type of node as string
+    "nodeType": <string>,
+}
+
+# [...]
 
 ```
 
@@ -671,19 +809,28 @@ This optional data is sent when a node has reconnected.
 
 ```python
 
-[...]
+# [...]
 
 # Only sent/processed when hasOptionalData = true.
 # Contains additional to sensor specific data.
-optionalData = dict(
-    message = "message string"
-    hostname = "hostname of node as string"
-    username = "username of node as string"
-    instance = "instance of node as string"
-    nodeType = "type of node as string"
-)
+"optionalData": {
+    # message string
+    "message": <string>,
 
-[...]
+    # hostname of node as string
+    "hostname": <string>,
+
+    # username of node as string
+    "username": <string>,
+
+    # instance of node as string
+    "instance": <string>,
+
+    # type of node as string
+    "nodeType": <string>,
+}
+
+# [...]
 
 ```
 
@@ -691,30 +838,48 @@ This optional data is sent when at least one node is still timed out after a lon
 
 ```python
 
-[...]
+# [...]
 
 # Only sent/processed when hasOptionalData = true.
 # Contains additional to sensor specific data.
-optionalData = dict(
-    message = "message string"
-    nodes = list(
-        dict(
-            hostname = "hostname of node as string"
-            username = "username of node as string"
-            instance = "instance of node as string"
-            nodeType = "type of node as string"
-        ),
-        dict(
-            hostname = "hostname of node as string"
-            username = "username of node as string"
-            instance = "instance of node as string"
-            nodeType = "type of node as string"
-        ),
-        [...]
-    )
-)
+"optionalData": {
+    # message string
+    "message": <string>,
 
-[...]
+    "nodes": [
+        {
+            # hostname of node as string
+            "hostname": <string>,
+
+            # username of node as string
+            "username": <string>,
+
+            # instance of node as string
+            "instance": <string>,
+
+            # type of node as string
+            "nodeType": <string>,
+        },
+
+        {
+            # hostname of node as string
+            "hostname": <string>,
+
+            # username of node as string
+            "username": <string>,
+
+            # instance of node as string
+            "instance": <string>,
+
+            # type of node as string
+            "nodeType": <string>,
+        },
+
+        # [...]
+    ],
+}
+
+# [...]
 
 ```
 
@@ -727,20 +892,31 @@ This optional data is sent when a sensor timed out.
 
 ```python
 
-[...]
+# [...]
 
 # Only sent/processed when hasOptionalData = true.
 # Contains additional to sensor specific data.
-optionalData = dict(
-    message = "message string"
-    description = "description of the sensor as string"
-    hostname = "hostname of node as string"
-    username = "username of node as string"
-    instance = "instance of node as string"
-    nodeType = "type of node as string"
-)
+"optionalData": {
+    # message string
+    "message": <string>,
 
-[...]
+    # description of the sensor as string
+    "description": <string>,
+
+    # hostname of node as string
+    "hostname": <string>,
+
+    # username of node as string
+    "username": <string>,
+
+    # instance of node as string
+    "instance": <string>,
+
+    # type of node as string
+    "nodeType": <string>,
+}
+
+# [...]
 
 ```
 
@@ -748,20 +924,31 @@ This optional data is sent when a sensor has reconnected.
 
 ```python
 
-[...]
+# [...]
 
 # Only sent/processed when hasOptionalData = true.
 # Contains additional to sensor specific data.
-optionalData = dict(
-    message = "message string"
-    description = "description of the sensor as string"
-    hostname = "hostname of node as string"
-    username = "username of node as string"
-    instance = "instance of node as string"
-    nodeType = "type of node as string"
-)
+"optionalData": {
+    # message string
+    "message": <string>,
 
-[...]
+    # description of the sensor as string
+    "description": <string>,
+    
+    # hostname of node as string
+    "hostname": <string>,
+
+    # username of node as string
+    "username": <string>,
+
+    # instance of node as string
+    "instance": <string>,
+
+    # type of node as string
+    "nodeType": <string>,
+}
+
+# [...]
 
 ```
 
@@ -769,34 +956,60 @@ This optional data is sent when at least one sensor is still timed out after a l
 
 ```python
 
-[...]
+# [...]
 
 # Only sent/processed when hasOptionalData = true.
 # Contains additional to sensor specific data.
-optionalData = dict(
-    message = "message string"
-    sensors = list(
-        dict(
-            description = "description of the sensor as string"
-            hostname = "hostname of node as string"
-            username = "username of node as string"
-            instance = "instance of node as string"
-            nodeType = "type of node as string"
-            lastStateUpdated = "sensor's last update as unix timestamp integer"
-        ),
-        dict(
-            description = "description of the sensor as string"
-            hostname = "hostname of node as string"
-            username = "username of node as string"
-            instance = "instance of node as string"
-            nodeType = "type of node as string"
-            lastStateUpdated = "sensor's last update as unix timestamp integer"
-        ),
-        [...]
-    )
-)
+"optionalData": {
+    # message string
+    "message": <string>,
 
-[...]
+    "sensors": [
+        {
+            # description of the sensor as string
+            "description": <string>,
+            
+            # hostname of node as string
+            "hostname": <string>,
+
+            # username of node as string
+            "username": <string>,
+
+            # instance of node as string
+            "instance": <string>,
+
+            # type of node as string
+            "nodeType": <string>,
+
+            # sensor's last update as unix timestamp integer
+            "lastStateUpdated": <int>,
+        },
+
+        {
+            # description of the sensor as string
+            "description": <string>,
+            
+            # hostname of node as string
+            "hostname": <string>,
+
+            # username of node as string
+            "username": <string>,
+
+            # instance of node as string
+            "instance": <string>,
+
+            # type of node as string
+            "nodeType": <string>,
+
+            # sensor's last update as unix timestamp integer
+            "lastStateUpdated": <int>,
+        },
+
+        # [...]
+    ],
+}
+
+# [...]
 
 ```
 
@@ -809,23 +1022,40 @@ This optional data is sent when a new version is available.
 
 ```python
 
-[...]
+# [...]
 
 # Only sent/processed when hasOptionalData = true.
 # Contains additional to sensor specific data.
-optionalData = dict(
-    message = "message string"
-    hostname = "hostname of node as string"
-    username = "username of node as string"
-    instance = "instance of node as string"
-    nodeType = "type of node as string"
-    version = "version of node as float"
-    rev = "revision of node as integer"
-    newVersion = "new available version of node as float"
-    newRev = "new available revision of node as integer"
-)
+"optionalData": {
+    # message string
+    "message": <string>,
 
-[...]
+    # hostname of node as string
+    "hostname": <string>,
+
+    # username of node as string
+    "username": <string>,
+
+    # instance of node as string
+    "instance": <string>,
+
+    # type of node as string
+    "nodeType": <string>,
+
+    # version of node as float
+    "version": <float>,
+
+    # revision of node as integer
+    "rev": <int>,
+
+    # new available version of node as float
+    "newVersion": <float>,
+
+    # new available revision of node as integer
+    "newRev": <int>,
+}
+
+# [...]
 
 ```
 
@@ -833,15 +1063,16 @@ This optional data is sent when at least one node had an update available and no
 
 ```python
 
-[...]
+# [...]
 
 # Only sent/processed when hasOptionalData = true.
 # Contains additional to sensor specific data.
-optionalData = dict(
-    message = "message string"
-)
+"optionalData": {
+    # message string
+    "message": <string>,
+}
 
-[...]
+# [...]
 
 ```
 
@@ -849,15 +1080,16 @@ This optional data is sent when the online update check failed multiple times in
 
 ```python
 
-[...]
+# [...]
 
 # Only sent/processed when hasOptionalData = true.
 # Contains additional to sensor specific data.
-optionalData = dict(
-    message = "message string"
-)
+"optionalData": {
+    # message string
+    "message": <string>,
+}
 
-[...]
+# [...]
 
 ```
 
@@ -869,60 +1101,76 @@ optionalData = dict(
 The client sends the notification to the server that the state of a sensor has changed (only sent if no sensor alert was triggered).
 
 ```python
-c->s:   json(
-            dict(
-                clientTime = <unixtimestamp of client utc>
+c->s:
+{
+    # unixtimestamp of client utc
+    "clientTime": <int>,
 
-                # Size refers to the next message send by the initator
-                # to the receiver (in this case the next "c->s" message).
-                size = <size of message in Bytes>
+    # Size refers to the next message send by the initator
+    # to the receiver (in this case the next "c->s" message).
+    "size": <int>,
 
-                message = "statechange"
-                payload = dict(
-                    type = "rts"
-                    id = <uniqueId>
-                )
-            )
-        )
-s->c:   json(
-            dict(
-                serverTime = <unixtimestamp of server utc>
-                message = "statechange"
-                payload = dict(
-                    type = "cts"
-                    id = <uniqueId from the rts message>
-                )
-            )
-        )
-c->s:   json(
-            dict(
-                clientTime = <unixtimestamp of client utc>
-                message = "statechange"
-                payload = dict(
-                    type = "request"
-                    clientSensorId = clientSensorId
+    "message": "statechange",
 
-                    # 0 => normal
-                    # 1 => triggered
-                    state = state (0 or 1)
+    "payload": {
+        "type": "rts"
 
-                    # Gives the type of the carried data.
-                    # If type is "none", data field is not set.
-                    dataType = (0 = none, 1 = int, 2 = float)
-                    data = <int/float> (not processed if type "none")
-                )
-            )
-        )
-s->c:   json(
-            dict(
-                serverTime = <unixtimestamp of server utc>
-                message = "statechange"
-                payload = dict(
-                    type = "response"
-                    result = "ok"
-                )
-            )
-        )
+        # Unique ID
+        "id": <int>
+    }
+}
+
+s->c:
+{
+    # unixtimestamp of server utc
+    "serverTime": <int>,
+
+    "message": "statechange",
+
+    "payload": {
+        "type": "cts"
+
+        # Unique ID from the rts message.
+        "id": <int>
+    }
+}
+
+c->s:
+{
+    # unixtimestamp of client utc
+    "clientTime": <int>,
+
+    "message": "statechange",
+
+    "payload": {
+        "type": "request",
+
+        "clientSensorId": <string>,
+
+        # 0 => normal
+        # 1 => triggered
+        "state": <int>,
+
+        # Gives the type of the carried data (0 = none, 1 = int, 2 = float).
+        "dataType": <int>,
+
+        # Only set if dataType is not 0.
+        "data": <None/int/float>,
+    }
+}
+
+s->c:
+{
+    # unixtimestamp of server utc
+    "serverTime": <int>,
+
+    "message": "statechange",
+
+    "payload": {
+        "type": "response"
+        "result": "ok"
+    }
+}
 ```
 
 
@@ -936,43 +1184,53 @@ s->c:   json(
 ### Communication Initialization (Second Part)
 
 ```python
-# first version verification and authentication
+# First part: version verification and authentication
 # for the details of the version verification and authentication part of the communication look in the "all clients" section
 
-# second registration
-c->s:   json(
-            dict(
-                clientTime = <unixtimestamp of client utc>
-                message = "initialization"
-                payload = dict(
-                    type = "request"
-                    hostname = hostname
-                    nodeType = "manager"
-                    instance = <instance name, i.e. managerClientConsole>
+# Second part: registration
+c->s:
+{
+    # unixtimestamp of client utc
+    "clientTime": <int>,
 
-                    # Flag indicates if this client has constantly a connection
-                    # to the server or is allowed to go offline
-                    # (NOTE: sensor clients are always considered "persistent")
-                    persistent = (0 or 1)
+    "message": "initialization",
 
-                    manager = dict(
-                        description = description
-                    )
-                )
-            )
-        )
-s->c:   json(
-            dict(
-                serverTime = <unixtimestamp of server utc>
-                message = "initialization"
-                payload = dict(
-                    type = "response"
-                    result = "ok"
-                )
-            )
-        )
+    "payload": {
+        "type": "request",
 
-# when successfully registered, a complete alert system state is sent to the client
+        "hostname": <string>,
+        "nodeType": "sensor",
+
+        # Instance name, e.g., managerClientConsole>
+        "instance": <string>,
+
+        # Flag indicates if this client has constantly a connection
+        # to the server or is allowed to go offline
+        # (NOTE: sensor clients are always considered "persistent")
+        # 0 => False
+        # 1 => True
+        "persistent": <int>,
+
+        "manager": {
+            "description": <string>,
+        }
+    }
+}
+
+s->c:
+{
+    # unixtimestamp of server utc
+    "serverTime": <int>,
+
+    "message": "initialization",
+
+    "payload": {
+        "type": "response"
+        "result": "ok"
+    }
+}
+
+# When successfully registered, a complete alert system state is sent to the client.
 ```
 
 
@@ -983,196 +1241,280 @@ s->c:   json(
 A complete alert system state update is sent from the server to the client.
 
 ```python
-s->c:   json(
-            dict(
-                serverTime = <int> (unixtimestamp of server utc)
+s->c:
+{
+    # unixtimestamp of server utc
+    "serverTime": <int>,
 
-                # Size refers to the next message send by the initator
-                # to the receiver (in this case the next "s->c" message).
-                size = <int> (size of message in Bytes)
+    # Size refers to the next message send by the initator
+    # to the receiver (in this case the next "s->c" message).
+    "size": <int>,
 
-                message = "status"
-                payload = dict(
-                    type = "rts"
-                    id = <int> (uniqueId)
-                )
-            )
-        )
-c->s:   json(
-            dict(
-                clientTime = <int> (unixtimestamp of client utc)
-                message = "status"
-                payload = dict(
-                    type = "cts"
-                    id = <int> (uniqueId from the rts message)
-                )
-            )
-        )
-s->c:   json(
-            dict(
-                serverTime = <int> (unixtimestamp of server utc)
-                message = "status"
-                payload = dict(
-                    type = "request"
-                    options = list(
-                        dict(
-                            type = type
-                            value = value
-                        ),
-                        dict(
-                            type = type
-                            value = value
-                        ),
-                        [...]
-                    )
-                    nodes = list(
-                        dict(
-                            nodeId = nodeId
-                            hostname = hostname
-                            nodeType = nodeType
-                            instance = instance
-                            connected = connected (0 or 1)
-                            version = version
-                            rev = rev
-                            username = username
-                            persistent = (0 or 1)
-                        ),
-                        dict(
-                            nodeId = nodeId
-                            hostname = hostname
-                            nodeType = nodeType
-                            instance = instance
-                            connected = connected (0 or 1)
-                            version = version
-                            rev = rev
-                            username = username
-                            persistent = (0 or 1)
-                        ),
-                        [...]
-                    )
-                    sensors = list(
-                        dict(
-                            nodeId = nodeId
-                            sensorId = sensorId
-                            alertDelay = alertDelay
-                            alertLevels = list(
-                                alertLevel1,
-                                alertLevel2,
-                                [...]
-                            )
-                            description = description
-                            lastStateUpdated = lastStateUpdated
+    "message": "status",
 
-                            # 0 => normal
-                            # 1 => triggered
-                            state = state (0 or 1)
+    "payload": {
+        "type": "rts"
 
-                            remoteSensorId = (id used by the client
-                                for this sensor)
+        # Unique ID
+        "id": <int>
+    }
+}
 
-                            # Gives the type of the carried data.
-                            # If type is "none", data field is not set.
-                            dataType = (0 = none, 1 = int, 2 = float)
-                            data = <int/float> (not processed if type "none")
-                        ),
-                        dict(
-                            nodeId = nodeId
-                            sensorId = sensorId
-                            alertDelay = alertDelay
-                            alertLevels = list(
-                                alertLevel1,
-                                alertLevel2,
-                                [...]
-                            )
-                            description = description
-                            lastStateUpdated = lastStateUpdated
+c->s:
+{
+    # unixtimestamp of client utc
+    "clientTime": <int>,
 
-                            # 0 => normal
-                            # 1 => triggered
-                            state = state (0 or 1)
+    "message": "status",
 
-                            remoteSensorId = (id used by the client
-                                for this sensor)
+    "payload": {
+        "type": "cts"
 
-                            # Gives the type of the carried data.
-                            # If type is "none", data field is not set.
-                            dataType = (0 = none, 1 = int, 2 = float)
-                            data = <int/float> (not processed if type "none")
-                        ),
-                        [...]
-                    )
-                    managers = list(
-                        dict(
-                            nodeId = nodeId
-                            managerId = managerId
-                            description = description
-                        ),
-                        dict(
-                            nodeId = nodeId
-                            managerId = managerId
-                            description = description
-                        ),
-                        [...]
-                    )
-                    alerts = list(
-                        dict(
-                            nodeId = nodeId
-                            alertId = alertId
-                            description = description
-                            alertLevels = list(
-                                alertLevel1,
-                                alertLevel2,
-                                [...]
-                            )
-                            remoteAlertId = (id used by the client
-                                for this alert)
-                        ),
-                        dict(
-                            nodeId = nodeId
-                            alertId = alertId
-                            description = description
-                            alertLevels = list(
-                                alertLevel1,
-                                alertLevel2,
-                                [...]
-                            )
-                            remoteAlertId = <int> (id used by the client
-                                for this alert)
-                        ),
-                        [...]
-                    )
-                    alertLevels = list(
-                        dict(
-                            alertLevel = <int>
-                            name = <string>
-                            triggerAlways = <0 or 1>
-                            instrumentation_active = <0 or 1>
-                            instrumentation_cmd = <string>
-                            instrumentation_timeout = <int>
-                        ),
-                        dict(
-                            alertLevel = <int>
-                            name = <string>
-                            triggerAlways = <0 or 1>
-                            instrumentation_active = <0 or 1>
-                            instrumentation_cmd = <string>
-                            instrumentation_timeout = <int>
-                        ),
-                        [...]
-                    )
-                )
-            )
-        )
-c->s:   json(
-            dict(
-                clientTime = <int> (unixtimestamp of client utc)
-                message = "status"
-                payload = dict(
-                    type = "response"
-                    result = "ok"
-                )
-            )
-        )
+        # Unique ID from the rts message.
+        "id": <int>
+    }
+}
+
+
+s->c:
+{
+    # unixtimestamp of server utc
+    "serverTime": <int>,
+
+    "message": "status",
+
+    "payload": {
+        "type": "request",
+
+        "options": [
+            {
+                "type": <string>,
+                "value": <float>,
+            },
+
+            {
+                "type": <string>,
+                "value": <float>,
+            },
+
+            # [...]
+        ],
+
+        "nodes": [
+            {
+                "nodeId": <int>,
+
+                "hostname": <string>,
+
+                "nodeType": <string>,
+
+                "instance": <string>,
+
+                # 1 => connected
+                # 0 => disconnected
+                "connected": <int>,
+
+                "version": <float>,
+
+                "rev": <int>,
+
+                "username": <string>,
+
+                # 0 => False
+                # 1 => True
+                "persistent": <int>,
+            },
+
+            {
+                "nodeId": <int>,
+
+                "hostname": <string>,
+
+                "nodeType": <string>,
+
+                "instance": <string>,
+
+                # 1 => connected
+                # 0 => disconnected
+                "connected": <int>,
+
+                "version": <float>,
+
+                "rev": <int>,
+
+                "username": <string>,
+
+                # 0 => False
+                # 1 => True
+                "persistent": <int>,
+            },
+
+            # [...]
+
+        ],
+
+        "sensors": [
+            {
+                "nodeId": <int>,
+
+                "sensorId": <int>,
+
+                "alertDelay": <int>,
+
+                "alertLevels": [<int>, <int>, ...],
+
+                "description": <string>,
+
+                "lastStateUpdated": <int>,
+
+                # 0 => normal
+                # 1 => triggered
+                "state": <int>,
+
+                # ID used by the client for this sensor.
+                # The same as the clientSensorId in other messages.
+                "remoteSensorId": <int>,
+
+                # Gives the type of the carried data (0 = none, 1 = int, 2 = float).
+                "dataType": <int>,
+
+                # Only set if dataType is not 0.
+                "data": <None/int/float>,
+            },
+
+            {
+                "nodeId": <int>,
+
+                "sensorId": <int>,
+
+                "alertDelay": <int>,
+
+                "alertLevels": [<int>, <int>, ...],
+
+                "description": <string>,
+
+                "lastStateUpdated": <int>,
+
+                # 0 => normal
+                # 1 => triggered
+                "state": <int>,
+
+                # ID used by the client for this sensor.
+                # The same as the clientSensorId in other messages.
+                "remoteSensorId": <int>,
+
+                # Gives the type of the carried data (0 = none, 1 = int, 2 = float).
+                "dataType": <int>,
+
+                # Only set if dataType is not 0.
+                "data": <None/int/float>,
+            },
+
+            # [...]
+        ],
+
+        "managers": [
+            {
+                "nodeId": <int>,
+
+                "managerId": <int>,
+
+                "description": <string>,
+            },
+
+            {
+                "nodeId": <int>,
+
+                "managerId": <int>,
+
+                "description": <string>,
+            },
+
+            # [...]
+        ],
+
+        "alerts": [
+            {
+                "nodeId": <int>,
+
+                "alertId": <int>,
+
+                "description": <string>,
+
+                "alertLevels": [<int>, <int>, ...],
+
+                # ID used by the client for this alert.
+                # The same as the clientAlertId in other messages.
+                "remoteAlertId": <int>,
+            },
+
+            {
+                "nodeId": <int>,
+
+                "alertId": <int>,
+
+                "description": <string>,
+
+                "alertLevels": [<int>, <int>, ...],
+
+                # ID used by the client for this alert.
+                # The same as the clientAlertId in other messages.
+                "remoteAlertId": <int>,
+            },
+
+            # [...]
+        ],
+
+        "alertLevels": [
+            {
+                "alertLevel": <int>,
+
+                "name": <string>,
+
+                # 0 => False
+                # 1 => True
+                "triggerAlways": <int>,
+
+                "instrumentation_active": <bool>,
+
+                "instrumentation_cmd": <string>,
+
+                "instrumentation_timeout": <int>,
+            },
+
+            {
+                "alertLevel": <int>,
+
+                "name": <string>,
+
+                # 0 => False
+                # 1 => True
+                "triggerAlways": <int>,
+
+                "instrumentation_active": <bool>,
+
+                "instrumentation_cmd": <string>,
+
+                "instrumentation_timeout": <int>,
+            },
+
+            # [...]
+        ],
+    }
+}
+
+c->s:
+{
+    # unixtimestamp of client utc
+    "clientTime": <int>,
+
+    "message": "status",
+
+    "payload": {
+        "type": "response"
+        "result": "ok"
+    }
+}
 ```
 
 
@@ -1183,53 +1525,70 @@ c->s:   json(
 The client sends an option change to the server.
 
 ```python
-c->s:   json(
-            dict(
-                clientTime = <unixtimestamp of client utc>
+c->s:
+{
+    # unixtimestamp of client utc
+    "clientTime": <int>,
 
-                # Size refers to the next message send by the initator
-                # to the receiver (in this case the next "c->s" message).
-                size = <size of message in Bytes>
+    # Size refers to the next message send by the initator
+    # to the receiver (in this case the next "c->s" message).
+    "size": <int>,
 
-                message = "option"
-                payload = dict(
-                    type = "rts"
-                    id = <uniqueId>
-                )
-            )
-        )
-s->c:   json(
-            dict(
-                serverTime = <unixtimestamp of server utc>
-                message = "option"
-                payload = dict(
-                    type = "cts"
-                    id = <uniqueId from the rts message>
-                )
-            )
-        )
-c->s:   json(
-            dict(
-                clientTime = <unixtimestamp of client utc>
-                message = "option"
-                payload = dict(
-                    type = "request"
-                    optionType = type
-                    value = value
-                    timeDelay = timeDelay
-                )
-            )
-        )
-s->c:   json(
-            dict(
-                serverTime = <unixtimestamp of server utc>
-                message = "option"
-                payload = dict(
-                    type = "response"
-                    result = "ok"
-                )
-            )
-        )
+    "message": "option",
+
+    "payload": {
+        "type": "rts"
+
+        # Unique ID
+        "id": <int>
+    }
+}
+
+s->c:
+{
+    # unixtimestamp of server utc
+    "serverTime": <int>,
+
+    "message": "option",
+
+    "payload": {
+        "type": "cts"
+
+        # Unique ID from the rts message.
+        "id": <int>
+    }
+}
+
+c->s:
+{
+    # unixtimestamp of client utc
+    "clientTime": <int>,
+
+    "message": "option",
+
+    "payload": {
+        "type": "request",
+
+        "optionType": <string>,
+
+        "value": <float>,
+
+        "timeDelay": <int>,
+    }
+}
+
+s->c:
+{
+    # unixtimestamp of server utc
+    "serverTime": <int>,
+
+    "message": "option",
+
+    "payload": {
+        "type": "response"
+        "result": "ok"
+    }
+}
 ```
 
 
@@ -1240,97 +1599,105 @@ s->c:   json(
 The server sends the notification to the client that a sensor alert has been triggered.
 
 ```python
-s->c:   json(
-            dict(
-                serverTime = <unixtimestamp of server utc>
+s->c:
+{
+    # unixtimestamp of server utc
+    "serverTime": <int>,
 
-                # Size refers to the next message send by the initator
-                # to the receiver (in this case the next "s->c" message).
-                size = <size of message in Bytes>
+    # Size refers to the next message send by the initator
+    # to the receiver (in this case the next "c->s" message).
+    "size": <int>,
 
-                message = "sensoralert"
-                payload = dict(
-                    type = "rts"
-                    id = <uniqueId>
-                )
-            )
-        )
-c->s:   json(
-            dict(
-                clientTime = <unixtimestamp of client utc>
-                message = "sensoralert"
-                payload = dict(
-                    type = "cts"
-                    id = <uniqueId from the rts message>
-                )
-            )
-        )
-s->c:   json(
-            dict(
-                serverTime = <unixtimestamp of server utc>
-                message = "sensoralert"
-                payload = dict(
-                    type = "request"
-                    alertLevels = list(
-                        alertLevel1,
-                        alertLevel2,
-                        [...]
-                    )
-                    description = description
+    "message": "sensoralert",
 
-                    sensorId = sensorId
+    "payload": {
+        "type": "rts"
 
-                    state = state (0 or 1)
+        # Unique ID
+        "id": <int>
+    }
+}
 
-                    hasOptionalData = (true or false)
+c->s:
+{
+    # unixtimestamp of client utc
+    "clientTime": <int>,
 
-                    # Only sent/processed when hasOptionalData = true.
-                    # Contains additional to sensor specific data.
-                    optionalData = dict(
-                        # Optional: message that for example can be displayed
-                        # by notification alert clients.
-                        message = "message string"
+    "message": "sensoralert",
 
-                        [...]
-                    )
+    "payload": {
+        "type": "cts"
 
-                    # Gives the type of the carried data.
-                    # If type is "none", data field is not set.
-                    dataType = (0 = none, 1 = int, 2 = float)
-                    data = <int/float> (not processed if type "none")
+        # Unique ID from the rts message.
+        "id": <int>
+    }
+}
 
-                    # Flag indicates if this sensor alert also holds
-                    # the data the sensor has. For example, the data send
-                    # with this alarm message could be the data that triggered
-                    # the alarm, but not necessarily the data the sensor
-                    # currently holds. Therefore, this flag indicates
-                    # if the data contained by this message is also the
-                    # current data of the sensor and can be used for example
-                    # to update the data the sensor has.
-                    hasLatestData = (true or false)
+s->c:
+{
+    # unixtimestamp of server utc
+    "clientTime": <int>,
 
-                    # Flag indicates if this sensor alert also changes
-                    # the state the sensor has. For example, a timeout sensor
-                    # could watch multiple hosts and has the state "triggered"
-                    # when at least one host has timed out. When one host
-                    # connects back and still at least one host is timed out,
-                    # the sensor can issue a sensor alert for the "normal"
-                    # state of the host that connected back, but the sensor
-                    # can still has the state "triggered".
-                    changeState = (true or false)
-                )
-            )
-        )
-c->s:   json(
-            dict(
-                clientTime = <unixtimestamp of client utc>
-                message = "sensoralert"
-                payload = dict(
-                    type = "response"
-                    result = "ok"
-                )
-            )
-        )
+    "message": "sensoralert",
+
+    "payload": {
+        "type": "request",
+
+        "sensorId": <int>,
+
+        "alertLevels": [<int>, <int>, ...],
+
+        "description": <string>,
+
+        # 0 = normal, 1 = triggered
+        "state": <int>,
+
+        # Sets if optional data is set in Sensor Alert.
+        "hasOptionalData": <bool>,
+
+        # A dictionary that is only set if hasOptionalData is set.
+        "optionalData": {...}
+
+        # Gives the type of the carried data (0 = none, 1 = int, 2 = float).
+        "dataType": <int>,
+
+        # Only set if dataType is not 0.
+        "data": <None/int/float>,
+
+        # Flag indicates if this sensor alert also holds
+        # the data the sensor has. For example, the data send
+        # with this alarm message could be the data that triggered
+        # the alarm, but not necessarily the data the sensor
+        # currently holds. Therefore, this flag indicates
+        # if the data contained by this message is also the
+        # current data of the sensor and can be used
+        # to update the data the sensor has.
+        "hasLatestData": <bool>,
+
+        # Flag indicates if this sensor alert also changes
+        # the state the sensor has. For example, a timeout sensor
+        # could watch multiple hosts and has the state "triggered"
+        # when at least one host has timed out. When one host
+        # connects back and still at least one host is timed out,
+        # the sensor can issue a sensor alert for the "normal"
+        # state of the host that connected back, but the sensor
+        # can still has the state "triggered".
+        "changeState": <bool>,
+    }
+}
+
+c->s:
+{
+    # unixtimestamp of client utc
+    "clientTime": <int>,
+
+    "message": "sensoralert",
+
+    "payload": {
+        "type": "response"
+        "result": "ok"
+    }
+}
 ```
 
 
@@ -1341,60 +1708,76 @@ c->s:   json(
 The server sends the notification to the client that the state of a sensor has changed (only sent if no sensor alert was triggered).
 
 ```python
-s->c:   json(
-            dict(
-                serverTime = <unixtimestamp of server utc>
+s->c:
+{
+    # unixtimestamp of server utc
+    "serverTime": <int>,
 
-                # Size refers to the next message send by the initator
-                # to the receiver (in this case the next "s->c" message).
-                size = <size of message in Bytes>
+    # Size refers to the next message send by the initator
+    # to the receiver (in this case the next "c->s" message).
+    "size": <int>,
 
-                message = "statechange"
-                payload = dict(
-                    type = "rts"
-                    id = <uniqueId>
-                )
-            )
-        )
-c->s:   json(
-            dict(
-                clientTime = <unixtimestamp of client utc>
-                message = "statechange"
-                payload = dict(
-                    type = "cts"
-                    id = <uniqueId from the rts message>
-                )
-            )
-        )
-s->c:   json(
-            dict(
-                serverTime = <unixtimestamp of server utc>
-                message = "statechange"
-                payload = dict(
-                    type = "request"
-                    sensorId = sensorId
+    "message": "statechange",
 
-                    # 0 => normal
-                    # 1 => triggered
-                    state = state (0 or 1)
+    "payload": {
+        "type": "rts"
 
-                    # Gives the type of the carried data.
-                    # If type is "none", data field is not set.
-                    dataType = (0 = none, 1 = int, 2 = float)
-                    data = <int/float> (not processed if type "none")
-                )
-            )
-        )
-c->s:   json(
-            dict(
-                clientTime = <unixtimestamp of client utc>
-                message = "statechange"
-                payload = dict(
-                    type = "response"
-                    result = "ok"
-                )
-            )
-        )
+        # Unique ID
+        "id": <int>
+    }
+}
+
+c->s:
+{
+    # unixtimestamp of client utc
+    "clientTime": <int>,
+
+    "message": "statechange",
+
+    "payload": {
+        "type": "cts"
+
+        # Unique ID from the rts message.
+        "id": <int>
+    }
+}
+
+s->c:
+{
+    # unixtimestamp of server utc
+    "serverTime": <int>,
+
+    "message": "statechange",
+
+    "payload": {
+        "type": "request",
+
+        "sensorId": <string>,
+
+        # 0 => normal
+        # 1 => triggered
+        "state": <int>,
+
+        # Gives the type of the carried data (0 = none, 1 = int, 2 = float).
+        "dataType": <int>,
+
+        # Only set if dataType is not 0.
+        "data": <None/int/float>,
+    }
+}
+
+c->s:
+{
+    # unixtimestamp of client utc
+    "clientTime": <int>,
+
+    "message": "statechange",
+
+    "payload": {
+        "type": "response"
+        "result": "ok"
+    }
+}
 ```
 
 
@@ -1422,7 +1805,7 @@ c->s:   json(
                     type = "request"
                     hostname = hostname
                     nodeType = "alert"
-                    instance = <instance name, i.e. alertClientDbus>
+                    instance = <instance name, e.g. alertClientDbus>
 
                     # Flag indicates if this client has constantly a connection
                     # to the server or is allowed to go offline
@@ -1636,7 +2019,7 @@ by the AlertR server when Alert Level instrumentation is activated.
 When the AlertR Server executes an Alert Level instrumentation script, it passes the Sensor Alert object as argument
 in JSON format. The following shows the layout of this argument:
 
-```
+```python
 {
     "sensorId": <int>,
 
@@ -1705,14 +2088,14 @@ Sensor Alert object in JSON format. However, the instrumentation script has two 
 
 1. If the Sensor Alert should no longer be processed (meaning it will be suppressed) the following output should be created:
 
-```
+```python
 {}
 ```
 
 2. If the Sensor Alert was processed and necessary changes were performed, the following layout is expected.
 __IMPORTANT:__ Note that some fields are immutable and cannot be changed by the instrumentation.
 
-```
+```python
 {
     # IMMUTABLE
     "sensorId": <int>,
