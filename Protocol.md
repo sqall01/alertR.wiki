@@ -1477,8 +1477,10 @@ s->c:
 
                 "instrumentation_active": <bool>,
 
+                # Only set if instrumentation_active is True.
                 "instrumentation_cmd": <string>,
 
+                # Only set if instrumentation_active is True.
                 "instrumentation_timeout": <int>,
             },
 
@@ -1493,8 +1495,10 @@ s->c:
 
                 "instrumentation_active": <bool>,
 
+                # Only set if instrumentation_active is True.
                 "instrumentation_cmd": <string>,
 
+                # Only set if instrumentation_active is True.
                 "instrumentation_timeout": <int>,
             },
 
