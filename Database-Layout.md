@@ -1,6 +1,6 @@
 # Database Layout
 
-In this document the database layout is shown for version 0.600.
+In this document the database layout is shown for version 0.700.
 
 
 # Table of Contents
@@ -431,7 +431,9 @@ table **alertLevels**
 * alertLevel (primary key)
 * name
 * triggerAlways (sets if this alert level always triggers a sensor alert) (0 = no, 1 = yes)
-* rulesActivated (0 = no, 1 = yes)
+* instrumentation_active (0 = no, 1 = yes)
+* instrumentation_cmd
+* instrumentation_timeout
 
 
 <a name="database_layout_db_manager_events"/>

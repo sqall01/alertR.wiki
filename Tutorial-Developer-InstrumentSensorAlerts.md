@@ -68,9 +68,10 @@ The alert level configuration of the server then looks something like this:
                 triggerAlertTriggered="True"
                 triggerAlertNormal="True" />
 
-            <rules
-                activated="False">
-            </rules>
+            <instrumentation
+                activated="False"
+                cmd="/path/to/script.py"
+                timeout="10" />
 
         </alertLevel>
 
@@ -83,9 +84,10 @@ The alert level configuration of the server then looks something like this:
                 triggerAlertTriggered="True"
                 triggerAlertNormal="True" />
 
-            <rules
-                activated="False">
-            </rules>
+            <instrumentation
+                activated="False"
+                cmd="/path/to/script.py"
+                timeout="10" />
 
         </alertLevel>
 
@@ -218,13 +220,13 @@ The sensor triggers a sensor alert event for the alert level 2 and places the FI
 The last part missing is our instrumentation script. However, before we can write it we should take a look how the sensor alert argument looks like that is passed by the keyword `$SENSORALERT$` in the _AlertR Alert Client Executer_. It looks like the following json string for a _triggered_ sensor alert (window opened):
 
 ```
-{"description": "Window Bedroom", "dataType": 0, "hasLatestData": false, "rulesActivated": false, "sensorId": 48, "hasOptionalData": false, "data": null, "optionalData": null, "alertLevels": [1], "state": 1, "changeState": true}
+{"description": "Window Bedroom", "dataType": 0, "hasLatestData": false, "instrumentation_active": false, "instrumentation_cmd": null, "instrumentation_timeout": null, "sensorId": 48, "hasOptionalData": false, "data": null, "optionalData": null, "alertLevels": [1], "state": 1, "changeState": true}
 ```
 
 And it looks like the following for a _normal_ sensor alert (window closed):
 
 ```
-{"description": "Window Bedroom", "dataType": 0, "hasLatestData": false, "rulesActivated": false, "sensorId": 48, "hasOptionalData": false, "data": null, "optionalData": null, "alertLevels": [1], "state": 0, "changeState": true}
+{"description": "Window Bedroom", "dataType": 0, "hasLatestData": false, "instrumentation_active": false, "instrumentation_cmd": null, "instrumentation_timeout": null, "sensorId": 48, "hasOptionalData": false, "data": null, "optionalData": null, "alertLevels": [1], "state": 0, "changeState": true}
 ```
 
 The difference between both is the _state_ signaled. The _triggered_ has the state 1 and the _normal_ the state 0. A detailed explanation about each field in the message is given in the [protocol documentation](Protocol#protocol_schematics_sensor_sensoralert).

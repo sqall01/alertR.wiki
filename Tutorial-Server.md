@@ -1,6 +1,6 @@
 # Tutorial - AlertR Server
 
-(For version 0.600-1)
+(For version 0.700-0)
 
 This tutorial describes the basic configuration of the AlertR server. It can be used as foundation to develop an own AlertR system setup. If you are not familiar yet with the basic AlertR terminology and how the infrastructure looks like, please read the article [Infrastructure](Infrastructure) first.
 
@@ -308,9 +308,10 @@ The _alertLevels_ section configures the [AlertLevels](#tutorial_configuration_a
 				triggerAlertTriggered="False"
 				triggerAlertNormal="False" />
 
-			<rules
-				activated="False">
-			</rules>
+			<instrumentation
+				activated="False"
+				cmd="/path/to/script.py"
+				timeout="10" />
 
 		</alertLevel>
 
@@ -323,9 +324,10 @@ The _alertLevels_ section configures the [AlertLevels](#tutorial_configuration_a
 				triggerAlertTriggered="True"
 				triggerAlertNormal="True" />
 
-			<rules
-				activated="False">
-			</rules>
+			<instrumentation
+				activated="False"
+				cmd="/path/to/script.py"
+				timeout="10" />
 
 		</alertLevel>
 
@@ -338,9 +340,10 @@ The _alertLevels_ section configures the [AlertLevels](#tutorial_configuration_a
 				triggerAlertTriggered="True"
 				triggerAlertNormal="True" />
 
-			<rules
-				activated="False">
-			</rules>
+			<instrumentation
+				activated="False"
+				cmd="/path/to/script.py"
+				timeout="10" />
 
 		</alertLevel>
 
@@ -348,11 +351,11 @@ The _alertLevels_ section configures the [AlertLevels](#tutorial_configuration_a
 
 ```
 
-Each configured alertLevel is set up in its own &lt;alertLevel&gt;...&lt;/alertLevel&gt; context. The context has two main sections: _general_ and _rules_. The following describes the settings of each section.
+Each configured alertLevel is set up in its own &lt;alertLevel&gt;...&lt;/alertLevel&gt; context. The context has two main sections: _general_ and _instrumentation_. The following describes the settings of each section.
 
 Section _general_ is used to configure the basic alertLevel settings. The _level_ attribute gives the unique id of the configured alertLevel. It is just used as an identifier and has no other meaning. For example, a sensor that is a member of this alertLevel uses the _level_ to determine it. The _name_ attribute gives the name of the alertLevel. This name is only used as a description for the user. The _triggerAlways_ attribute determines if the alertLevel should only trigger a sensorAlert if the AlertR system is activated (value "False"), or if it should trigger a sensorAlert without considering if the system is activated or not (value "True"). The _triggerAlertTriggered_ attribute determines if the alertLevel should trigger a sensorAlert for the state "triggered" (i.e., a window was opened). The _triggerAlertNormal_ attribute determines if the alertLevel should trigger a sensorAlert for the state "normal" (i.e., a window was closed again).
 
-Section _rules_ sets up the rules that can be used by an alertLevel. The _activated_ attribute defines if the a rule is activated. In our tutorial, we do not use rules and therefore it is deactivated.
+Section _instrumentation_ sets up an instrumentation script that can be used by an alertLevel. The _activated_ attribute defines if the a instrumentation is activated. The _cmd_ attribute defines the path of the script, whereas the _timeout_ attribute defines the timeout in seconds of the instrumentation. In our tutorial, we do not use instrumentation. Therefore it is deactivated and the _cmd_ as well as the _timeout_ attribute do not have to be set with meaningful values.
 
 
 #### Internal Sensors
