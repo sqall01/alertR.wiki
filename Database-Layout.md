@@ -348,6 +348,8 @@ table **sensorAlerts**
 * state (0 = normal, 1 = triggered)
 * description
 * timeReceived (unix timestamp)
+* changeState (0 = False, 1 = True)
+* hasLatestData (0 = False, 1 = True)
 * dataJson (json string that represents the optional data that was sent by the sensor during an alert)
 * dataType (gives the type of data the sensor alert holds and consequentially where to find it: 0 = none, 1 = int, 2 = float)
 
