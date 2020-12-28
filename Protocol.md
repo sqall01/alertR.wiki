@@ -76,9 +76,6 @@ The error response of a client or server.
 ```python
 c->s/s->c:
 {
-    # unixtimestamp of client/server utc
-    "clientTime"/"serverTime": <int>,
-
     # type of message this one respond to
     "message": <string>,
 
@@ -98,8 +95,8 @@ A client initializes communication to the server (all clients).
 # First part: version verification and authentication
 c->s:
 {
-    # unixtimestamp of client utc
-    "clientTime": <int>,
+    # unix utc timestamp when message was created on host
+    "msgTime": <int>,
 
     # Size refers to the next message send by the initator
     # to the receiver (in this case the registration
@@ -124,9 +121,6 @@ c->s:
 
 s->c:
 {
-    # unixtimestamp of server utc
-    "serverTime": <int>,
-
     "message": "initialization",
 
     "payload": {
@@ -155,9 +149,6 @@ A client Ping request that is sent to the server.
 ```python
 c->s:
 {
-    # unixtimestamp of client utc
-    "clientTime": <int>,
-
     # Size refers to the next message send by the initator
     # to the receiver (in this case the next "c->s" message).
     "size": <int>,
@@ -174,9 +165,6 @@ c->s:
 
 s->c:
 {
-    # unixtimestamp of server utc
-    "serverTime": <int>,
-
     "message": "ping",
 
     "payload": {
@@ -189,8 +177,8 @@ s->c:
 
 c->s:
 {
-    # unixtimestamp of client utc
-    "clientTime": <int>,
+    # unix utc timestamp when message was created on host
+    "msgTime": <int>,
 
     "message": "ping",
 
@@ -201,9 +189,6 @@ c->s:
 
 s->c:
 {
-    # unixtimestamp of server utc
-    "serverTime": <int>,
-
     "message": "ping",
 
     "payload": {
@@ -232,8 +217,8 @@ The client initializes the communication to the server.
 # Second part: registration
 c->s:
 {
-    # unixtimestamp of client utc
-    "clientTime": <int>,
+    # unix utc timestamp when message was created on host
+    "msgTime": <int>,
 
     "message": "initialization",
 
@@ -301,9 +286,6 @@ c->s:
 
 s->c:
 {
-    # unixtimestamp of server utc
-    "serverTime": <int>,
-
     "message": "initialization",
 
     "payload": {
@@ -323,9 +305,6 @@ The client sends a complete sensor status update.
 ```python
 c->s:
 {
-    # unixtimestamp of client utc
-    "clientTime": <int>,
-
     # Size refers to the next message send by the initator
     # to the receiver (in this case the next "c->s" message).
     "size": <int>,
@@ -342,9 +321,6 @@ c->s:
 
 s->c:
 {
-    # unixtimestamp of server utc
-    "serverTime": <int>,
-
     "message": "status",
 
     "payload": {
@@ -357,8 +333,8 @@ s->c:
 
 c->s:
 {
-    # unixtimestamp of client utc
-    "clientTime": <int>,
+    # unix utc timestamp when message was created on host
+    "msgTime": <int>,
 
     "message": "status",
 
@@ -401,9 +377,6 @@ c->s:
 
 s->c:
 {
-    # unixtimestamp of server utc
-    "serverTime": <int>,
-
     "message": "status",
 
     "payload": {
@@ -423,9 +396,6 @@ The client sends the notification to the server that a sensor alert has been tri
 ```python
 c->s:
 {
-    # unixtimestamp of client utc
-    "clientTime": <int>,
-
     # Size refers to the next message send by the initator
     # to the receiver (in this case the next "c->s" message).
     "size": <int>,
@@ -442,9 +412,6 @@ c->s:
 
 s->c:
 {
-    # unixtimestamp of server utc
-    "serverTime": <int>,
-
     "message": "sensoralert",
 
     "payload": {
@@ -457,8 +424,8 @@ s->c:
 
 c->s:
 {
-    # unixtimestamp of client utc
-    "clientTime": <int>,
+    # unix utc timestamp when message was created on host
+    "msgTime": <int>,
 
     "message": "sensoralert",
 
@@ -506,9 +473,6 @@ c->s:
 
 s->c:
 {
-    # unixtimestamp of server utc
-    "serverTime": <int>,
-
     "message": "sensoralert",
 
     "payload": {
@@ -1103,9 +1067,6 @@ The client sends the notification to the server that the state of a sensor has c
 ```python
 c->s:
 {
-    # unixtimestamp of client utc
-    "clientTime": <int>,
-
     # Size refers to the next message send by the initator
     # to the receiver (in this case the next "c->s" message).
     "size": <int>,
@@ -1122,9 +1083,6 @@ c->s:
 
 s->c:
 {
-    # unixtimestamp of server utc
-    "serverTime": <int>,
-
     "message": "statechange",
 
     "payload": {
@@ -1137,8 +1095,8 @@ s->c:
 
 c->s:
 {
-    # unixtimestamp of client utc
-    "clientTime": <int>,
+    # unix utc timestamp when message was created on host
+    "msgTime": <int>,
 
     "message": "statechange",
 
@@ -1161,9 +1119,6 @@ c->s:
 
 s->c:
 {
-    # unixtimestamp of server utc
-    "serverTime": <int>,
-
     "message": "statechange",
 
     "payload": {
@@ -1190,8 +1145,8 @@ s->c:
 # Second part: registration
 c->s:
 {
-    # unixtimestamp of client utc
-    "clientTime": <int>,
+    # unix utc timestamp when message was created on host
+    "msgTime": <int>,
 
     "message": "initialization",
 
@@ -1219,9 +1174,6 @@ c->s:
 
 s->c:
 {
-    # unixtimestamp of server utc
-    "serverTime": <int>,
-
     "message": "initialization",
 
     "payload": {
@@ -1243,9 +1195,6 @@ A complete alert system state update is sent from the server to the client.
 ```python
 s->c:
 {
-    # unixtimestamp of server utc
-    "serverTime": <int>,
-
     # Size refers to the next message send by the initator
     # to the receiver (in this case the next "s->c" message).
     "size": <int>,
@@ -1262,9 +1211,6 @@ s->c:
 
 c->s:
 {
-    # unixtimestamp of client utc
-    "clientTime": <int>,
-
     "message": "status",
 
     "payload": {
@@ -1278,8 +1224,8 @@ c->s:
 
 s->c:
 {
-    # unixtimestamp of server utc
-    "serverTime": <int>,
+    # unix utc timestamp when message was created on host
+    "msgTime": <int>,
 
     "message": "status",
 
@@ -1509,9 +1455,6 @@ s->c:
 
 c->s:
 {
-    # unixtimestamp of client utc
-    "clientTime": <int>,
-
     "message": "status",
 
     "payload": {
@@ -1531,9 +1474,6 @@ The client sends an option change to the server.
 ```python
 c->s:
 {
-    # unixtimestamp of client utc
-    "clientTime": <int>,
-
     # Size refers to the next message send by the initator
     # to the receiver (in this case the next "c->s" message).
     "size": <int>,
@@ -1550,9 +1490,6 @@ c->s:
 
 s->c:
 {
-    # unixtimestamp of server utc
-    "serverTime": <int>,
-
     "message": "option",
 
     "payload": {
@@ -1565,8 +1502,8 @@ s->c:
 
 c->s:
 {
-    # unixtimestamp of client utc
-    "clientTime": <int>,
+    # unix utc timestamp when message was created on host
+    "msgTime": <int>,
 
     "message": "option",
 
@@ -1583,9 +1520,6 @@ c->s:
 
 s->c:
 {
-    # unixtimestamp of server utc
-    "serverTime": <int>,
-
     "message": "option",
 
     "payload": {
@@ -1605,9 +1539,6 @@ The server sends the notification to the client that a sensor alert has been tri
 ```python
 s->c:
 {
-    # unixtimestamp of server utc
-    "serverTime": <int>,
-
     # Size refers to the next message send by the initator
     # to the receiver (in this case the next "c->s" message).
     "size": <int>,
@@ -1624,9 +1555,6 @@ s->c:
 
 c->s:
 {
-    # unixtimestamp of client utc
-    "clientTime": <int>,
-
     "message": "sensoralert",
 
     "payload": {
@@ -1639,8 +1567,8 @@ c->s:
 
 s->c:
 {
-    # unixtimestamp of server utc
-    "clientTime": <int>,
+    # unix utc timestamp when message was created on host
+    "msgTime": <int>,
 
     "message": "sensoralert",
 
@@ -1692,9 +1620,6 @@ s->c:
 
 c->s:
 {
-    # unixtimestamp of client utc
-    "clientTime": <int>,
-
     "message": "sensoralert",
 
     "payload": {
@@ -1714,9 +1639,6 @@ The server sends the notification to the client that the state of a sensor has c
 ```python
 s->c:
 {
-    # unixtimestamp of server utc
-    "serverTime": <int>,
-
     # Size refers to the next message send by the initator
     # to the receiver (in this case the next "c->s" message).
     "size": <int>,
@@ -1733,9 +1655,6 @@ s->c:
 
 c->s:
 {
-    # unixtimestamp of client utc
-    "clientTime": <int>,
-
     "message": "statechange",
 
     "payload": {
@@ -1748,8 +1667,8 @@ c->s:
 
 s->c:
 {
-    # unixtimestamp of server utc
-    "serverTime": <int>,
+    # unix utc timestamp when message was created on host
+    "msgTime": <int>,
 
     "message": "statechange",
 
@@ -1772,9 +1691,6 @@ s->c:
 
 c->s:
 {
-    # unixtimestamp of client utc
-    "clientTime": <int>,
-
     "message": "statechange",
 
     "payload": {
@@ -1803,8 +1719,8 @@ The client initializes the communication to the server.
 # Second part: registration
 c->s:
 {
-    # unixtimestamp of client utc
-    "clientTime": <int>,
+    # unix utc timestamp when message was created on host
+    "msgTime": <int>,
 
     "message": "initialization",
 
@@ -1850,9 +1766,6 @@ c->s:
 
 s->c:
 {
-    # unixtimestamp of server utc
-    "serverTime": <int>,
-
     "message": "initialization",
 
     "payload": {
@@ -1872,9 +1785,6 @@ The server sends the notification to the client that a sensor alert has been tri
 ```python
 s->c:
 {
-    # unixtimestamp of server utc
-    "serverTime": <int>,
-
     # Size refers to the next message send by the initator
     # to the receiver (in this case the next "c->s" message).
     "size": <int>,
@@ -1891,9 +1801,6 @@ s->c:
 
 c->s:
 {
-    # unixtimestamp of client utc
-    "clientTime": <int>,
-
     "message": "sensoralert",
 
     "payload": {
@@ -1906,8 +1813,8 @@ c->s:
 
 s->c:
 {
-    # unixtimestamp of server utc
-    "serverTime": <int>,
+    # unix utc timestamp when message was created on host
+    "msgTime": <int>,
 
     "message": "sensoralert",
 
@@ -1916,9 +1823,9 @@ s->c:
 
         "sensorId": <int>,
 
-        "description": <string>,
-
         "alertLevels": [<int>, <int>, ...],
+
+        "description": <string>,
 
         # 0 => normal
         # 1 => triggered
@@ -1960,9 +1867,6 @@ s->c:
 
 c->s:
 {
-    # unixtimestamp of client utc
-    "clientTime": <int>,
-
     "message": "sensoralert",
 
     "payload": {
@@ -1982,9 +1886,6 @@ The server sends to the client that all sensor alerts were deactivated.
 ```python
 s->c:
 {
-    # unixtimestamp of server utc
-    "serverTime": <int>,
-
     # Size refers to the next message send by the initator
     # to the receiver (in this case the next "c->s" message).
     "size": <int>,
@@ -2001,9 +1902,6 @@ s->c:
 
 c->s:
 {
-    # unixtimestamp of client utc
-    "clientTime": <int>,
-
     "message": "sensoralertsoff",
 
     "payload": {
@@ -2017,8 +1915,8 @@ c->s:
 
 s->c:
 {
-    # unixtimestamp of server utc
-    "serverTime": <int>,
+    # unix utc timestamp when message was created on host
+    "msgTime": <int>,
 
     "message": "sensoralertsoff",
 
@@ -2029,9 +1927,6 @@ s->c:
 
 c->s:
 {
-    # unixtimestamp of client utc
-    "clientTime": <int>,
-
     "message": "sensoralertsoff",
 
     "payload": {
@@ -2429,9 +2324,6 @@ c->s:
 
 s->c:
 {
-    # unixtimestamp of server utc
-    "serverTime": <int>,
-
     "message": "option",
 
     "payload": {
