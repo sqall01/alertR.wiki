@@ -49,7 +49,7 @@ Dependencies:
 2: MySQLdb (pip packet: mysqlclient) (lowest version: 1.4.6)
 
 Description:
-This client stores the state of the alert system in a database for external usage. It uses a MySQL db to store all information about the alert system and events that occur (for example, a client that disconnected from the alert system). External components, such as a website, can use the information in the database for their purposes. In the case of a website, it can process the data and show a visualization to the user. In order to let external components interact with the alert system, the manager client contains a local UNIX socket server which can be contacted.
+This client stores the state of the alert system in a database for external usage. It uses a MySQL db to store all information about the alert system. External components, such as a website, can use the information in the database for their purposes. In the case of a website, it can process the data and show a visualization to the user. In order to let external components interact with the alert system, the manager client contains a local UNIX socket server which can be contacted.
 [...]
 
 ```
@@ -310,8 +310,7 @@ The _manager_ section configures special options of this client. In our tutorial
 			unixSocketFile="/home/sqall/managerClientDatabase/config/localsocket" />
 
 		<options
-			sensorAlertLifeSpan="10"
-			eventsLifeSpan="10" />
+			sensorAlertLifeSpan="10" />
 
 	</manager>
 
@@ -325,7 +324,7 @@ Section _storage_ sets the database settings. The _method_ attribute sets the da
 
 Section _server_ sets up a local socket server that can be used by external applications to talk back to the AlertR system. The _activated_ attribute sets if the server is activated or not. The _unixSocketFile_ attribute sets the location of the local socket file.
 
-Section _options_ configures some settings that are used for the behavior of the client. The _sensorAlertLifeSpan_ attribute sets the number of days a sensorAlert is kept in the database before it is removed. Analogously, the _eventsLifeSpan_ attribute sets the number of days a event is kept in the database. An event is anything that is received by the manager client (a sensorAlert, a stateChange of a sensor, etc.).
+Section _options_ configures some settings that are used for the behavior of the client. The _sensorAlertLifeSpan_ attribute sets the number of days a sensorAlert is kept in the database before it is removed.
 
 
 ### Autostart
