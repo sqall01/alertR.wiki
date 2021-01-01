@@ -8,6 +8,7 @@ In this document the protocol schematics for version 0.700 are shown.
 [Protocol Schematics: AlertR System](#protocol_schematics_alertr)
 * [Client: All (General)](#protocol_schematics_all)
   * [Error Response](#protocol_schematics_all_error)
+  * [Expired Response](#protocol_schematics_all_expired)
   * [Communication Initialization (First Part)](#protocol_schematics_all_init)
   * [Ping Request](#protocol_schematics_ping)
 * [Client: Sensor](#protocol_schematics_sensor)
@@ -81,6 +82,26 @@ c->s/s->c:
 
     # error description message
     "error": <string>,
+}
+```
+
+
+<a name="protocol_schematics_all_expired"/>
+
+### Expired Response
+
+The expired response of a client or server. This response is sent, if a received message is too old or lies too far in the future. Therefore, the time set on the client and server has to be loosely synchronized and cannot be too far off (it is recommended to use NTP or anything comparable to keep the time on the host machines up-to-date). 
+
+```python
+c->s/s->c:
+{
+    # type of message this one respond to
+    "message": <string>,
+
+    "payload": {
+        "type": "response"
+        "result": "expired"
+    }
 }
 ```
 
