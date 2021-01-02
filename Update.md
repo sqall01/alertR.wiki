@@ -32,6 +32,8 @@ __NOTE__: The update process will overwrite all files (excluding configuration f
 
 __NOTE__: Starting with version 0.600, AlertR was completely rewritten for Python 3 (at least version 3.5). Therefore, if you want to update from a version prior to 0.600 the dependency check of the update script does not work properly. If you were on the latest 0.5xx version of each AlertR instance, you can update by forcing it with the command "python3 alertRupdate.py -u -f". If you were not on the latest 0.5xx version, you have to reinstall your AlertR setup.
 
+__NOTE__: Version 0.700 changes the repository layout. If you have the latest 0.600-3 version installed, everything works fine. If you want to update from a version prior to 0.600-3, the updater does not work properly with the new layout. To work around this problem, you have to manually change the update URL in your configuration file to `https://raw.githubusercontent.com/sqall01/alertR/v0.600-3/`, update your AlertR installation to version 0.600-3, change the URL back to `https://raw.githubusercontent.com/sqall01/alertR/master/` and update to version 0.700.
+
 
 <a name="updating_alertr_update_example"/>
 
