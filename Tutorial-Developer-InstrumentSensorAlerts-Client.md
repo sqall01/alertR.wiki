@@ -1,6 +1,8 @@
-# Tutorial - Developer - Instrument Sensor Alerts
+# Tutorial - Developer - Instrument Sensor Alerts with Clients
 
-This tutorial describes how you can instrument a sensor alert event in the AlertR system, process it and create a new sensor alert in the AlertR system if necessary. It is explained at a practical example that I use in my own network. For this to work, we assume you have set up the [AlertR Server](Tutorial-Server), the [AlertR Sensor Client FIFO](Tutorial-SensorClientFIFO) and the [AlertR Alert Client Executer](Tutorial-AlertClientExecuter). Tutorials to set them up are linked.
+This tutorial describes how you can instrument a Sensor Alert event in the AlertR system, process it and create a new sensor alert in the AlertR system if necessary. It is explained at a practical example that I used in my own network. For this to work, we assume you have set up the [AlertR Server](Tutorial-Server), the [AlertR Sensor Client FIFO](Tutorial-SensorClientFIFO) and the [AlertR Alert Client Executer](Tutorial-AlertClientExecuter). Tutorials to set them up are linked.
+
+Since version 0.700, there is a new way to instrument Sensor Alerts directly on the server which is explained in [this tutorial](Tutorial-Developer-InstrumentSensorAlerts-Server).
 
 
 # Table of Contents
@@ -19,7 +21,9 @@ This tutorial describes how you can instrument a sensor alert event in the Alert
 ## Description
 <a name="description"/>
 
-The following gives you an example on how to instrument sensor alert events and process them externally with a script you wrote. This allows you to extend your alarm system to your needs in a flexible manner. The example shown in this tutorial is a simpler version of an instrumentation I deployed in my own network.
+The following gives you an example on how to instrument Sensor Alert events and process them externally with a script you wrote. This allows you to extend your alarm system to your needs in a flexible manner. The example shown in this tutorial is a simpler version of an instrumentation I deployed in my own network.
+
+This is the same scenario used to explain the [instrumentation on the server](Tutorial-Developer-InstrumentSensorAlerts-Server). Hence, you can easily compare both methods.
 
 ## Overview
 <a name="tutorial_overview"/>
@@ -28,32 +32,32 @@ The scenario in this example is the following: I have multiple roof windows in m
 
 AlertR already provides all necessary components to do this. As mentioned before, you need the _AlertR server_, _AlertR Alert Client Executer_ and _AlertR Sensor Client FIFO_ for it. The following graphic shows how the whole instrumentation works:
 
-![AlertR instrument sensor alert](pics/alertR_instrument_sensor_alert.jpg)
+![AlertR Instrument Sensor Alert](pics/alertr_instrument_sensor_alert_client.jpg)
 
-Some sensors in your network trigger a sensor alert for the alert level 1. This sensor alert is sent to the server in step 1). The server forwards this sensor alert to the _AlertR Alert Client Executer_ configured to alert level 1 in step 2). The _Alert Client Executer_ executes your instrumentation script and passes the sensor alert in json format as argument to this script in step 3). Next, your script can process the sensor alert in step 4). If your script decides the processing results in a sensor alert event, it triggers a sensor alert for alert level 2 in the _AlertR Sensor Client FIFO_ in step 5). This client sends the sensor alert to the server in step 6) and the server forwards it to all clients registered for alert level 2 in step 7).
+Some sensors in your network trigger a Sensor Alert for the Alert Level 1. This Sensor Alert is sent to the server in step 1). The server forwards this Sensor Alert to the _AlertR Alert Client Executer_ configured to Alert Level 1 in step 2). The _Alert Client Executer_ executes your instrumentation script and passes the Sensor Alert in json format as argument to this script in step 3). Next, your script can process the Sensor Alert in step 4). If your script decides the processing results in a Sensor Alert event, it triggers a Sensor Alert for Alert Level 2 in the _AlertR Sensor Client FIFO_ in step 5). This client sends the Sensor Alert to the server in step 6) and the server forwards it to all clients registered for Alert Level 2 in step 7).
 
-What does this mean in our scenario? Well, the bedroom window triggers the sensor alert in alert level 1 if it gets opened. The _AlertR Alert Client Executer_ receives it and passes it to my instrumentation script. The instrumentation script checks if we do not have summer and waits 10 minutes. After the 10 minutes (and we are outside of summer), it triggers a sensor alert in the _AlertR Sensor Client FIFO_ for alert level 2 which then notifies me (for example, sending a push notification, sending an email or playing a sound in the apartment).
+What does this mean in our scenario? Well, the bedroom window triggers the Sensor Alert in Alert Level 1 if it gets opened. The _AlertR Alert Client Executer_ receives it and passes it to my instrumentation script. The instrumentation script checks if we do not have summer and waits 10 minutes. After the 10 minutes (and we are outside of summer), it triggers a Sensor Alert in the _AlertR Sensor Client FIFO_ for Alert Level 2 which then notifies me (for example, sending a push notification, sending an email or playing a sound in the apartment).
 
 
 ## Configuration
 <a name="tutorial_configuration"/>
 
-So, how do we actually set everything up. Well, first we have to define the alert levels we configure in the server. We use the following configuration:
+So, how do we actually set everything up. Well, first we have to define the Alert Levels we configure in the server. We use the following configuration:
 
-| AlertLevel   | Name                | Functionality                         |
+| Alert Level   | Name                | Functionality                         |
 |:------------:|:-------------------:|:-------------------------------------:|
 | 1            | Window Opened       | Used to signaling a open window       |
 | 2            | Window Reminder     | Used to remind about open window      |
 
-AlertLevel _1_ is used to trigger our processing script that instruments the event that the window was opened.
+Alert Level 1 is used to trigger our processing script that instruments the event that the window was opened.
 
-AlertLevel _2_ is used by our instrumentation script to be triggered. This can for example notify us about the open window by a push notification, playing a sound or whatever else we want.
+Alert Level 2 is used by our instrumentation script to be triggered. This can for example notify us about the open window by a push notification, playing a sound or whatever else we want.
 
 
 ### AlertR Server
 <a name="tutorial_configuration_server"/>
 
-The alert level configuration of the server then looks something like this:
+The Alert Level configuration of the server then looks something like this:
 
 ```xml
 
@@ -95,7 +99,7 @@ The alert level configuration of the server then looks something like this:
 
 ```
 
-The important part here is that the alert levels trigger always. Otherwise, our instrumentation would only work if the alarm system is activated. Also, the alert level 1 has to be triggered for both states: _triggered_ and _normal_. Otherwise, we only would detect if the window was opened or was closed, but not both cases. A complete _AlertR Server_ example configuration can be seen in the [tutorial](Tutorial-Server) in detail.
+The important part here is that the Alert Levels trigger always. Otherwise, our instrumentation would only work if the alarm system is activated. Also, the Alert Level 1 has to be triggered for both states: _triggered_ and _normal_. Otherwise, we only would detect if the window was opened or was closed, but not both cases. A complete _AlertR Server_ example configuration can be seen in the [tutorial](Tutorial-Server) in detail.
 
 
 ### AlertR Sensor Client Raspberry Pi
@@ -130,7 +134,7 @@ Next, we take a look at the _AlertR Sensor Client Raspberry Pi_ configuration. A
 
 ```
 
-The setup of a Raspberry Pi with the AlertR sensor client is explained in detail in the [AlertR Sensor Client Raspberry Pi tutorial](Tutorial-SensorClientRaspberryPi-Switch). The important part in this configuration is that we trigger a sensor alert for both states: _triggered_ and _normal_ (caused by the options _triggerAlert_ and _triggerAlertNormal_ set to True). The sensor alert should be triggered for the alert level 1 which signalizes that the bedroom window was opened or closed.
+The setup of a Raspberry Pi with the AlertR sensor client is explained in detail in the [AlertR Sensor Client Raspberry Pi tutorial](Tutorial-SensorClientRaspberryPi-Switch). The important part in this configuration is that we trigger a Sensor Alert for both states: _triggered_ and _normal_ (caused by the options _triggerAlert_ and _triggerAlertNormal_ set to True). The Sensor Alert should be triggered for the Alert Level 1 which signalizes that the bedroom window was opened or closed.
 
 
 ### AlertR Alert Client Executer
@@ -177,7 +181,7 @@ Then we have to setup the _AlertR Alert Client Executer_ to execute our instrume
 
 ```
 
-Everything used here is explained in detail in the [AlertR Alert Client Executer tutorial](Tutorial-AlertClientExecuter). The important part shortly summarized: When a sensor alert with alert level 1 is received (for state "triggered" as well as state "normal"), our Python3 instrumentation script is executed with the sensor alert in json format as argument (caused by the keyword `$SENSORALERT$`). Of course, your instrumentation script can use any programming language you like. I just really like Python ;). When the alarm system is deactivated, we do not execute anything.
+Everything used here is explained in detail in the [AlertR Alert Client Executer tutorial](Tutorial-AlertClientExecuter). The important part shortly summarized: When a Sensor Alert with Alert Level 1 is received (for state "triggered" as well as state "normal"), our Python3 instrumentation script is executed with the Sensor Alert in json format as argument (caused by the keyword `$SENSORALERT$`). Of course, your instrumentation script can use any programming language you like. I just really like Python ;). When the alarm system is deactivated, we do not execute anything.
 
 
 ### AlertR Sensor Client FIFO
@@ -211,19 +215,19 @@ The last configuration step concerns the _AlertR Sensor Client FIFO_. The import
 
 ```
 
-The sensor triggers a sensor alert event for the alert level 2 and places the FIFO file under `/home/alertr/processed_window.fifo`. Everything used here is explained in detail in the [AlertR Sensor Client FIFO tutorial](Tutorial-SensorClientFIFO).
+The sensor triggers a Sensor Alert event for the Alert Level 2 and places the FIFO file under `/home/alertr/processed_window.fifo`. Everything used here is explained in detail in the [AlertR Sensor Client FIFO tutorial](Tutorial-SensorClientFIFO).
 
 
 ### Instrumentation Script
 <a name="tutorial_configuration_script"/>
 
-The last part missing is our instrumentation script. However, before we can write it we should take a look how the sensor alert argument looks like that is passed by the keyword `$SENSORALERT$` in the _AlertR Alert Client Executer_. It looks like the following json string for a _triggered_ sensor alert (window opened):
+The last part missing is our instrumentation script. However, before we can write it we should take a look how the Sensor Alert argument looks like that is passed by the keyword `$SENSORALERT$` in the _AlertR Alert Client Executer_. It looks like the following json string for a _triggered_ Sensor Alert (window opened):
 
 ```
 {"description": "Window Bedroom", "dataType": 0, "hasLatestData": false, "instrumentation_active": false, "instrumentation_cmd": null, "instrumentation_timeout": null, "sensorId": 48, "hasOptionalData": false, "data": null, "optionalData": null, "alertLevels": [1], "state": 1, "changeState": true}
 ```
 
-And it looks like the following for a _normal_ sensor alert (window closed):
+And it looks like the following for a _normal_ Sensor Alert (window closed):
 
 ```
 {"description": "Window Bedroom", "dataType": 0, "hasLatestData": false, "instrumentation_active": false, "instrumentation_cmd": null, "instrumentation_timeout": null, "sensorId": 48, "hasOptionalData": false, "data": null, "optionalData": null, "alertLevels": [1], "state": 0, "changeState": true}
@@ -266,30 +270,29 @@ def write_state(curr_state):
 
 
 def wait_and_trigger():
-    while True:
-        # Wait 10 minutes before triggering sensor alert.
-        for _ in range(wait_time):
-            time.sleep(1)
+    # Wait 10 minutes before triggering sensor alert.
+    for _ in range(wait_time):
+        time.sleep(1)
 
-            # Check if the window was closed during our wait time.
-            curr_state = load_state()
-            if curr_state == 0:
-                return
+        # Check if the window was closed during our wait time.
+        curr_state = load_state()
+        if curr_state == 0:
+            return
 
-        result = dict()
-        result["message"] = "sensoralert"
+    result = dict()
+    result["message"] = "sensoralert"
 
-        payload = dict()
-        payload["state"] = 1
-        payload["hasOptionalData"] = False
-        payload["optionalData"] = dict()
-        payload["dataType"] = 0
-        payload["hasLatestData"] = False
-        payload["changeState"] = False
-        result["payload"] = payload
+    payload = dict()
+    payload["state"] = 1
+    payload["hasOptionalData"] = False
+    payload["optionalData"] = dict()
+    payload["dataType"] = 0
+    payload["hasLatestData"] = False
+    payload["changeState"] = False
+    result["payload"] = payload
 
-        with open(alertr_fifo_file, 'w') as fp:
-            fp.write(json.dumps(result))
+    with open(alertr_fifo_file, 'w') as fp:
+        fp.write(json.dumps(result))
 
 
 def main():
@@ -322,7 +325,7 @@ if __name__ == '__main__':
         main()
 ```
 
-What does this script do. Well, first of all it checks if it has the `$SENSORALERT$` json string argument. Otherwise, it does simply nothing. If it has, it checks if we have summer or not. Only outside of summer we want to get a reminder. Since the script tracks the state of the window, it checks if we have a new state (open or close). If the window was opened, then we start a counter that reminds us in 10 minutes. Since we could miss the reminder, the script triggers a sensor alert for alert level 2 every 10 minutes until the window was closed. The protocol used to signal the FIFO client is described in detail in the [protocol documentation](Protocol#protocol_schematics_fifo_sensor_sensoralert).
+What does this script do. Well, first of all it checks if it has the `$SENSORALERT$` json string argument. Otherwise, it does simply nothing. If it has, it checks if we have summer or not. Only outside of summer we want to get a reminder. Since the script tracks the state of the window, it checks if we have a new state (open or close). If the window was opened, then we start a counter that reminds us in 10 minutes. The protocol used to signal the FIFO client is described in detail in the [protocol documentation](Protocol#protocol_schematics_fifo_sensor_sensoralert).
 
 
 ### Further Information

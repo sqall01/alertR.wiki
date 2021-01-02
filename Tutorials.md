@@ -41,7 +41,8 @@ Please make sure you read the [Installation](Installation) documentation to unde
 * [Developer - AlertR Sensor Client Executer Output](#dev_sensor_executer_output)
 * [Developer - AlertR Sensor Client Executer Processable Output](#dev_sensor_executer_process_output)
 * [Developer - AlertR Sensor Client FIFO Write](#dev_sensor_fifo_write)
-* [Developer - Instrument Sensor Alerts](#dev_instrument)
+* [Developer - Instrument Sensor Alerts on the Server](#dev_instrument_server)
+* [Developer - Instrument Sensor Alerts with Clients](#dev_instrument_client)
 
 
 ## AlertR Alert Client Dbus
@@ -573,9 +574,17 @@ This tutorial describes how to create a basic script that writes into a FIFO fil
 [Developer - AlertR Sensor Client FIFO Write](Tutorial-Developer-SensorClientFIFOWrite)
 
 
-## Developer - Instrument Sensor Alerts
-<a name="dev_instrument"/>
+## Developer - Instrument Sensor Alerts on the Server
+<a name="dev_instrument_server"/>
 
-This tutorial describes how you can instrument every sensor alert event in AlertR. As example scenario it explains how to setup a reminder for an open window in winter in order to not forget to close it.
+This tutorial describes how you can instrument every Sensor Alert event in AlertR on the server. As example scenario it explains how to setup a reminder for an open window in winter in order to not forget to close it.
 
-[Developer - Instrument Sensor Alerts](Tutorial-Developer-InstrumentSensorAlerts)
+[Developer - Instrument Sensor Alerts on the Server](Tutorial-Developer-InstrumentSensorAlerts-Server)
+
+
+## Developer - Instrument Sensor Alerts with Clients
+<a name="dev_instrument_client"/>
+
+This tutorial describes how you can instrument every Sensor Alert event in AlertR with a combination of AlertR clients. As example scenario it explains how to setup a reminder for an open window in winter in order to not forget to close it.
+
+[Developer - Instrument Sensor Alerts with Client](Tutorial-Developer-InstrumentSensorAlerts-Client)

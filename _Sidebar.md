@@ -34,7 +34,8 @@
 * [RaspberryPi Switch (Polling)](https://github.com/sqall01/alertR/wiki/Tutorial-SensorClientRaspberryPi-Switch)<br>
 
 ### Developer Tutorials:
-* [Instrument Sensor Alerts](https://github.com/sqall01/alertR/wiki/Tutorial-Developer-InstrumentSensorAlerts)<br>
+* [Instrument Sensor Alerts on the Server](https://github.com/sqall01/alertR/wiki/Tutorial-Developer-InstrumentSensorAlerts-Server)<br>
+* [Instrument Sensor Alerts with Clients](https://github.com/sqall01/alertR/wiki/Tutorial-Developer-InstrumentSensorAlerts-Client)<br>
 
 ##### Sensor Client:
 * [Executer Output](https://github.com/sqall01/alertR/wiki/Tutorial-Developer-SensorClientExecuterOutput)<br>
