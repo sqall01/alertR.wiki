@@ -1456,6 +1456,8 @@ s->c:
                 # 1 => True
                 "triggerAlways": <int>,
 
+                "profiles": [<int>, <int>, ...],
+
                 "instrumentation_active": <bool>,
 
                 # Only set if instrumentation_active is True.
@@ -1473,6 +1475,8 @@ s->c:
                 # 0 => False
                 # 1 => True
                 "triggerAlways": <int>,
+
+                "profiles": [<int>, <int>, ...],
 
                 "instrumentation_active": <bool>,
 
