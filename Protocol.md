@@ -1267,6 +1267,20 @@ s->c:
             # [...]
         ],
 
+        "profiles": [
+            {
+                "id": <int>,
+                "name": <str>,
+            },
+
+            {
+                "id": <id>,
+                "name": <str>,
+            },
+
+            # [...]
+        ],
+
         "nodes": [
             {
                 "nodeId": <int>,
