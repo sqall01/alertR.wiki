@@ -23,6 +23,7 @@ In this document the database layout is shown for version 0.700.
 [Database Layout - AlertR Manger Client Database](#database_layout_db_manager)
 * [Internals](#database_layout_db_manager_internals)
 * [Options](#database_layout_db_manager_options)
+* [Profiles](#database_layout_db_manager_profiles)
 * [Nodes](#database_layout_db_manager_nodes)
 * [Sensors](#database_layout_db_manager_sensors)
 * [SensorsAlertLevels](#database_layout_db_manager_sensors_alert_levels)
@@ -242,6 +243,17 @@ table **options**
 * id (primary key)
 * type
 * value
+
+
+<a name="database_layout_db_manager_profiles"/>
+
+## Profiles
+
+Used for profiles of the alert system.
+
+table **profiles**
+* id (primary key)
+* name
 
 
 <a name="database_layout_db_manager_nodes"/>
