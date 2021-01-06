@@ -426,3 +426,13 @@ table **alertLevels**
 * instrumentation_active (0 = no, 1 = yes)
 * instrumentation_cmd
 * instrumentation_timeout
+
+<a name="database_layout_db_manager_alerts_alert_levels"/>
+
+## AlertLevelsProfiles
+
+Used for the registered profiles for an alert level.
+
+table **alertLevelsProfiles**
+* alertLevel (alertLevel to the entry in the _alertLevels_ table, primary key)
+* profileId (id to the entry in the _profiles_ table, primary key)
