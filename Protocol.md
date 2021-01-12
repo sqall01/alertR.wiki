@@ -2344,13 +2344,14 @@ server of the AlertR Manager Client Database. In this case, "s" (server) is the 
 
 When the AlertR Manager Client Database receives this message, it forwards
 the option change message to the server. Note, the only option that
-is used at the moment is the "alertSystemActive" option with the value
-0 or 1.
+is allowed at the moment is the "profile" option.
+
+A successful response message with "ok" as result only indicates that the option message is successfully queued by the client for transfer to the server. It does not mean that the server has received and processed it yet.
 
 ```python
 c->s:
 {
-    "message": "statechange",
+    "message": "option",
 
     "payload": {
         "optionType": <string>,
