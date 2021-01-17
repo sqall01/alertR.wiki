@@ -35,7 +35,7 @@ In this document the protocol schematics for version 0.700 are shown.
 * [Client: Alert](#protocol_schematics_alert)
   * [Communication Initialization (Second Part)](#protocol_schematics_alert_init)
   * [Sensor Alert Triggered](#protocol_schematics_alert_sensoralert)
-  * [Sensor Alerts Deactivated](#protocol_schematics_alert_sensoralertsoff)
+  * [System Profile Changed](#protocol_schematics_alert_profilechange)
 
 [Protocol Schematics: AlertR Server Alert Level Instrumentation](#protocol_schematics_server_alert_level_instrumentation)
 * [Script Argument](#protocol_schematics_server_alert_level_instrumentation_arg)
@@ -1916,11 +1916,11 @@ c->s:
 ```
 
 
-<a name="protocol_schematics_alert_sensoralertsoff"/>
+<a name="protocol_schematics_alert_profilechange"/>
 
-### Sensor Alerts Deactivated
+### System Profile Changed
 
-The server sends to the client that all sensor alerts were deactivated.
+The server sends to the client that the used system profile has changed.
 
 ```python
 s->c:
@@ -1929,7 +1929,7 @@ s->c:
     # to the receiver (in this case the next "c->s" message).
     "size": <int>,
 
-    "message": "sensoralertsoff",
+    "message": "profilechange",
 
     "payload": {
         "type": "rts"
@@ -1941,7 +1941,7 @@ s->c:
 
 c->s:
 {
-    "message": "sensoralertsoff",
+    "message": "profilechange",
 
     "payload": {
         "type": "cts"
@@ -1957,16 +1957,19 @@ s->c:
     # unix utc timestamp when message was created on host
     "msgTime": <int>,
 
-    "message": "sensoralertsoff",
+    "message": "profilechange",
 
     "payload": {
-        "type": "request"
+        "type": "request",
+
+        # ID of the system profile
+        "profileId": <int>,
     }
 }
 
 c->s:
 {
-    "message": "sensoralertsoff",
+    "message": "profilechange",
 
     "payload": {
         "type": "response"
