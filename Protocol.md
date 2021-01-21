@@ -1452,10 +1452,6 @@ s->c:
 
                 "name": <string>,
 
-                # 0 => False
-                # 1 => True
-                "triggerAlways": <int>,
-
                 "profiles": [<int>, <int>, ...],
 
                 "instrumentation_active": <bool>,
@@ -1471,10 +1467,6 @@ s->c:
                 "alertLevel": <int>,
 
                 "name": <string>,
-
-                # 0 => False
-                # 1 => True
-                "triggerAlways": <int>,
 
                 "profiles": [<int>, <int>, ...],
 
@@ -1950,7 +1942,6 @@ c->s:
         "id": <int>
     }
 }
-
 
 s->c:
 {
