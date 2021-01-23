@@ -1269,12 +1269,12 @@ s->c:
 
         "profiles": [
             {
-                "id": <int>,
+                "profileId": <int>,
                 "name": <str>,
             },
 
             {
-                "id": <id>,
+                "profileId": <id>,
                 "name": <str>,
             },
 
@@ -1955,6 +1955,9 @@ s->c:
 
         # ID of the system profile
         "profileId": <int>,
+
+        # Name of the system profile
+        "name": <string>,
     }
 }
 
