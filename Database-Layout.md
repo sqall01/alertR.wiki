@@ -422,7 +422,6 @@ Used for all registered manager clients.
 table **alertLevels**
 * alertLevel (primary key)
 * name
-* triggerAlways (sets if this alert level always triggers a sensor alert) (0 = no, 1 = yes)
 * instrumentation_active (0 = no, 1 = yes)
 * instrumentation_cmd
 * instrumentation_timeout
