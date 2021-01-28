@@ -38,14 +38,14 @@ Type:
 manager
 
 Version:
-0.600-0
+0.700-0
 
 Dependencies:
 1: requests (pip packet: requests) (lowest version: 2.20.0)
 2: urwid (pip packet: urwid) (lowest version: 2.1.0)
 
 Description:
-This client is a manager client for the alert system. It shows the current state of all sensors, the sensor and alert clients and if the alert system is activated or not.
+This client is a manager client for the AlertR system. It shows the current state of all sensors, the connected clients and if the currently active system profile.
 [...]
 
 ```

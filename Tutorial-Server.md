@@ -44,14 +44,14 @@ Type:
 server
 
 Version:
-0.600-1
+0.700-0
 
 Dependencies:
 1: bcrypt (pip packet: bcrypt) (lowest version: 3.1.4)
 2: requests (pip packet: requests) (lowest version: 2.20.0)
 
 Description:
-This is the server that handles the logic of the alert system. It is mandatory in order to use AlertR. It uses either SQLite as storage backend and a CSV file as user backend.
+The server handles the logic of the AlertR system. It is mandatory in order to use AlertR. It uses SQLite as storage backend and a CSV file as user backend.
 [...]
 
 ```

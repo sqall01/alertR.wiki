@@ -42,7 +42,7 @@ Type:
 alert
 
 Version:
-0.600-0
+0.700-0
 
 Dependencies:
 1: requests (pip packet: requests) (lowest version: 2.20.0)

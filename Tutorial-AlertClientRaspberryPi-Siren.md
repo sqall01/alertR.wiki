@@ -43,14 +43,14 @@ Type:
 alert
 
 Version:
-0.600-0
+0.700-0
 
 Dependencies:
 1: requests (pip packet: requests) (lowest version: 2.20.0)
 2: RPi.GPIO (pip packet: RPi.GPIO) (lowest version: 0.5.2)
 
 Description:
-This client handles triggered alerts and is written to set/unset GPIO pins of a Raspberry Pi. This means it gets notified by the server if an alert was triggered by a sensor and can set/unset configured GPIO pins, for example, to activate a siren or something else.
+This client handles triggered alerts and is written to set/unset GPIO pins of a Raspberry Pi. This means it gets notified by the server if a sensor was triggered and can set/unset configured GPIO pins, for example, to activate a siren. However, the sensor can also just be used as a switch and the configured alert can switch on and off the configured GPIO pins.
 [...]
 
 ```

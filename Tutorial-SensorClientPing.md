@@ -41,13 +41,13 @@ Type:
 sensor
 
 Version:
-0.600-0
+0.700-0
 
 Dependencies:
 1: requests (pip packet: requests) (lowest version: 2.20.0)
 
 Description:
-This client is specialized to just ping a server as a sensor and informing the AlertR server if a pinged host is reachable or not. The sensor is triggered if the server is not reachable or a time out occur.
+This client is specialized to just ping a server as a sensor and informing the AlertR system if a host is reachable or not. The sensor is triggered if the server is not reachable or a time out occur.
 [...]
 
 ```
