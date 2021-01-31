@@ -52,7 +52,7 @@ This tutorial describes the basic installation and configuration of the AlertR A
 
 ```bash
 
-sqall@towel:~$ python3 alertRinstaller.py -l
+sqall@towel:~$ ./alertRinstaller.py -l
 
 [...]
 AlertR Alert Client Dbus
@@ -64,7 +64,7 @@ Type:
 alert
 
 Version:
-0.700-0
+0.800-0
 
 Dependencies:
 1: requests (pip packet: requests) (lowest version: 2.20.0)
@@ -86,7 +86,7 @@ This tutorial describes the basic installation and configuration of the AlertR A
 
 ```bash
 
-sqall@towel:~$ python3 alertRinstaller.py -l
+sqall@towel:~$ ./alertRinstaller.py -l
 
 [...]
 AlertR Alert Client Executer
@@ -98,7 +98,7 @@ Type:
 alert
 
 Version:
-0.700-0
+0.800-0
 
 Dependencies:
 1: requests (pip packet: requests) (lowest version: 2.20.0)
@@ -119,7 +119,7 @@ This tutorial describes the basic installation and configuration of the AlertR A
 
 ```bash
 
-sqall@towel:~$ python3 alertRinstaller.py -l
+sqall@towel:~$ ./alertRinstaller.py -l
 
 [...]
 AlertR Alert Client Push Notification
@@ -131,7 +131,7 @@ Type:
 alert
 
 Version:
-0.700-0
+0.800-0
 
 Dependencies:
 1: requests (pip packet: requests) (lowest version: 2.20.0)
@@ -153,7 +153,7 @@ This tutorial describes the basic installation and configuration of the AlertR A
 
 ```bash
 
-sqall@towel:~$ python3 alertRinstaller.py -l
+sqall@towel:~$ ./alertRinstaller.py -l
 
 [...]
 AlertR Alert Client Raspberry Pi
@@ -165,7 +165,7 @@ Type:
 alert
 
 Version:
-0.700-0
+0.800-0
 
 Dependencies:
 1: requests (pip packet: requests) (lowest version: 2.20.0)
@@ -187,7 +187,7 @@ This tutorial describes the basic installation and configuration of the AlertR M
 
 ```bash
 
-sqall@towel:~$ python3 alertRinstaller.py -l
+sqall@towel:~$ ./alertRinstaller.py -l
 
 [...]
 AlertR Manager Client Console
@@ -199,7 +199,7 @@ Type:
 manager
 
 Version:
-0.700-0
+0.800-0
 
 Dependencies:
 1: requests (pip packet: requests) (lowest version: 2.20.0)
@@ -221,7 +221,7 @@ This tutorial describes the basic installation and configuration of the AlertR M
 
 ```bash
 
-sqall@towel:~$ python3 alertRinstaller.py -l
+sqall@towel:~$ ./alertRinstaller.py -l
 
 [...]
 AlertR Manager Client Database
@@ -233,7 +233,7 @@ Type:
 manager
 
 Version:
-0.700-0
+0.800-0
 
 Dependencies:
 1: requests (pip packet: requests) (lowest version: 2.20.0)
@@ -255,7 +255,7 @@ This tutorial describes the basic installation and configuration of the AlertR M
 
 ```bash
 
-sqall@towel:~$ python3 alertRinstaller.py -l
+sqall@towel:~$ ./alertRinstaller.py -l
 
 [...]
 AlertR Manager Client Keypad
@@ -267,7 +267,7 @@ Type:
 manager
 
 Version:
-0.700-0
+0.800-0
 
 Dependencies:
 1: requests (pip packet: requests) (lowest version: 2.20.0)
@@ -289,7 +289,7 @@ This tutorial describes the basic installation and configuration of the AlertR S
 
 ```bash
 
-sqall@towel:~$ python3 alertRinstaller.py -l
+sqall@towel:~$ ./alertRinstaller.py -l
 
 [...]
 AlertR Sensor Client Executer
@@ -301,7 +301,7 @@ Type:
 sensor
 
 Version:
-0.700-0
+0.800-0
 
 Dependencies:
 1: requests (pip packet: requests) (lowest version: 2.20.0)
@@ -322,7 +322,7 @@ This tutorial describes the integration of the Linux tool "lm-sensors" into the 
 
 ```bash
 
-sqall@towel:~$ python3 alertRinstaller.py -l
+sqall@towel:~$ ./alertRinstaller.py -l
 
 [...]
 AlertR Sensor Client Executer
@@ -334,7 +334,7 @@ Type:
 sensor
 
 Version:
-0.700-0
+0.800-0
 
 Dependencies:
 1: requests (pip packet: requests) (lowest version: 2.20.0)
@@ -355,7 +355,7 @@ This tutorial describes the basic installation and configuration of the AlertR S
 
 ```bash
 
-sqall@towel:~$ python3 alertRinstaller.py -l
+sqall@towel:~$ ./alertRinstaller.py -l
 
 [...]
 AlertR Sensor Client FIFO
@@ -367,7 +367,7 @@ Type:
 sensor
 
 Version:
-0.700-0
+0.800-0
 
 Dependencies:
 1: requests (pip packet: requests) (lowest version: 2.20.0)
@@ -388,7 +388,7 @@ This tutorial describes the basic installation and configuration of the AlertR S
 
 ```bash
 
-sqall@towel:~$ python3 alertRinstaller.py -l
+sqall@towel:~$ ./alertRinstaller.py -l
 
 [...]
 AlertR Sensor Client Ping
@@ -400,7 +400,7 @@ Type:
 sensor
 
 Version:
-0.700-0
+0.800-0
 
 Dependencies:
 1: requests (pip packet: requests) (lowest version: 2.20.0)
@@ -421,7 +421,7 @@ This tutorial describes the basic installation and configuration of the AlertR S
 
 ```bash
 
-sqall@towel:~$ python3 alertRinstaller.py -l
+sqall@towel:~$ ./alertRinstaller.py -l
 
 [...]
 AlertR Sensor Client Raspberry Pi
@@ -433,7 +433,7 @@ Type:
 sensor
 
 Version:
-0.700-0
+0.800-0
 
 Dependencies:
 1: requests (pip packet: requests) (lowest version: 2.20.0)
@@ -455,7 +455,7 @@ This tutorial describes the basic installation and configuration of the AlertR S
 
 ```bash
 
-sqall@towel:~$ python3 alertRinstaller.py -l
+sqall@towel:~$ ./alertRinstaller.py -l
 
 [...]
 AlertR Sensor Client Raspberry Pi
@@ -467,7 +467,7 @@ Type:
 sensor
 
 Version:
-0.700-0
+0.800-0
 
 Dependencies:
 1: requests (pip packet: requests) (lowest version: 2.20.0)
@@ -489,7 +489,7 @@ This tutorial describes the basic installation and configuration of the AlertR S
 
 ```bash
 
-sqall@towel:~$ python3 alertRinstaller.py -l
+sqall@towel:~$ ./alertRinstaller.py -l
 
 [...]
 AlertR Sensor Client Raspberry Pi
@@ -501,7 +501,7 @@ Type:
 sensor
 
 Version:
-0.700-0
+0.800-0
 
 Dependencies:
 1: requests (pip packet: requests) (lowest version: 2.20.0)
@@ -523,7 +523,7 @@ This tutorial describes the basic installation and configuration of the AlertR S
 
 ```bash
 
-sqall@towel:~$ python3 alertRinstaller.py -l
+sqall@towel:~$ ./alertRinstaller.py -l
 
 [...]
 AlertR Server
@@ -535,7 +535,7 @@ Type:
 server
 
 Version:
-0.700-0
+0.800-0
 
 Dependencies:
 1: bcrypt (pip packet: bcrypt) (lowest version: 3.1.4)

@@ -22,7 +22,7 @@ In this document the update process of an AlertR instance to a newer version is 
 Since version 0.225, the update process is divided into four steps:
 
 * Stop your local AlertR instance (for example via the init.d script if you have installed it).
-* Execute "python3 alertRupdate.py -u" and follow the given instructions.
+* Execute "./alertRupdate.py -u" and follow the given instructions.
 * If needed, update your local configuration file and, if needed, update all your other AlertR instances. The script will warn you before starting the update process if you have to update your local configuration file and/or you have to update all your other AlertR instances (see the [Versioning](Versioning) entry for further information).
 * Start your updated local AlertR instance.
 
@@ -30,7 +30,7 @@ After you have performed these four steps, your local AlertR instance is updated
 
 __NOTE__: The update process will overwrite all files (excluding configuration files) that are different to the ones in the repository. If you have modified files of your local AlertR instance, they will be overwritten too. Therefore, backup your modifications before starting the update process.
 
-__NOTE__: Starting with version 0.600, AlertR was completely rewritten for Python 3 (at least version 3.5). Therefore, if you want to update from a version prior to 0.600 the dependency check of the update script does not work properly. If you were on the latest 0.5xx version of each AlertR instance, you can update by forcing it with the command "python3 alertRupdate.py -u -f". If you were not on the latest 0.5xx version, you have to reinstall your AlertR setup.
+__NOTE__: Starting with version 0.600, AlertR was completely rewritten for Python 3 (at least version 3.5). Therefore, if you want to update from a version prior to 0.600 the dependency check of the update script does not work properly. If you were on the latest 0.5xx version of each AlertR instance, you can update by forcing it with the command "./alertRupdate.py -u -f". If you were not on the latest 0.5xx version, you have to reinstall your AlertR setup.
 
 __NOTE__: Version 0.700 changes the repository layout. If you have the latest 0.600-3 version installed, everything works fine. If you want to update from a version prior to 0.600-3, the updater does not work properly with the new layout. To work around this problem, you have to manually change the update URL in your configuration file to `https://raw.githubusercontent.com/sqall01/alertR/v0.600-3/`, update your AlertR installation to version 0.600-3, change the URL back to `https://raw.githubusercontent.com/sqall01/alertR/master/` and update to version 0.700.
 
@@ -44,7 +44,7 @@ Here is an example on how to update a local AlertR instance. In this example, th
 
 ```bash
 
-sqall@towel:~/alertR/managerClientConsole$ python alertRupdate.py -u
+sqall@towel:~/alertR/managerClientConsole$ ./alertRupdate.py -u
 
 05/27/2016 19:22:57 INFO: [alertRupdate.py]: Current version: 0.300-0.
 
@@ -81,4 +81,4 @@ As you can see, the update script warns you that you have to update the local co
 
 ## How to reset your modified local AlertR instance?
 
-If you have modified the code of your local AlertR instance and want to change it back to the original code, you can use the update script as well. You just have to use the "force" argument in order to let the update script skip the version checks. This can be done by executing "python3 alertRupdate.py -u -f".
+If you have modified the code of your local AlertR instance and want to change it back to the original code, you can use the update script as well. You just have to use the "force" argument in order to let the update script skip the version checks. This can be done by executing "./alertRupdate.py -u -f".

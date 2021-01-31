@@ -1,6 +1,6 @@
 # Tutorial - AlertR Alert Client Dbus
 
-(For version 0.600)
+(For version 0.800)
 
 This tutorial describes the basic configuration of the AlertR Alert Client Dbus. It can be used as foundation to develop an own AlertR system setup. This tutorial assumes you have set up the AlertR Server according to the provided [Server Tutorial](Tutorial-Server).
 
@@ -10,7 +10,7 @@ This tutorial describes the basic configuration of the AlertR Alert Client Dbus.
 * [Configuration](#tutorial_configuration)
   * [Certificate](#tutorial_configuration_cert)
   * [User Credentials](#tutorial_configuration_usercreds)
-  * [AlertLevels](#tutorial_configuration_alert_levels)
+  * [Alert Levels](#tutorial_configuration_alert_levels)
   * [Configuration File](#tutorial_configuration_configfile)
     * [General](#tutorial_configuration_configfile_general)
     * [SMTP](#tutorial_configuration_configfile_smtp)
@@ -30,7 +30,7 @@ The client is described as the following by the installation:
 
 ```bash
 
-sqall@towel:~$ python3 alertRinstaller.py -l
+sqall@towel:~$ ./alertRinstaller.py -l
 
 [...]
 AlertR Alert Client Dbus
@@ -42,7 +42,7 @@ Type:
 alert
 
 Version:
-0.700-0
+0.800-0
 
 Dependencies:
 1: requests (pip packet: requests) (lowest version: 2.20.0)
@@ -111,7 +111,9 @@ alertr@towel:~$ wget https://raw.githubusercontent.com/sqall01/alertR/master/ale
 
 alertr@towel:~$ mkdir alertClientDbus
 
-alertr@towel:~$ python3 alertRinstaller.py -i alertClientDbus -t ./alertClientDbus/
+alertr@towel:~$ chmod 755 alertRinstaller.py
+
+alertr@towel:~$ ./alertRinstaller.py -i alertClientDbus -t ./alertClientDbus/
 
 ```
 
@@ -135,7 +137,7 @@ The client has to authenticate itself before it can work with the server. Theref
 
 ```bash
 
-alertr@towel:/home/alertr/server# python3 manageUsers.py -a -u user_alert_dbus -p password_alert_dbus -t alert -i alertClientDbus
+alertr@towel:/home/alertr/server# ./manageUsers.py -a -u user_alert_dbus -p password_alert_dbus -t alert -i alertClientDbus
 
 Please make sure that the AlertR Server is not running while adding a user.
 Otherwise it can lead to an inconsistent state and a corrupted database.
@@ -145,19 +147,19 @@ Are you sure to continue?
 ```
 
 
-### AlertLevels
+### Alert Levels
 <a name="tutorial_configuration_alert_levels"/>
 
-This tutorial assumes the alert levels configured in the [AlertR Server tutorial](Tutorial-Server#tutorial_configuration_alert_levels). The client will use the following for its configuration:
+This tutorial assumes the Alert Levels configured in the [AlertR Server tutorial](Tutorial-Server#tutorial_configuration_alert_levels). The client will use the following for its configuration:
 
-| AlertLevel   | Name                | Functionality                         |
-|:------------:|:-------------------:|:-------------------------------------:|
-| 1            | Silent Notification | Used to silently notify the user.     |
-| 2            | Urgent Notification | Used to "loudly" notify the user.     |
+| Alert Level   | Name                | Profiles               | Functionality                         |
+|:------------:|:-------------------:|:----------------------:|:-------------------------------------:|
+| 1            | Silent Notification | Activated, Deactivated | Used to silently notify the user.     |
+| 2            | Urgent Notification | Activated              | Used to "loudly" notify the user.     |
 
-AlertLevel _1_ is used for sensors that trigger a sensorAlert, but not an urgent one. This alertLevel triggers always despite if the alarm system is activated or not.
+Alert Level 1 is used for sensors that trigger a Sensor Alert, but not an urgent one. This Alert Level is member of every System Profile and thus triggers always.
 
-AlertLevel _2_ is used for sensors that trigger urgent sensorAlerts, such as a break in attempt. These sensors should notify the user immediately and loudly at best.
+Alert Level 2 is used for sensors that trigger urgent Sensor Alerts, such as a break in attempt. These sensors should notify the user immediately and loudly at best. This Alert Level is only member of the System Profile "Activated" and will only trigger if this System Profile is used.
 
 
 ### Configuration File
@@ -193,13 +195,13 @@ The _general_ section is used for options such as certificate file location. In 
 	<general>
 
 		<log
-			file="/home/alertr/alertClientDbus/config/logfile.log"
+			file="./logfile.log"
 			level="INFO" />
 
 		<server
 			host="localhost"
 			port="44556"
-			caFile="/home/alertr/alertClientDbus/config/alertr_server.crt" />
+			caFile="./config/alertr_server.crt" />
 
 		<client
 			certificateRequired="False"
@@ -225,7 +227,7 @@ Section _client_ is used to configure the client connection setup. The _certific
 
 Section _credentials_ is used to configure the login credentials of this client. The credentials were configured in a previous step of this [Tutorial](#tutorial_configuration_usercreds) and must be the same as in this configuration file.
 
-Section _connection_ is used to configure the connection to the server. The _persistent_ attribute is used to configure if the connection to the server has to be persistent. This means that if the client disconnects, a sensorAlert is created by the server. Since this client is running on our workstation and we want to be able to turn it off, this client is **not** connected persistently with the AlertR server.
+Section _connection_ is used to configure the connection to the server. The _persistent_ attribute is used to configure if the connection to the server has to be persistent. This means that if the client disconnects, a Sensor Alert is created by the server. Since this client is running on our workstation and we want to be able to turn it off, this client is **not** connected persistently with the AlertR server.
 
 
 #### SMTP
@@ -307,7 +309,7 @@ Each configured alert is set up in its own &lt;alert&gt;...&lt;/alert&gt; contex
 
 Section _general_ is used to configure the basic alert settings. The _id_ attribute gives the local id of the configured alert. This id has to be unique for each alert of this client. Since we configure two alerts, we give them the id 0 and 1. The _description_ attribute gives a short description of the alert.
 
-The _alertLevel_ sections set the alertLevel the alerts are triggered by. In our tutorial, the alert is triggered by level 1 and 2.
+The _alertLevel_ sections set the Alert Level the alerts are triggered by. In our tutorial, the alert is triggered by level 1 and 2.
 
 Section _dbus_ configures the dbus alert settings. The _displayTime_ attribute sets the time in milliseconds the displayed notification is shown. In our tutorial, it should be shown 15 seconds. The _triggerDelay_ attribute sets the time in seconds which have to be elapsed before a new notification can be displayed. In our tutorial, this is set to 1 second. The reasoning behind this option is to prevent an overflowing of notifications on your display if something goes wrong in your AlertR system and you have many sensor alerts happening at the same time. The _displayReceivedMessage_ attribute sets if a received message (a sensor alert can contain an optional message) should be displayed or be replaced by a generic message. In our example, we want this optional message be displayed (if it exists).
 
