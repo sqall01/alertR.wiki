@@ -1,19 +1,21 @@
 # Tutorial - AlertR Server
 
-(For version 0.700-0)
+(For version 0.800-0)
 
-This tutorial describes the basic configuration of the AlertR server. It can be used as foundation to develop an own AlertR system setup. If you are not familiar yet with the basic AlertR terminology and how the infrastructure looks like, please read the article [Infrastructure](Infrastructure) first.
+This tutorial describes the basic configuration of the AlertR server. It can be used as foundation to develop your own AlertR system setup. If you are not familiar yet with the basic AlertR terminology and how the infrastructure looks like, please read the article [Infrastructure](Infrastructure) first.
 
 # Table of Contents
 * [Description](#description)
 * [Installation](#tutorial_installation)
 * [Configuration](#tutorial_configuration)
   * [Certificate](#tutorial_configuration_cert)
-  * [AlertLevels](#tutorial_configuration_alert_levels)
+  * [System Profiles](#tutorial_configuration_profiles)
+  * [Alert Levels](#tutorial_configuration_alert_levels)
   * [Configuration File](#tutorial_configuration_configfile)
     * [General](#tutorial_configuration_configfile_general)
     * [Update](#tutorial_configuration_configfile_update)
-    * [AlertLevels](#tutorial_configuration_configfile_alertlevels)
+    * [System Profiles](#tutorial_configuration_configfile_profiles)
+    * [Alert Levels](#tutorial_configuration_configfile_alertlevels)
     * [Internal Sensors](#tutorial_configuration_configfile_internalsensors)
   * [Users Management](#tutorial_configuration_usersfile)
   * [Autostart](#tutorial_configuration_autostart)
@@ -32,7 +34,7 @@ The server is described as the following by the installation:
 
 ```bash
 
-sqall@towel:~$ python3 alertRinstaller.py -l
+sqall@towel:~$ ./alertRinstaller.py -l
 
 [...]
 AlertR Server
@@ -44,7 +46,7 @@ Type:
 server
 
 Version:
-0.700-0
+0.800-0
 
 Dependencies:
 1: bcrypt (pip packet: bcrypt) (lowest version: 3.1.4)
@@ -82,11 +84,11 @@ Creating home directory `/home/alertr' ...
 Copying files from `/etc/skel' ...
 Changing the user information for alertr
 Enter the new value, or press ENTER for the default
-	Full Name []:
-	Room Number []:
-	Work Phone []:
-	Home Phone []:
-	Other []:
+    Full Name []:
+    Room Number []:
+    Work Phone []:
+    Home Phone []:
+    Other []:
 Is the information correct? [Y/n] y
 
 ```
@@ -109,7 +111,9 @@ alertr@towel:~$ wget https://raw.githubusercontent.com/sqall01/alertR/master/ale
 
 alertr@towel:~$ mkdir server
 
-alertr@towel:~$ python3 alertRinstaller.py -i server -t ./server/
+alertr@towel:~$ chmod 755 alertRinstaller.py
+
+alertr@towel:~$ ./alertRinstaller.py -i server -t ./server/
 
 ```
 
@@ -183,22 +187,39 @@ The generated certificate is valid for 365 days. So remember to check the log fi
 Additionally, AlertR supports client certificates. This means that a client must not only have valid credentials, but also a valid certificate. In this basic server setup we do not use client certificates. But we highly recommend to use them if you have AlertR clients that connect to your AlertR server from the Internet.
 
 
-### AlertLevels
+### System Profiles
+<a name="tutorial_configuration_profiles"/>
+
+Before starting to configure your AlertR server, you have to think about the context you are using AlertR in and the infrastructure design you want to have. In this tutorial, we set up the AlertR system in an alarm system context. As a result, we want the AlertR system to have two global states: "Activated" and "Deactivated".
+
+We can map these two global states with AlertR's System Profiles. Therefore, we create the following two System Profiles:
+
+| Profile ID   | Name                | Functionality                              |
+|:------------:|:-------------------:|:------------------------------------------:|
+| 0            | Activated           | Used when the alarm system is activated.   |
+| 1            | Deactivated         | Used when the alarm system is deactivated. |
+
+Profile 0 with the name "Activated" is used to activate the alarm system. For example, if a window or door was opened while in this global state, the alarm system reacts and notifies about a break in attempt.
+
+Profile 1 with the name "Deactivated" is used to deactivate the alarm system. For example, if a window or door was opened while in this global state, nothing happens.
+
+
+### Alert Levels
 <a name="tutorial_configuration_alert_levels"/>
 
-Before starting to configure your AlertR server, you have to think about the infrastructure design you want to have. Specifically, you have to think about the alertLevels you are going to need. In this tutorial, we setup the following alertLevels:
+After deciding what kind of system profiles are needed for the context we want AlertR to use in, we have to think about the Alert Levels we are going to need. Alert Levels group sensors and alerts of the AlertR system together. Since we set up AlertR in an alarm system context, we need the following Alert Levels:
 
-| AlertLevel   | Name                | Functionality                         |
-|:------------:|:-------------------:|:-------------------------------------:|
-| 0            | Dummy               | Used for sensors that do not trigger. |
-| 1            | Silent Notification | Used to silently notify the user.     |
-| 2            | Urgent Notification | Used to "loudly" notify the user.     |
+| Alert Level  | Name                | Profiles               | Functionality                          |
+|:------------:|:-------------------:|:----------------------:|:--------------------------------------:|
+| 0            | Dummy               | Activated, Deactivated | Used for sensors that do not trigger.  |
+| 1            | Silent Notification | Activated, Deactivated | Used to "silently" notify the user.    |
+| 2            | Urgent Notification | Activated              | Used to "loudly" notify the user.      |
 
-AlertLevel _0_ is used for all sensors that are not meant to trigger a sensorAlert. This can for example be sensors that are just used to monitor a state or data such as temperature sensors in a room.
+Alert Level 0 is used for all sensors that are not meant to trigger a Sensor Alert. For example, this can be sensors that are just used to monitor a state or data such as temperature sensors in a room.
 
-AlertLevel _1_ is used for sensors that trigger a sensorAlert, but not an urgent one. This can for example be just a notification about an opened door or that the Internet connection is down.
+Alert Level 1 is used for sensors that trigger a Sensor Alert, but not an urgent one. For example, this can be just a notification about an opened door or that the Internet connection is down. This Alert Level is member of every System Profile and thus triggers always.
 
-AlertLevel _2_ is used for sensors that trigger urgent sensorAlerts, such as a break in attempt. These sensors should notify the user immediately and loudly at best.
+Alert Level 2 is used for sensors that trigger urgent Sensor Alerts, such as a break in attempt. These sensors should notify the user immediately and loudly at best. This Alert Level is only member of the System Profile "Activated" and will only trigger if this System Profile is used.
 
 
 ### Configuration File
@@ -218,7 +239,7 @@ The configuration file itself is split into the following parts:
 
 * General
 * Update
-* AlertLevels
+* Alert Levels
 * InternalSensors
 
 In this tutorial, we are going through each of these parts separately and describe why we configured it like that.
@@ -231,36 +252,36 @@ The _general_ section is used for options such as certificate file locations. In
 
 ```xml
 
-	<general>
+    <general>
 
-		<log
-			dir="/home/alertr/server/config/logfiles/"
-			level="INFO" />
+        <log
+            dir="./logfiles/"
+            level="INFO" />
 
-		<server
-			certFile="/home/alertr/server/config/alertr_server.crt"
-			keyFile="/home/alertr/server/config/alertr_server.key"
-			port="44556" />
+        <server
+            certFile="./config/alertr_server.crt"
+            keyFile="./config/alertr_server.key"
+            port="44556" />
 
-		<client
-			useClientCertificates="False"
-			clientCAFile="/absolute/path/to/some_CA.pem" />
+        <client
+            useClientCertificates="False"
+            clientCAFile="/path/to/some_CA.pem" />
 
-		<ssl
-			noSSLv2="True"
-			noSSLv3="True"
-			noTLSv1_0="True"
-			noTLSv1_1="True"
-			noTLSv1_2="False" />
+        <ssl
+            noSSLv2="True"
+            noSSLv3="True"
+            noTLSv1_0="True"
+            noTLSv1_1="True"
+            noTLSv1_2="False" />
 
-		<survey
-			participate="True" />
+        <survey
+            participate="True" />
 
-	</general>
+    </general>
 
 ```
 
-Section _log_ is used to configure the log file setup. The _dir_ attribute sets the directory in which the log files are written to. Please note that this has to be the absolute path to the directory. Make sure it exists and is writable by the user that starts the AlertR server. Otherwise the server will not start. For example, the directory /var/log is usually only writable by the "root" user and users of the group "syslog". If you want the server log files in this directory, please create a sub-directory for the AlertR server log files and set the correct permissions on it. The _level_ attribute sets the log level. Possible values are DEBUG, INFO, WARNING, ERROR, CRITICAL.
+Section _log_ is used to configure the log file setup. The _dir_ attribute sets the directory in which the log files are written to. Make sure it exists and is writable by the user that starts the AlertR server. Otherwise the server will not start. For example, the directory /var/log is usually only writable by the "root" user and users of the group "syslog". If you want the server log files in this directory, please create a sub-directory for the AlertR server log files and set the correct permissions on it. The _level_ attribute sets the log level. Possible values are DEBUG, INFO, WARNING, ERROR, CRITICAL.
 
 Section _server_ is used to configure the server connection setup. The _certFile_ attribute sets the location of the certificate file and the _keyFile_ attribute the location of the corresponding key file. Both files were created during the tutorial (see [Certificate](#tutorial_configuration_cert)). Please make sure that both paths are absolute paths to the files. The _port_ attribute sets the port that is used for the server. In this tutorial, we use the port 44556.
 
@@ -278,84 +299,125 @@ The _update_ section is used for options such as update checking. In our tutoria
 
 ```xml
 
-	<update>
+    <update>
 
-		<server
+        <server
             url="https://raw.githubusercontent.com/sqall01/alertR/master/" />
 
-	</update>
+    </update>
 
 ```
 
 Section _server_ is used to configure the remote update repository. Normally, the default configuration can be used here (which is this repository). The _url_ attribute gives the remote server location of the repository. Only the `https` protocol is allowed here if you want to change it.
 
 
-#### AlertLevels
-<a name="tutorial_configuration_configfile_alertlevels"/>
+#### System Profiles
+<a name="tutorial_configuration_configfile_profiles"/>
 
-The _alertLevels_ section configures the [AlertLevels](#tutorial_configuration_alert_levels). In our tutorial configuration, the section looks like this:
+The _alertLevelprofile_ section configures the [System Profiles](#tutorial_configuration_profiles). In our tutorial configuration, the section looks like this:
 
 ```xml
 
-	<alertLevels>
+    <profile>
 
-		<alertLevel>
+        <profile>
 
-			<general
-				level="0"
-				name="Dummy"
-				triggerAlways="False"
-				triggerAlertTriggered="False"
-				triggerAlertNormal="False" />
+            <general
+                id="0"
+                name="Activated" />
 
-			<instrumentation
-				activated="False"
-				cmd="/path/to/script.py"
-				timeout="10" />
+        </profile>
 
-		</alertLevel>
+        <profile>
 
-		<alertLevel>
+            <general
+                id="1"
+                name="Deactivated" />
 
-			<general
-				level="1"
-				name="Silent Notification"
-				triggerAlways="True"
-				triggerAlertTriggered="True"
-				triggerAlertNormal="True" />
+        </profile>
 
-			<instrumentation
-				activated="False"
-				cmd="/path/to/script.py"
-				timeout="10" />
-
-		</alertLevel>
-
-		<alertLevel>
-
-			<general
-				level="2"
-				name="Urgent Notification"
-				triggerAlways="False"
-				triggerAlertTriggered="True"
-				triggerAlertNormal="True" />
-
-			<instrumentation
-				activated="False"
-				cmd="/path/to/script.py"
-				timeout="10" />
-
-		</alertLevel>
-
-	</alertLevels>
+    </profile>
 
 ```
 
-Each configured alertLevel is set up in its own &lt;alertLevel&gt;...&lt;/alertLevel&gt; context. The context has two main sections: _general_ and _instrumentation_. The following describes the settings of each section.
+Each configured System Profile is set up in its own &lt;profile&gt;...&lt;/profile&gt; context. The context has one section: _general_. The following describes the settings of this section.
 
-Section _general_ is used to configure the basic alertLevel settings. The _level_ attribute gives the unique id of the configured alertLevel. It is just used as an identifier and has no other meaning. For example, a sensor that is a member of this alertLevel uses the _level_ to determine it. The _name_ attribute gives the name of the alertLevel. This name is only used as a description for the user. The _triggerAlways_ attribute determines if the alertLevel should only trigger a sensorAlert if the AlertR system is activated (value "False"), or if it should trigger a sensorAlert without considering if the system is activated or not (value "True"). The _triggerAlertTriggered_ attribute determines if the alertLevel should trigger a sensorAlert for the state "triggered" (i.e., a window was opened). The _triggerAlertNormal_ attribute determines if the alertLevel should trigger a sensorAlert for the state "normal" (i.e., a window was closed again).
+Section _general_ is used to configure the System Profile settings. The _id_ attribute gives the unique id of the configured System Profile. It is used as an identifier and has no other meaning. For example, an Alert Level that is a member of this System Profile uses the _id_ to determine it. Please note, the AlertR system enforces the existence of a System Profile with the id 0. The _name_ attribute gives the name of the System Profile. This name is only used as a description for the user.
 
-Section _instrumentation_ sets up an instrumentation script that can be used by an alertLevel. The _activated_ attribute defines if the a instrumentation is activated. The _cmd_ attribute defines the path of the script, whereas the _timeout_ attribute defines the timeout in seconds of the instrumentation. In our tutorial, we do not use instrumentation. Therefore it is deactivated and the _cmd_ as well as the _timeout_ attribute do not have to be set with meaningful values. If you are interested how instrumentation works and what you can do with it, please refer to the [Instrument Sensor Alerts on the Server](Tutorial-Developer-InstrumentSensorAlerts-Server) tutorial.
+
+#### Alert Levels
+<a name="tutorial_configuration_configfile_alertlevels"/>
+
+The _alertLevels_ section configures the [Alert Levels](#tutorial_configuration_alert_levels). In our tutorial configuration, the section looks like this:
+
+```xml
+
+    <alertLevels>
+
+        <alertLevel>
+
+            <general
+                level="0"
+                name="Dummy"
+                triggerAlertTriggered="False"
+                triggerAlertNormal="False" />
+
+            <instrumentation
+                activated="False"
+                cmd="/path/to/script.py"
+                timeout="10" />
+
+            <profile>0</profile>
+            <profile>1</profile>
+
+        </alertLevel>
+
+        <alertLevel>
+
+            <general
+                level="1"
+                name="Silent Notification"
+                triggerAlertTriggered="True"
+                triggerAlertNormal="True" />
+
+            <instrumentation
+                activated="False"
+                cmd="/path/to/script.py"
+                timeout="10" />
+
+            <profile>0</profile>
+            <profile>1</profile>
+
+        </alertLevel>
+
+        <alertLevel>
+
+            <general
+                level="2"
+                name="Urgent Notification"
+                triggerAlertTriggered="True"
+                triggerAlertNormal="True" />
+
+            <instrumentation
+                activated="False"
+                cmd="/path/to/script.py"
+                timeout="10" />
+
+            <profile>0</profile>
+
+        </alertLevel>
+
+    </alertLevels>
+
+```
+
+Each configured Alert Level is set up in its own &lt;alertLevel&gt;...&lt;/alertLevel&gt; context. The context has two main sections: _general_ and _instrumentation_. The following describes the settings of each section.
+
+Section _general_ is used to configure the basic Alert Level settings. The _level_ attribute gives the unique id of the configured Alert Level. It is used as an identifier and has no other meaning. For example, a sensor that is a member of this Alert Level uses the _level_ to determine it. The _name_ attribute gives the name of the Alert Level. This name is only used as a description for the user. The _triggerAlertTriggered_ attribute determines if the Alert Level should trigger a Sensor Alert event for the state "triggered" (e.g., a window was opened). The _triggerAlertNormal_ attribute determines if the Alert Level should trigger a Sensor Alert event for the state "normal" (e.g., a window was closed again).
+
+Section _instrumentation_ sets up an instrumentation script that can be used by an Alert Level. The _activated_ attribute defines if the a instrumentation is activated. The _cmd_ attribute defines the path of the script, whereas the _timeout_ attribute defines the timeout in seconds of the instrumentation. In our tutorial, we do not use instrumentation. Therefore it is deactivated and the _cmd_ as well as the _timeout_ attribute do not have to be set with meaningful values. If you are interested how instrumentation works and what you can do with it, please refer to the [Instrument Sensor Alerts on the Server](Tutorial-Developer-InstrumentSensorAlerts-Server) tutorial.
+
+Section _profile_ is used to configure the System Profiles this Alert Level is a member of.
 
 
 #### Internal Sensors
@@ -365,56 +427,56 @@ The _internalSensors_ section is used for options that configure the internal se
 
 ```xml
 
-	<internalSensors>
+    <internalSensors>
 
-		<sensorTimeout
-			activated="True"
-			description="Internal: Sensor Timeout">
+        <sensorTimeout
+            activated="True"
+            description="Internal: Sensor Timeout">
 
-			<alertLevel>0</alertLevel>
-			<alertLevel>1</alertLevel>
+            <alertLevel>0</alertLevel>
+            <alertLevel>1</alertLevel>
 
-		</sensorTimeout>
+        </sensorTimeout>
 
-		<nodeTimeout
-			activated="True"
-			description="Internal: Node Timeout">
+        <nodeTimeout
+            activated="True"
+            description="Internal: Node Timeout">
 
-			<alertLevel>0</alertLevel>
-			<alertLevel>1</alertLevel>
+            <alertLevel>0</alertLevel>
+            <alertLevel>1</alertLevel>
 
-		</nodeTimeout>
+        </nodeTimeout>
 
-		<alertSystemActive
-			activated="True"
-			description="Internal: Alert System Active">
+        <profileChange
+            activated="True"
+            description="Internal: Profile Change">
 
-			<alertLevel>0</alertLevel>
+            <alertLevel>0</alertLevel>
 
-		</alertSystemActive>
+        </profileChange>
 
-		<versionInformer
-			activated="True"
-			description="Internal: Version Informer"
-			interval="86400">
+        <versionInformer
+            activated="True"
+            description="Internal: Version Informer"
+            interval="86400">
 
-			<alertLevel>0</alertLevel>
+            <alertLevel>0</alertLevel>
 
-		</versionInformer>
+        </versionInformer>
 
-	</internalSensors>
+    </internalSensors>
 
 ```
 
-Each configured internal sensor is set up in its own context. Currently, there are only the following internal sensors: _sensorTimeout_, _nodeTimeout_, _alertSystemActive_ and _versionInformer_. The following describes the settings of each sensor.
+Each configured internal sensor is set up in its own context. Currently, there are only the following internal sensors: _sensorTimeout_, _nodeTimeout_, _profileChange_ and _versionInformer_. The following describes the settings of each sensor.
 
-Section _sensorTimeout_ is used to configure the internal sensor that triggers a sensorAlert if a sensor of the system times out (sensorAlert with state "triggered" when a sensor times out and a sensorAlert with state "normal" if the sensor reconnects). The _activated_ attribute determines if this sensor is activated or not. The _description_ attribute sets the description for this sensor that is shown on each client. To set up the alertLevels which should be triggered by this sensor, a list of alertLevels is given (at least one has to be set). Obviously, the configured alertLevel has to exist.
+Section _sensorTimeout_ is used to configure the internal sensor that triggers a Sensor Alert if a sensor of the system times out (Sensor Alert with state "triggered" when a sensor times out and a Sensor Alert with state "normal" if the sensor reconnects). The _activated_ attribute determines if this sensor is activated or not. The _description_ attribute sets the description for this sensor that is shown on each client. To set up the Alert Levels which should be triggered by this sensor, a list of Alert Levels is given (at least one has to be set). Obviously, the configured Alert Level has to exist.
 
-Section _nodeTimeout_ is used to configure the internal sensor that triggers a sensorAlert if a node of the system times out (sensorAlert with state "triggered" when a node times out and a sensorAlert with state "normal" if the node reconnects). The AlertR server only checks the nodes that are configured as "persistent". Non-persistent nodes are allowed to disconnect from the system. The _activated_ attribute determines if this sensor is activated or not. The _description_ attribute sets the description for this sensor that is shown on each client. To set up the alertLevels which should be triggered by this sensor, a list of alertLevels is given (at least one has to be set). Obviously, the configured alertLevel has to exist.
+Section _nodeTimeout_ is used to configure the internal sensor that triggers a Sensor Alert if a node of the system times out (Sensor Alert with state "triggered" when a node times out and a Sensor Alert with state "normal" if the node reconnects). The AlertR server only checks the nodes that are configured as "persistent". Non-persistent nodes are allowed to disconnect from the system. The _activated_ attribute determines if this sensor is activated or not. The _description_ attribute sets the description for this sensor that is shown on each client. To set up the Alert Levels which should be triggered by this sensor, a list of Alert Levels is given (at least one has to be set). Obviously, the configured Alert Level has to exist.
 
-Section _alertSystemActive_ is used to configure the internal sensor that triggers a sensorAlert if the alarm system is activated (sensorAlert with state "triggered" is sent) and deactivated (sensorAlert with state "normal" is sent). This can be used to instrument the activation/deactivation of the alarm system. The _activated_ attribute determines if this sensor is activated or not. The _description_ attribute sets the description for this sensor that is shown on each client. To set up the alertLevels which should be triggered by this sensor, a list of alertLevels is given (at least one has to be set). Obviously, the configured alertLevel has to exist.
+Section _profileChange_ is used to configure the internal sensor that triggers a Sensor Alert if the System Profile that is used is changed (Sensor Alert with state "triggered" is sent and the ID of the used System Profile as data). This can be used to instrument the change of the System Profile. More specifically, in the our tutorial the activation/deactivation of the alarm system. The _activated_ attribute determines if this sensor is activated or not. The _description_ attribute sets the description for this sensor that is shown on each client. To set up the Alert Levels which should be triggered by this sensor, a list of Alert Levels is given (at least one has to be set). Obviously, the configured Alert Level has to exist.
 
-Section _versionInformer_ is used to configure the internal sensor that triggers a sensorAlert when a new version of an AlertR instance is available. When this is activated, the online repository that was set up in the [update section](#tutorial_configuration_configfile_update) is regularly checked for new versions. This not only checks for a new version for the server, but also for all connected clients. The _activated_ attribute determines if this sensor is activated or not. The _description_ attribute sets the description for this sensor that is shown on each client. The _interval_ attribute gives the interval in seconds in which the online repository is checked. To set up the alertLevels which should be triggered by this sensor, a list of alertLevels is given (at least one has to be set). Obviously, the configured alertLevel has to exist.
+Section _versionInformer_ is used to configure the internal sensor that triggers a Sensor Alert when a new version of an AlertR instance is available. When this is activated, the online repository that was set up in the [update section](#tutorial_configuration_configfile_update) is regularly checked for new versions. This not only checks for a new version for the server, but also for all connected clients. The _activated_ attribute determines if this sensor is activated or not. The _description_ attribute sets the description for this sensor that is shown on each client. The _interval_ attribute gives the interval in seconds in which the online repository is checked. To set up the Alert Levels which should be triggered by this sensor, a list of Alert Levels is given (at least one has to be set). Obviously, the configured Alert Level has to exist.
 
 
 ### Users Management
@@ -424,11 +486,11 @@ The AlertR server needs to authenticate the clients that connect to the server. 
 
 At the moment, only a .csv file is supported for the user authentication. In order to keep it as transparent as possible, the AlertR server has an additional script called `manageUsers.py` to manage the users. It is placed directly in the installation directory.
 
-Let us assume you want the Raspberry Pi sensor client as a client of your AlertR system. It should have the username `client_raspi_kitchen` and password `totally_secret_pw`. First we have to get the instance of it.
+Let us assume you want the Raspberry Pi sensor client as a client of your AlertR system. It should have the username `client_raspi_kitchen` and password `totally_secret_pw`. First, we have to get the instance name of it.
 
 ```bash
 
-alertr@towel:~$ python3 alertRinstaller.py -l
+alertr@towel:~$ ./alertRinstaller.py -l
 
 [...]
 AlertR Sensor Client Raspberry Pi
@@ -440,7 +502,7 @@ Type:
 sensor
 
 Version:
-0.600-0
+0.800-0
 
 Dependencies:
 1: RPi.GPIO (lowest version: 0.5.2)
@@ -450,11 +512,11 @@ Description:
 
 ```
 
-As we can see, the instance is "sensorClientRaspberryPi". In order to add it, we can use the prompt provided by `manageUsers.py` or directly via arguments. When adding it via the prompt, it looks like the following:
+As we can see, the instance name is "sensorClientRaspberryPi". In order to add it, we can use the prompt provided by `manageUsers.py` or directly via arguments. When adding it via the prompt, it looks like the following:
 
 ```bash
 
-alertr@towel:/home/alertr/server# python3 manageUsers.py -a
+alertr@towel:/home/alertr/server# ./manageUsers.py -a
 
 Please make sure that the AlertR Server is not running while adding a user.
 Otherwise it can lead to an inconsistent state and a corrupted database.
@@ -503,7 +565,7 @@ If we want to add the credentials without the prompt, we can just use the argume
 
 ```bash
 
-alertr@towel:/home/alertr/server# python3 manageUsers.py -a -u client_raspi_kitchen -p totally_secret_pw -t sensor -i sensorClientRaspberryPi
+alertr@towel:/home/alertr/server# ./manageUsers.py -a -u client_raspi_kitchen -p totally_secret_pw -t sensor -i sensorClientRaspberryPi
 
 Please make sure that the AlertR Server is not running while adding a user.
 Otherwise it can lead to an inconsistent state and a corrupted database.
