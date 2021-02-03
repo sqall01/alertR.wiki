@@ -1,6 +1,6 @@
 # Tutorial - AlertR Alert Client Push Notification
 
-(For version 0.600)
+(For version 0.800)
 
 This tutorial describes the basic configuration of the AlertR Alert Client Push Notification. It can be used as foundation to develop an own AlertR system setup. This tutorial assumes you have set up the AlertR Server according to the provided [Server Tutorial](Tutorial-Server) and read the [Push Notification Service Description](Infrastructure#infrastructure_push).
 
@@ -12,7 +12,7 @@ This tutorial describes the basic configuration of the AlertR Alert Client Push 
 * [Configuration](#tutorial_configuration)
   * [Certificate](#tutorial_configuration_cert)
   * [User Credentials](#tutorial_configuration_usercreds)
-  * [AlertLevels](#tutorial_configuration_alert_levels)
+  * [Alert Levels](#tutorial_configuration_alert_levels)
   * [Message Templates](#tutorial_configuration_msgtemplates)
   * [Configuration File](#tutorial_configuration_configfile)
     * [General](#tutorial_configuration_configfile_general)
@@ -34,7 +34,7 @@ The client is described as the following by the installation:
 
 ```bash
 
-sqall@towel:~$ python3 alertRinstaller.py -l
+sqall@towel:~$ ./alertRinstaller.py -l
 
 [...]
 AlertR Alert Client Push Notification
@@ -46,7 +46,7 @@ Type:
 alert
 
 Version:
-0.700-0
+0.800-0
 
 Dependencies:
 1: requests (pip packet: requests) (lowest version: 2.20.0)
@@ -111,7 +111,9 @@ alertr@towel:~$ wget https://raw.githubusercontent.com/sqall01/alertR/master/ale
 
 alertr@towel:~$ mkdir alertClientPushNotification
 
-alertr@towel:~$ python3 alertRinstaller.py -i alertClientPushNotification -t ./alertClientPushNotification/
+alertr@towel:~$ chmod 755 alertRinstaller.py
+
+alertr@towel:~$ ./alertRinstaller.py -i alertClientPushNotification -t ./alertClientPushNotification/
 
 ```
 
@@ -141,7 +143,7 @@ The client has to authenticate itself before it can work with the server. Theref
 
 ```bash
 
-alertr@towel:/home/alertr/server# python3 manageUsers.py -a -u user_alert_push -p password_alert_push -t alert -i alertClientPushNotification
+alertr@towel:/home/alertr/server# ./manageUsers.py -a -u user_alert_push -p password_alert_push -t alert -i alertClientPushNotification
 
 Please make sure that the AlertR Server is not running while adding a user.
 Otherwise it can lead to an inconsistent state and a corrupted database.
@@ -151,19 +153,19 @@ Are you sure to continue?
 ```
 
 
-### AlertLevels
+### Alert Levels
 <a name="tutorial_configuration_alert_levels"/>
 
-This tutorial assumes the alert levels configured in the [AlertR Server tutorial](Tutorial-Server#tutorial_configuration_alert_levels). The client will use the following for its configuration:
+This tutorial assumes the Alert Levels configured in the [AlertR Server tutorial](Tutorial-Server#tutorial_configuration_alert_levels). The client will use the following for its configuration:
 
-| AlertLevel   | Name                | Functionality                         |
-|:------------:|:-------------------:|:-------------------------------------:|
-| 1            | Silent Notification | Used to silently notify the user.     |
-| 2            | Urgent Notification | Used to "loudly" notify the user.     |
+| Alert Level   | Name                | Profiles               | Functionality                         |
+|:------------:|:-------------------:|:----------------------:|:-------------------------------------:|
+| 1            | Silent Notification | Activated, Deactivated | Used to silently notify the user.     |
+| 2            | Urgent Notification | Activated              | Used to "loudly" notify the user.     |
 
-AlertLevel _1_ is used for sensors that trigger a sensorAlert, but not an urgent one. This alertLevel triggers always despite if the alarm system is activated or not.
+Alert Level 1 is used for sensors that trigger a Sensor Alert, but not an urgent one. This Alert Level is member of every System Profile and thus triggers always.
 
-AlertLevel _2_ is used for sensors that trigger urgent sensorAlerts, such as a break in attempt. These sensors should notify the user immediately and loudly at best.
+Alert Level 2 is used for sensors that trigger urgent Sensor Alerts, such as a break in attempt. These sensors should notify the user immediately and loudly at best. This Alert Level is only member of the System Profile "Activated" and will only trigger if this System Profile is used.
 
 
 ### Message Templates
@@ -258,18 +260,18 @@ The _general_ section is used for options such as certificate file location. In 
 	<general>
 
 		<log
-			file="/home/alertr/alertClientPushNotification/config/logfile.log"
+			file="./logfile.log"
 			level="INFO" />
 
 		<server
 			host="localhost"
 			port="44556"
-			caFile="/home/alertr/alertClientPushNotification/config/alertr_server.crt" />
+			caFile="./config/alertr_server.crt" />
 
 		<client
 			certificateRequired="False"
-			certFile="/absolute/path/to/client.crt"
-			keyFile="/absolute/path/to/client.key" />
+			certFile="/path/to/client.crt"
+			keyFile="/path/to/client.key" />
 
 		<credentials
 			username="user_alert_push"
@@ -290,7 +292,7 @@ Section _client_ is used to configure the client connection setup. The _certific
 
 Section _credentials_ is used to configure the login credentials of this client. The credentials were configured in a previous step of this [Tutorial](#tutorial_configuration_usercreds) and must be the same as in this configuration file.
 
-Section _connection_ is used to configure the connection to the server. The _persistent_ attribute is used to configure if the connection to the server has to be persistent. This means that if the client disconnects, a sensorAlert is created by the server.
+Section _connection_ is used to configure the connection to the server. The _persistent_ attribute is used to configure if the connection to the server has to be persistent. This means that if the client disconnects, a Sensor Alert is created by the server.
 
 
 #### SMTP
@@ -362,7 +364,7 @@ The _alerts_ section configures the alerts of this client. In our tutorial confi
 				channel="normal_alarms"
 				secret="MyComplicatedMsgSecret"
 				subject="Info: $SENSORDESC$"
-				templateFile="/home/alertr/alertClientPushNotification/config/info_template.msg" />
+				templateFile="./config/info_template.msg" />
 
 		</alert>
 
@@ -378,7 +380,7 @@ The _alerts_ section configures the alerts of this client. In our tutorial confi
 				channel="important_alarms"
 				secret="MyComplicatedMsgSecret"
 				subject="Alarm: $SENSORDESC$"
-				templateFile="/home/alertr/alertClientPushNotification/config/alarm_template.msg" />
+				templateFile="./config/alarm_template.msg" />
 
 		</alert>
 
@@ -392,7 +394,7 @@ Each configured alert is set up in its own &lt;alert&gt;...&lt;/alert&gt; contex
 
 Section _general_ is used to configure the basic alert settings. The _id_ attribute gives the local id of the configured alert. This id has to be unique for each alert of this client. Since we configure two alerts, we give them the id 0 and 1. The _description_ attribute gives a short description of the alert.
 
-The _alertLevel_ sections set the alertLevel the alerts are triggered by. In our tutorial, one alert triggers by alertLevel 1 and one alert triggers by alertLevel 2.
+The _alertLevel_ sections set the Alert Level the alerts are triggered by. In our tutorial, one alert triggers by Alert Level 1 and one alert triggers by Alert Level 2.
 
 Section _push_ configures the push notification alert settings. The _channel_ attribute sets the channel on which the notification is sent. This is used to give you the possibility to reach multiple Android devices at once. For more detailed information about channels, please read the corresponding [wiki article](Infrastructure#infrastructure_push). In our tutorial, we use two channels. One for an more verbose information notification and one for an alarm notification. The _secret_ attribute sets the secret that is used to encrypt your notification for the end-to-end encryption. This is important to prevent other users (or the alertr.de push server or google services) to read your notifications. The same value has also to be configured on all your Android devices. The _subject_ attribute sets the subject of the notification. For the subject, you can also use keywords that are replaced by the corresponding values of the received sensor alert. In this tutorial, we use the keyword "$SENSORDESC$" which is replaced by the description of the sensor alert. For a complete list of keywords, please take a look at the "config/example_template.msg" of your client installation. The _templateFile_ sets the location of the message template that is used to create the message of the notification. In this tutorial, two different templates are used. Both template files were created earlier in this tutorial ([Message Templates](#tutorial_configuration_msgtemplates)).
 
@@ -433,7 +435,7 @@ The "Number of Notifications" setting sets the number of notifications that is s
 After the AlertR client and the Android app are configured, we can send a test notification. For this, the AlertR client provides a testing script that uses your AlertR client configuration to send messages. The "testPushConfiguration.py" script is located in the installation directory of your installation. With the following command we can execute it:
 
 ```bash
-alertr@towel:~/alertClientPushNotification$ python3 testPushConfiguration.py
+alertr@towel:~/alertClientPushNotification$ ./testPushConfiguration.py
 
 ```
 
