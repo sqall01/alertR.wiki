@@ -38,13 +38,13 @@ What does this mean in our scenario? Well, the bedroom window triggers the Senso
 ## Configuration
 <a name="tutorial_configuration"/>
 
-So, how do we actually set everything up. Well, first we have to define the Alert Level we configure in the server. We use the following configuration:
+So, how do we actually set everything up. Well, we use the alarm system context from our [AlertR Server tutorial](Tutorial-Server) for the System Profiles and define new Alert Levels. We use the following configuration:
 
-| Alert Level   | Name                | Functionality                         |
-|:------------:|:-------------------:|:-------------------------------------:|
-| 1            | Window Reminder     | Used to remind about open window      |
+| Alert Level  | Name                | Profiles               | Functionality                         |
+|:------------:|:-------------------:|:----------------------:|:-------------------------------------:|
+| 1            | Window Reminder     | Activated, Deactivated | Used to remind about open window.     |
 
-Alert Level 1 is used to trigger our processing script that instruments the event that the window was opened. Since the processing is done on the server (in contrast to the [instrumentation using a combination of clients](Tutorial-Developer-InstrumentSensorAlerts-Client)), we can also use this Alert Level to perform the action of notifying us about the open window by a push notification, playing a sound or whatever else we want.
+Alert Level 1 is used to trigger our processing script that instruments the event that the window was opened. Since the processing is done on the server (in contrast to the [instrumentation using a combination of clients](Tutorial-Developer-InstrumentSensorAlerts-Client)), we can also use this Alert Level to perform the action of notifying us about the open window by a push notification, playing a sound or whatever else we want. This Alert Level is member of both System Profiles and thus triggers always.
 
 
 ### AlertR Server
@@ -69,6 +69,10 @@ The Alert Level configuration of the server then looks something like this:
                 activated="True"
                 cmd="./scripts/reminder_window.py"
                 timeout="630" />
+
+            <profile>0</profile>
+            <profile>1</profile>
+
         </alertLevel>
 
     </alertLevels>

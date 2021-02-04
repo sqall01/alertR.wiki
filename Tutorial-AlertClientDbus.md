@@ -152,7 +152,7 @@ Are you sure to continue?
 
 This tutorial assumes the Alert Levels configured in the [AlertR Server tutorial](Tutorial-Server#tutorial_configuration_alert_levels). The client will use the following for its configuration:
 
-| Alert Level   | Name                | Profiles               | Functionality                         |
+| Alert Level  | Name                | Profiles               | Functionality                         |
 |:------------:|:-------------------:|:----------------------:|:-------------------------------------:|
 | 1            | Silent Notification | Activated, Deactivated | Used to silently notify the user.     |
 | 2            | Urgent Notification | Activated              | Used to "loudly" notify the user.     |

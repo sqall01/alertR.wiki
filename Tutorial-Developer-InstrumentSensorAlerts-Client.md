@@ -42,16 +42,16 @@ What does this mean in our scenario? Well, the bedroom window triggers the Senso
 ## Configuration
 <a name="tutorial_configuration"/>
 
-So, how do we actually set everything up. Well, first we have to define the Alert Levels we configure in the server. We use the following configuration:
+So, how do we actually set everything up. Well, we use the alarm system context from our [AlertR Server tutorial](Tutorial-Server) for the System Profiles and define new Alert Levels. We use the following configuration:
 
-| Alert Level   | Name                | Functionality                         |
-|:------------:|:-------------------:|:-------------------------------------:|
-| 1            | Window Opened       | Used to signaling a open window       |
-| 2            | Window Reminder     | Used to remind about open window      |
+| Alert Level  | Name                | Profiles               | Functionality                         |
+|:------------:|:-------------------:|:----------------------:|:-------------------------------------:|
+| 1            | Window Opened       | Activated, Deactivated | Used to signaling a open window.      |
+| 2            | Window Reminder     | Activated, Deactivated | Used to remind about open window.     |
 
-Alert Level 1 is used to trigger our processing script that instruments the event that the window was opened.
+Alert Level 1 is used to trigger our processing script that instruments the event that the window was opened. This Alert Level is member of both System Profiles and thus triggers always.
 
-Alert Level 2 is used by our instrumentation script to be triggered. This can for example notify us about the open window by a push notification, playing a sound or whatever else we want.
+Alert Level 2 is used by our instrumentation script to be triggered. This can for example notify us about the open window by a push notification, playing a sound or whatever else we want. This Alert Level is member of both System Profiles and thus triggers always.
 
 
 ### AlertR Server
@@ -77,6 +77,9 @@ The Alert Level configuration of the server then looks something like this:
                 cmd="/path/to/script.py"
                 timeout="10" />
 
+            <profile>0</profile>
+            <profile>1</profile>
+
         </alertLevel>
 
         <alertLevel>
@@ -92,6 +95,9 @@ The Alert Level configuration of the server then looks something like this:
                 activated="False"
                 cmd="/path/to/script.py"
                 timeout="10" />
+
+            <profile>0</profile>
+            <profile>1</profile>
 
         </alertLevel>
 

@@ -1,6 +1,6 @@
 # Tutorial - AlertR Manager Client Console
 
-(For version 0.600)
+(For version 0.800)
 
 This tutorial describes the basic configuration of the AlertR Manager Client Console. It can be used as foundation to develop an own AlertR system setup. This tutorial assumes you have set up the AlertR Server according to the provided [Server Tutorial](Tutorial-Server).
 
@@ -26,7 +26,7 @@ The client is described as the following by the installation:
 
 ```bash
 
-sqall@towel:~$ python3 alertRinstaller.py -l
+sqall@towel:~$ ./alertRinstaller.py -l
 
 [...]
 AlertR Manager Client Console
@@ -38,7 +38,7 @@ Type:
 manager
 
 Version:
-0.700-0
+0.800-0
 
 Dependencies:
 1: requests (pip packet: requests) (lowest version: 2.20.0)
@@ -72,7 +72,9 @@ sqall@towel:~$ wget https://raw.githubusercontent.com/sqall01/alertR/master/aler
 
 sqall@towel:~$ mkdir managerClientConsole
 
-sqall@towel:~$ python3 alertRinstaller.py -i managerClientConsole -t ./managerClientConsole/
+sqall@towel:~$ chmod 755 alertRinstaller.py
+
+sqall@towel:~$ ./alertRinstaller.py -i managerClientConsole -t ./managerClientConsole/
 
 ```
 
@@ -96,7 +98,7 @@ The client has to authenticate itself before it can work with the server. Theref
 
 ```bash
 
-alertr@towel:/home/alertr/server# python3 manageUsers.py -a -u user_console -p password_console -t manager -i managerClientConsole
+alertr@towel:/home/alertr/server# ./manageUsers.py -a -u user_console -p password_console -t manager -i managerClientConsole
 
 Please make sure that the AlertR Server is not running while adding a user.
 Otherwise it can lead to an inconsistent state and a corrupted database.
@@ -139,18 +141,18 @@ The _general_ section is used for options such as certificate file location. In 
 	<general>
 
 		<log
-			file="/home/sqall/managerClientConsole/config/logfile.log"
+			file="./logfile.log"
 			level="INFO" />
 
 		<server
 			host="localhost"
 			port="44556"
-			caFile="/home/sqall/managerClientConsole/config/alertr_server.crt" />
+			caFile="./config/alertr_server.crt" />
 
 		<client
 			certificateRequired="False"
-			certFile="/absolute/path/to/client.crt"
-			keyFile="/absolute/path/to/client.key" />
+			certFile="/path/to/client.crt"
+			keyFile="/path/to/client.key" />
 
 		<credentials
 			username="user_console"
@@ -171,7 +173,7 @@ Section _client_ is used to configure the client connection setup. The _certific
 
 Section _credentials_ is used to configure the login credentials of this client. The credentials were configured in a previous step of this [Tutorial](#tutorial_configuration_usercreds) and must be the same as in this configuration file.
 
-Section _connection_ is used to configure the connection to the server. The _persistent_ attribute is used to configure if the connection to the server has to be persistent. This means that if the client disconnects, a sensorAlert is created by the server.
+Section _connection_ is used to configure the connection to the server. The _persistent_ attribute is used to configure if the connection to the server has to be persistent. This means that if the client disconnects, a Sensor Alert is created by the server.
 
 
 #### SMTP
@@ -248,7 +250,7 @@ The context has two main sections: _general_ and _console_. The following descri
 
 Section _general_ is used to configure the basic manager settings. The _description_ attribute gives the description of this manager client.
 
-Section _console_ is used to configure the graphical properties of the console. The _timeShowSensorAlert_ attribute sets the time in seconds that received sensorAlerts are displayed in a list before they are removed. The _maxCountShowSensorAlert_ attribute sets the number of shown sensorAlerts in the list before the oldest is removed. The _maxCountShowSensorsPerPage_, _maxCountShowAlertsPerPage_, _maxCountShowManagersPerPage_, and _maxCountShowAlertLevelsPerPage_ attributes sets the number of items (sensors, alerts, managers, and alertLevels) shown on a page.
+Section _console_ is used to configure the graphical properties of the console. The _timeShowSensorAlert_ attribute sets the time in seconds that received Sensor Alerts are displayed in a list before they are removed. The _maxCountShowSensorAlert_ attribute sets the number of shown sensorAlerts in the list before the oldest is removed. The _maxCountShowSensorsPerPage_, _maxCountShowAlertsPerPage_, _maxCountShowManagersPerPage_, and _maxCountShowAlertLevelsPerPage_ attributes sets the number of items (sensors, alerts, managers, and alertLevels) shown on a page.
 
 
 ### Starting the Client

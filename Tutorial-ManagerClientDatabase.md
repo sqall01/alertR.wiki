@@ -1,6 +1,6 @@
 # Tutorial - AlertR Manager Client Database
 
-(For version 0.600)
+(For version 0.800)
 
 This tutorial describes the basic configuration of the AlertR Manager Client Database. It can be used as foundation to develop an own AlertR system setup. This tutorial assumes you have set up the AlertR Server according to the provided [Server Tutorial](Tutorial-Server).
 
@@ -30,7 +30,7 @@ The client is described as the following by the installation:
 
 ```bash
 
-sqall@towel:~$ python3 alertRinstaller.py -l
+sqall@towel:~$ ./alertRinstaller.py -l
 
 [...]
 AlertR Manager Client Database
@@ -42,7 +42,7 @@ Type:
 manager
 
 Version:
-0.700-0
+0.800-0
 
 Dependencies:
 1: requests (pip packet: requests) (lowest version: 2.20.0)
@@ -62,13 +62,13 @@ In order to install the AlertR Manager Client Database, we first have to fulfill
 
 ```bash
 
-root@towel:/home/sqall# apt-get install python3-pip libmysqlclient-dev
+root@towel:/home/sqall# apt-get install python3-pip default-libmysqlclient-dev
 
 root@towel:/home/sqall# pip3 install mysqlclient requests
 
 ```
 
-**IMPORTANT NOTE**: On newer Debian like machines the package `libmysqlclient-dev` is replaced with `default-libmysqlclient-dev`. If you cannot install the former one, just install the latter.
+**IMPORTANT NOTE**: On older Debian like machines the package `default-libmysqlclient-dev` replaces `libmysqlclient-dev`. If you cannot install the former one, just install the latter.
 
 It is always a good idea to have an own user for a daemon. Therefore, we create a user that runs the AlertR Manager Client Database called `alertr`:
 
@@ -109,7 +109,9 @@ alertr@towel:~$ wget https://raw.githubusercontent.com/sqall01/alertR/master/ale
 
 alertr@towel:~$ mkdir managerClientDatabase
 
-alertr@towel:~$ python3 alertRinstaller.py -i managerClientDatabase -t ./managerClientDatabase/
+alertr@towel:~$ chmod 755 alertRinstaller.py
+
+alertr@towel:~$ ./alertRinstaller.py -i managerClientDatabase -t ./managerClientDatabase/
 
 ```
 
@@ -161,7 +163,7 @@ The client has to authenticate itself before it can work with the server. Theref
 
 ```bash
 
-alertr@towel:/home/alertr/server# python3 manageUsers.py -a -u user_database -p password_database -t manager -i managerClientDatabase
+alertr@towel:/home/alertr/server# ./manageUsers.py -a -u user_database -p password_database -t manager -i managerClientDatabase
 
 Please make sure that the AlertR Server is not running while adding a user.
 Otherwise it can lead to an inconsistent state and a corrupted database.
@@ -204,18 +206,18 @@ The _general_ section is used for options such as certificate file location. In 
 	<general>
 
 		<log
-			file="/home/sqall/managerClientDatabase/config/logfile.log"
+			file="./logfile.log"
 			level="INFO" />
 
 		<server
 			host="localhost"
 			port="44556"
-			caFile="/home/sqall/managerClientDatabase/config/alertr_server.crt" />
+			caFile="./config/alertr_server.crt" />
 
 		<client
 			certificateRequired="False"
-			certFile="/absolute/path/to/client.crt"
-			keyFile="/absolute/path/to/client.key" />
+			certFile="/path/to/client.crt"
+			keyFile="/path/to/client.key" />
 
 		<credentials
 			username="user_database"
@@ -228,15 +230,15 @@ The _general_ section is used for options such as certificate file location. In 
 
 ```
 
-Section _log_ is used to configure the log file setup. The _file_ attribute sets the location for the log file. Please note that this has to be the absolute path to the location. Make sure it exists and is writable by the user that starts the AlertR client. Otherwise the client will not start. For example, the directory /var/log is usually only writable by the "root" user and users of the group "syslog". If you want the client log file in this directory, please create a sub-directory for the AlertR client log file and set the correct permissions on it. The _level_ attribute sets the log level. Possible values are DEBUG, INFO, WARNING, ERROR, CRITICAL.
+Section _log_ is used to configure the log file setup. The _file_ attribute sets the location for the log file. Make sure it exists and is writable by the user that starts the AlertR client. Otherwise the client will not start. For example, the directory /var/log is usually only writable by the "root" user and users of the group "syslog". If you want the client log file in this directory, please create a sub-directory for the AlertR client log file and set the correct permissions on it. The _level_ attribute sets the log level. Possible values are DEBUG, INFO, WARNING, ERROR, CRITICAL.
 
-Section _server_ is used to configure the server connection setup. The _host_ and _port_ attribute sets the address and port of the AlertR server. The port was previously configured in the [server configuration file](Tutorial-Server#tutorial_configuration_configfile_general). The address can either be a name that can be resolved by the DNS system or an IP address. The _caFile_ attribute sets the location of the certificate file that is used to authenticate the server (see [Certificate](#tutorial_configuration_cert)). Please make sure that the location is an absolute path to the file.
+Section _server_ is used to configure the server connection setup. The _host_ and _port_ attribute sets the address and port of the AlertR server. The port was previously configured in the [server configuration file](Tutorial-Server#tutorial_configuration_configfile_general). The address can either be a name that can be resolved by the DNS system or an IP address. The _caFile_ attribute sets the location of the certificate file that is used to authenticate the server (see [Certificate](#tutorial_configuration_cert)).
 
 Section _client_ is used to configure the client connection setup. The _certificateRequired_ attribute determines if the client needs a certificate to connect to the server or not. The _certFile_ and _keyFile_ are used to determine the client certificate and key file. Since this tutorial is not using client certificates, we do not have to set sane values here.
 
 Section _credentials_ is used to configure the login credentials of this client. The credentials were configured in a previous step of this [Tutorial](#tutorial_configuration_usercreds) and must be the same as in this configuration file.
 
-Section _connection_ is used to configure the connection to the server. The _persistent_ attribute is used to configure if the connection to the server has to be persistent. This means that if the client disconnects, a sensorAlert is created by the server.
+Section _connection_ is used to configure the connection to the server. The _persistent_ attribute is used to configure if the connection to the server has to be persistent. This means that if the client disconnects, a Sensor Alert is created by the server.
 
 
 #### SMTP
@@ -307,7 +309,7 @@ The _manager_ section configures special options of this client. In our tutorial
 
 		<server
 			activated="True"
-			unixSocketFile="/home/sqall/managerClientDatabase/config/localsocket" />
+			unixSocketFile="./config/localsocket" />
 
 		<options
 			sensorAlertLifeSpan="10" />
@@ -324,7 +326,7 @@ Section _storage_ sets the database settings. The _method_ attribute sets the da
 
 Section _server_ sets up a local socket server that can be used by external applications to talk back to the AlertR system. The _activated_ attribute sets if the server is activated or not. The _unixSocketFile_ attribute sets the location of the local socket file.
 
-Section _options_ configures some settings that are used for the behavior of the client. The _sensorAlertLifeSpan_ attribute sets the number of days a sensorAlert is kept in the database before it is removed.
+Section _options_ configures some settings that are used for the behavior of the client. The _sensorAlertLifeSpan_ attribute sets the number of days a Sensor Alert is kept in the database before it is removed.
 
 
 ### Autostart
