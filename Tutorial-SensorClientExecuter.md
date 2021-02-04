@@ -1,6 +1,6 @@
 # Tutorial - AlertR Sensor Client Executer
 
-(For version 0.600)
+(For version 0.800)
 
 This tutorial describes the basic configuration of the AlertR Sensor Client Executer. It can be used as foundation to develop an own AlertR system setup. This tutorial assumes you have set up the AlertR Server according to the provided [Server Tutorial](Tutorial-Server).
 
@@ -10,7 +10,7 @@ This tutorial describes the basic configuration of the AlertR Sensor Client Exec
 * [Configuration](#tutorial_configuration)
   * [Certificate](#tutorial_configuration_cert)
   * [User Credentials](#tutorial_configuration_usercreds)
-  * [AlertLevels](#tutorial_configuration_alert_levels)
+  * [Alert Levels](#tutorial_configuration_alert_levels)
   * [Configuration File](#tutorial_configuration_configfile)
     * [General](#tutorial_configuration_configfile_general)
     * [SMTP](#tutorial_configuration_configfile_smtp)
@@ -29,25 +29,25 @@ The client is described as the following by the installation:
 
 ```bash
 
-sqall@towel:~$ python3 alertRinstaller.py -l
+sqall@towel:~$ ./alertRinstaller.py -l
 
 [...]
-AlertR Sensor Client FIFO
--------------------------
+AlertR Sensor Client Executer
+-----------------------------
 Instance:
-sensorClientFIFO
+sensorClientExecuter
 
 Type:
 sensor
 
 Version:
-0.700-0
+0.800-0
 
 Dependencies:
 1: requests (pip packet: requests) (lowest version: 2.20.0)
 
 Description:
-This client is build for the integration of already developed scripts or other software into the AlertR system as a sensor. For each sensor it creates a FIFO file on the file system and monitors it. Other scripts/programs can write into the FIFO file to change the state of the associated sensor. For example, you can use a cronjob to write into the FIFO file at specific times to trigger a sensor event, or the ISC DHCP server can write into the FIFO file each time a client in a specific subnet requests an IP address, or a script can read the temperature of your thermostat periodically and can write it into the FIFO file. The possibilities to use this client to integrate other components into the AlertR system are endless.
+This client handles scripts as sensors and informs the AlertR system if a sensor has triggered and/or the state of a sensor has changed. This means it executes configured scripts in an interval. Each sensor is basically a cronjob for the AlertR system. The sensor has two options to be triggered: 1) The sensor is triggered if the script exits with an exit code not equal to 0 or a time out. 2) The script outputs that the sensor should be triggered with the help of a well-defined protocol or a time out (see the developer tutorials for examples). For instance, you can execute a script that checks if the Internet connection is available and which triggers if no Internet connection is up.
 [...]
 
 ```
@@ -105,7 +105,9 @@ alertr@towel:~$ wget https://raw.githubusercontent.com/sqall01/alertR/master/ale
 
 alertr@towel:~$ mkdir sensorClientExecuter
 
-alertr@towel:~$ python3 alertRinstaller.py -i sensorClientExecuter -t ./sensorClientExecuter/
+alertr@towel:~$ chmod 755 alertRinstaller.py
+
+alertr@towel:~$ ./alertRinstaller.py -i sensorClientExecuter -t ./sensorClientExecuter/
 
 ```
 
@@ -129,7 +131,7 @@ The client has to authenticate itself before it can work with the server. Theref
 
 ```bash
 
-alertr@towel:/home/alertr/server# python3 manageUsers.py -a -u user_executer -p password_executer -t sensor -i sensorClientExecuter
+alertr@towel:/home/alertr/server# ./manageUsers.py -a -u user_executer -p password_executer -t sensor -i sensorClientExecuter
 
 Please make sure that the AlertR Server is not running while adding a user.
 Otherwise it can lead to an inconsistent state and a corrupted database.
@@ -139,19 +141,19 @@ Are you sure to continue?
 ```
 
 
-### AlertLevels
+### Alert Levels
 <a name="tutorial_configuration_alert_levels"/>
 
-This tutorial assumes the alert levels configured in the [AlertR Server tutorial](Tutorial-Server#tutorial_configuration_alert_levels). The client will use the following for its configuration:
+This tutorial assumes the Alert Levels configured in the [AlertR Server tutorial](Tutorial-Server#tutorial_configuration_alert_levels). The client will use the following for its configuration:
 
-| AlertLevel   | Name                | Functionality                         |
-|:------------:|:-------------------:|:-------------------------------------:|
-| 1            | Silent Notification | Used to silently notify the user.     |
-| 2            | Urgent Notification | Used to "loudly" notify the user.     |
+| Alert Level  | Name                | Profiles               | Functionality                         |
+|:------------:|:-------------------:|:----------------------:|:-------------------------------------:|
+| 1            | Silent Notification | Activated, Deactivated | Used to silently notify the user.     |
+| 2            | Urgent Notification | Activated              | Used to "loudly" notify the user.     |
 
-AlertLevel _1_ is used for sensors that trigger a sensorAlert, but not an urgent one. This alertLevel triggers always despite if the alarm system is activated or not.
+Alert Level 1 is used for sensors that trigger a Sensor Alert, but not an urgent one. This Alert Level is member of every System Profile and thus triggers always.
 
-AlertLevel _2_ is used for sensors that trigger urgent sensorAlerts, such as a break in attempt. These sensors should notify the user immediately and loudly at best.
+Alert Level 2 is used for sensors that trigger urgent Sensor Alerts, such as a break in attempt. These sensors should notify the user immediately and loudly at best. This Alert Level is only member of the System Profile "Activated" and will only trigger if this System Profile is used.
 
 
 ### Configuration File
@@ -187,18 +189,18 @@ The _general_ section is used for options such as certificate file location. In 
 	<general>
 
 		<log
-			file="/home/alertr/sensorClientExecuter/config/logfile.log"
+			file="./logfile.log"
 			level="INFO" />
 
 		<server
 			host="localhost"
 			port="44556"
-			caFile="/home/alertr/sensorClientExecuter/config/alertr_server.crt" />
+			caFile="./config/alertr_server.crt" />
 
 		<client
 			certificateRequired="False"
-			certFile="/absolute/path/to/client.crt"
-			keyFile="/absolute/path/to/client.key" />
+			certFile="/path/to/client.crt"
+			keyFile="/path/to/client.key" />
 
 		<credentials
 			username="user_executer"
@@ -208,9 +210,9 @@ The _general_ section is used for options such as certificate file location. In 
 
 ```
 
-Section _log_ is used to configure the log file setup. The _file_ attribute sets the location for the log file. Please note that this has to be the absolute path to the location. Make sure it exists and is writable by the user that starts the AlertR client. Otherwise the client will not start. For example, the directory /var/log is usually only writable by the "root" user and users of the group "syslog". If you want the client log file in this directory, please create a sub-directory for the AlertR client log file and set the correct permissions on it. The _level_ attribute sets the log level. Possible values are DEBUG, INFO, WARNING, ERROR, CRITICAL.
+Section _log_ is used to configure the log file setup. The _file_ attribute sets the location for the log file. Make sure it exists and is writable by the user that starts the AlertR client. Otherwise the client will not start. For example, the directory /var/log is usually only writable by the "root" user and users of the group "syslog". If you want the client log file in this directory, please create a sub-directory for the AlertR client log file and set the correct permissions on it. The _level_ attribute sets the log level. Possible values are DEBUG, INFO, WARNING, ERROR, CRITICAL.
 
-Section _server_ is used to configure the server connection setup. The _host_ and _port_ attribute sets the address and port of the AlertR server. The port was previously configured in the [server configuration file](Tutorial-Server#tutorial_configuration_configfile_general). The address can either be a name that can be resolved by the DNS system or an IP address. The _caFile_ attribute sets the location of the certificate file that is used to authenticate the server (see [Certificate](#tutorial_configuration_cert)). Please make sure that the location is an absolute path to the file.
+Section _server_ is used to configure the server connection setup. The _host_ and _port_ attribute sets the address and port of the AlertR server. The port was previously configured in the [server configuration file](Tutorial-Server#tutorial_configuration_configfile_general). The address can either be a name that can be resolved by the DNS system or an IP address. The _caFile_ attribute sets the location of the certificate file that is used to authenticate the server (see [Certificate](#tutorial_configuration_cert)).
 
 Section _client_ is used to configure the client connection setup. The _certificateRequired_ attribute determines if the client needs a certificate to connect to the server or not. The _certFile_ and _keyFile_ are used to determine the client certificate and key file. Since this tutorial is not using client certificates, we do not have to set sane values here.
 
@@ -327,11 +329,11 @@ The _sensors_ section configures the sensors of this client. In our tutorial con
 
 Each configured sensor is set up in its own &lt;sensor&gt;...&lt;/sensor&gt; context. The context has three main sections: _general_, _alertLevel_ and _executer_. The following describes the settings of each section.
 
-Section _general_ is used to configure the basic sensor settings. The _id_ attribute gives the local id of the configured sensor. This id has to be unique for each sensor of this client. Since we configure two sensors, we give them the id 0 and 1. The _description_ attribute gives a short description of the sensor. The _alertDelay_ attribute sets how long in seconds the server has to wait until a sensorAlert is triggered. Normally, this is set to 0 to immediate react on a sensorAlert. But in some situations it might be necessary to react on a sensorAlert after a certain time and not directly. For our tutorial sensors we set this value to 0. The _triggerAlert_ attribute sets if the sensor triggers a sensorAlert with the state "triggered" and _triggerAlertNormal_ sets if the sensor triggers a sensorAlert with the state "normal". Both our sensors should trigger both sensorAlerts.
+Section _general_ is used to configure the basic sensor settings. The _id_ attribute gives the local id of the configured sensor. This id has to be unique for each sensor of this client. Since we configure two sensors, we give them the id 0 and 1. The _description_ attribute gives a short description of the sensor. The _alertDelay_ attribute sets how long in seconds the server has to wait until a Sensor Alert is triggered. Normally, this is set to 0 to immediate react on a Sensor Alert. But in some situations it might be necessary to react on a Sensor Alert after a certain time and not directly. For our tutorial sensors we set this value to 0. The _triggerAlert_ attribute sets if the sensor triggers a Sensor Alert with the state "triggered" and _triggerAlertNormal_ sets if the sensor triggers a Sensor Alert with the state "normal". Both our sensors should trigger both Sensor Alerts.
 
-The _alertLevel_ sections set the alertLevel the sensor triggers. In our tutorial, one sensors triggers alertLevel 1 and one alertLevel 2. But it is not limited to only one alertLevel. If another alertLevel should be triggered, an additional _alertLevel_ section is added with the corresponding alertLevel.
+The _alertLevel_ sections set the Alert Level the sensor triggers. In our tutorial, one sensors triggers Alert Level 1 and one Alert Level 2. But it is not limited to only one Alert Level. If another Alert Level should be triggered, an additional _alertLevel_ section is added with the corresponding Alert Level.
 
-Section _executer_ configures the executer sensor settings. The _execute_ attribute sets the program that should be executed as a sensor and which exit code is monitored in order to decide if a sensorAlert should be triggered. An exit code of 0 tells the client that everything is ok (the sensor is in state "normal") and an exit code unequal to 0 tells the client that the sensor is in state "triggered". Normally, a script can be used directly in here. However, we encountered sometimes problems with this (even when a shebang was set and the script file was executable). To prevent this problem, we use the script interpreter as a program that should be executed and the script itself is used as first argument. The _timeout_ attribute sets the time in seconds the executed program is counted as timed out and a sensorAlert is "triggered" with the additional message "timeout". The _intervalToCheck_ attribute sets the interval in seconds the program is executed by the sensor client. The _intervalToCheck_ value has to be greater than the _timeout_ value, because the command has to be finished (or counted as timed out) before it is executed again. The _parseOutput_ flag sets if the output of the command should be parsed by AlertR. The output of the command has to be conform to the [protocol described in the documentation](Protocol#protocol_schematics_executer_sensor) (which is just a json string). The _dataType_ attribute sets the type of data managed by this sensor. Only sensors which parse the output of the command can contain data and therefore it is set to 0 in our example (0 sets the data type to "none"). For a complete list of data types please see the template configuration file of your installation. The _argument_ attribute sets one argument used for the program. Multiple arguments can be set as can be seen by the second sensor of our example.
+Section _executer_ configures the executer sensor settings. The _execute_ attribute sets the program that should be executed as a sensor and which exit code is monitored in order to decide if a Sensor Alert should be triggered. An exit code of 0 tells the client that everything is ok (the sensor is in state "normal") and an exit code unequal to 0 tells the client that the sensor is in state "triggered". Normally, a script can be used directly in here. However, we encountered sometimes problems with this (even when a shebang was set and the script file was executable). To prevent this problem, we use the script interpreter as a program that should be executed and the script itself is used as first argument. The _timeout_ attribute sets the time in seconds the executed program is counted as timed out and a Sensor Alert is "triggered" with the additional message "timeout". The _intervalToCheck_ attribute sets the interval in seconds the program is executed by the sensor client. The _intervalToCheck_ value has to be greater than the _timeout_ value, because the command has to be finished (or counted as timed out) before it is executed again. The _parseOutput_ flag sets if the output of the command should be parsed by AlertR. The output of the command has to be conform to the [protocol described in the documentation](Protocol#protocol_schematics_executer_sensor) (which is just a json string). The _dataType_ attribute sets the type of data managed by this sensor. Only sensors which parse the output of the command can contain data and therefore it is set to 0 in our example (0 sets the data type to "none"). For a complete list of data types please see the template configuration file of your installation. The _argument_ attribute sets one argument used for the program. Multiple arguments can be set as can be seen by the second sensor of our example.
 
 For an example on how to create a script that outputs data that can be parsed by AlertR, please see the [Developer Tutorial for Executer Processable Output](Tutorial-Developer-SensorClientExecuterProcessableOutput).
 

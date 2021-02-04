@@ -1,6 +1,6 @@
 # Tutorial - AlertR Manager Client Keypad
 
-(For version 0.600)
+(For version 0.800)
 
 This tutorial describes the basic configuration of the AlertR Manager Client Keypad. It can be used as foundation to develop an own AlertR system setup. This tutorial assumes you have set up the AlertR Server according to the provided [Server Tutorial](Tutorial-Server).
 
@@ -28,7 +28,7 @@ The client is described as the following by the installation:
 
 ```bash
 
-sqall@towel:~$ python3 alertRinstaller.py -l
+sqall@towel:~$ ./alertRinstaller.py -l
 
 [...]
 AlertR Manager Client Keypad
@@ -40,7 +40,7 @@ Type:
 manager
 
 Version:
-0.700-0
+0.800-0
 
 Dependencies:
 1: requests (pip packet: requests) (lowest version: 2.20.0)
@@ -105,7 +105,9 @@ alertr@towel:~$ wget https://raw.githubusercontent.com/sqall01/alertR/master/ale
 
 alertr@towel:~$ mkdir managerClientKeypad
 
-alertr@towel:~$ python3 alertRinstaller.py -i managerClientKeypad -t ./managerClientKeypad/
+alertr@towel:~$ chmod 755 alertRinstaller.py
+
+alertr@towel:~$ ./alertRinstaller.py -i managerClientKeypad -t ./managerClientKeypad/
 
 ```
 
@@ -113,7 +115,7 @@ alertr@towel:~$ python3 alertRinstaller.py -i managerClientKeypad -t ./managerCl
 ## Setup
 <a name="tutorial_setup"/>
 
-As the description of the client already mentioned, this client is built for giving a user the direct ability to activate or deactivate the alarm system (which only disables alarms that are configured this way). Therefore, it is best suited to be installed on a Raspberry Pi that stands somewhere near an entrance door (or similar positions) to allow the direct use. For example, you could use a small display connected via HDMI to the Raspberry Pi and a small USB keypad to give the user the ability to enter a PIN code. The following shows an example setup for it:
+As the description of the client already mentioned, this client is built for giving a user the direct ability to change the System Profile of the AlertR system. If we use AlertR in an alarm system context for example, it is best suited to be installed on a Raspberry Pi that is placed somewhere near an entrance door (or similar positions) to allow the direct use. For example, you could use a small display connected via HDMI to the Raspberry Pi and a small USB keypad to give the user the ability to enter a PIN code. The following shows an example setup for it:
 
 ![manager keypad setup](pics/manager_keypad_setup.jpg)
 
@@ -139,7 +141,7 @@ The client has to authenticate itself before it can work with the server. Theref
 
 ```bash
 
-alertr@towel:/home/alertr/server# python3 manageUsers.py -a -u user_keypad -p password_keypad -t manager -i managerClientKeypad
+alertr@towel:/home/alertr/server# ./manageUsers.py -a -u user_keypad -p password_keypad -t manager -i managerClientKeypad
 
 Please make sure that the AlertR Server is not running while adding a user.
 Otherwise it can lead to an inconsistent state and a corrupted database.
@@ -182,18 +184,18 @@ The _general_ section is used for options such as certificate file location. In 
 	<general>
 
 		<log
-			file="/home/alertr/managerClientKeypad/config/logfile.log"
+			file="./logfile.log"
 			level="INFO" />
 
 		<server
 			host="localhost"
 			port="44556"
-			caFile="/home/alertr/managerClientKeypad/config/alertr_server.crt" />
+			caFile="./config/alertr_server.crt" />
 
 		<client
 			certificateRequired="False"
-			certFile="/absolute/path/to/client.crt"
-			keyFile="/absolute/path/to/client.key" />
+			certFile="/path/to/client.crt"
+			keyFile="/path/to/client.key" />
 
 		<credentials
 			username="user_keypad"
@@ -206,15 +208,15 @@ The _general_ section is used for options such as certificate file location. In 
 
 ```
 
-Section _log_ is used to configure the log file setup. The _file_ attribute sets the location for the log file. Please note that this has to be the absolute path to the location. Make sure it exists and is writable by the user that starts the AlertR client. Otherwise the client will not start. For example, the directory /var/log is usually only writable by the `root` user and users of the group `syslog`. If you want the client log file in this directory, please create a sub-directory for the AlertR client log file and set the correct permissions on it. The _level_ attribute sets the log level. Possible values are DEBUG, INFO, WARNING, ERROR, CRITICAL.
+Section _log_ is used to configure the log file setup. The _file_ attribute sets the location for the log file. Make sure it exists and is writable by the user that starts the AlertR client. Otherwise the client will not start. For example, the directory /var/log is usually only writable by the `root` user and users of the group `syslog`. If you want the client log file in this directory, please create a sub-directory for the AlertR client log file and set the correct permissions on it. The _level_ attribute sets the log level. Possible values are DEBUG, INFO, WARNING, ERROR, CRITICAL.
 
-Section _server_ is used to configure the server connection setup. The _host_ and _port_ attribute sets the address and port of the AlertR server. The port was previously configured in the [server configuration file](Tutorial-Server#tutorial_configuration_configfile_general). The address can either be a name that can be resolved by the DNS system or an IP address. The _caFile_ attribute sets the location of the certificate file that is used to authenticate the server (see [Certificate](#tutorial_configuration_cert)). Please make sure that the location is an absolute path to the file.
+Section _server_ is used to configure the server connection setup. The _host_ and _port_ attribute sets the address and port of the AlertR server. The port was previously configured in the [server configuration file](Tutorial-Server#tutorial_configuration_configfile_general). The address can either be a name that can be resolved by the DNS system or an IP address. The _caFile_ attribute sets the location of the certificate file that is used to authenticate the server (see [Certificate](#tutorial_configuration_cert)).
 
 Section _client_ is used to configure the client connection setup. The _certificateRequired_ attribute determines if the client needs a certificate to connect to the server or not. The _certFile_ and _keyFile_ are used to determine the client certificate and key file. Since this tutorial is not using client certificates, we do not have to set sane values here.
 
 Section _credentials_ is used to configure the login credentials of this client. The credentials were configured in a previous step of this [Tutorial](#tutorial_configuration_usercreds) and must be the same as in this configuration file.
 
-Section _connection_ is used to configure the connection to the server. The _persistent_ attribute is used to configure if the connection to the server has to be persistent. This means that if the client disconnects, a sensorAlert is created by the server.
+Section _connection_ is used to configure the connection to the server. The _persistent_ attribute is used to configure if the connection to the server has to be persistent. This means that if the client disconnects, a Sensor Alert is created by the server.
 
 
 #### SMTP
@@ -280,7 +282,7 @@ The _manager_ section configures special options of this client. In our tutorial
 			playSilence="True" />
 
 		<keypad
-			timeDelayedActivation="20">
+			timeDelayedChange="20">
 
 			<pin>123456</pin>
 			<pin>9876</pin>
@@ -292,7 +294,11 @@ The _manager_ section configures special options of this client. In our tutorial
 			<sensor
 				username="user_switch_pi"
 				remoteSensorId="0"
-				warningState="True" />
+				warningState="True">
+
+                <profile>0</profile>
+
+            </sensor>
 		</sensorwarningstates>
 
 	</manager>
@@ -305,9 +311,9 @@ Section _general_ is used to configure the basic manager settings. The _descript
 
 Section _audio_ is used to configure the audio capabilities of the manager. It is able to give feedback via audio when the user enters numbers. The _enabled_ attributes either enables or disables it. It obviously can either be `True` or `False`. In our example, we want to use the audio option. The _playSilence_ attribute is used to play an audio file with silence all the time. This can be handy when, for example, HDMI is used to output the audio. Some speakers turn themselves off when no audio signal is received. However, since the AlertR client only plays short sounds as feedback, the speakers often need to much time to turn on again and therefore do not output the audio signal. Hence, it is activated in our example.
 
-Section _keypad_ configures the keypad of the AlertR client. The client itself offers the user three options after a PIN was entered successful. One of these options is to activate the alarm system after a certain amount of time. This time in seconds can be configured with the _timeDelayedActivation_ attribute. The PINs accepted by the AlertR client are also configured in this section. This can be only one or multiple ones. In our example, we configure two different PINs `123456` and `9876`. Both allow users to access the AlertR client.
+Section _keypad_ configures the keypad of the AlertR client. The client itself offers the user two options after a PIN was entered successful. One of these options is to change the System Profile of the AlertR system after a certain amount of time. This time in seconds can be configured with the _timeDelayedChange_ attribute. The PINs accepted by the AlertR client are also configured in this section. This can be only one or multiple ones. In our example, we configure two different PINs `123456` and `9876`. Both allow users to access the AlertR client.
 
-Section _sensorwarningstates_ is used to output a warning if the user wants to activate the alarm system and a certain sensor is in a state configured here. Let us assume for our example we have also configured a [AlertR Sensor Client Raspberry Pi as described in this tutorial](Tutorial-sensorClientRaspberryPi-Switch). It has two sensors configured, a `Window` with the id 0 and a `Mechanical Switch` with the id 1. We want to get a warning issued if the `Window` is open when we want to activate the alarm system. Then we add a _sensor_ to this section with the attribute _username_ set to the username of the AlertR Sensor Client Raspberry Pi which is in our example `user_switch_pi`. The id of the sensor as configured on the client is set in the attribute _remoteSensorId_. The attribute _warningState_ decides if we want a warning issued when the sensor is in the state `triggered` or `normal`. In our case, we want a warning issued for the `triggered` state. In the case we want multiple sensors checked first, we can just add additional _sensor_ settings. If we do not want any checked, we can just leave the _sensorwarningstates_ section empty.
+Section _sensorwarningstates_ is used to output a warning if the user wants to change the System Profile of the AlertR system and a certain sensor is in a state configured here. Let us assume for our example we have also configured a [AlertR Sensor Client Raspberry Pi as described in this tutorial](Tutorial-sensorClientRaspberryPi-Switch). It has two sensors configured, a `Window` with the id 0 and a `Mechanical Switch` with the id 1. We want to get a warning issued if the `Window` is open when we want to change the System Profile. Then we add a _sensor_ to this section with the attribute _username_ set to the username of the AlertR Sensor Client Raspberry Pi which is in our example `user_switch_pi`. The id of the sensor as configured on the client is set in the attribute _remoteSensorId_. The attribute _warningState_ decides if we want a warning issued when the sensor is in the state `triggered` or `normal`. In our case, we want a warning issued for the `triggered` state. Next we have to configure the target System Profiles for which we get this warning. Since we use our AlertR system in this example in an alarm system context as described in our [AlertR Server tutorial](Tutorial-Server), we have a System Profile "Activated" with id 0 and a System Profile "Deactivated" with id 1. We want only a warning if we activate our alarm system, hence we add a _profile_ for id 0. If we want also a warning if we change to other System Profiles, we can add additional _profile_ settings. In the case we want multiple sensors checked, we can just add additional _sensor_ settings. If we do not want any checked, we can just leave the _sensorwarningstates_ section empty.
 
 
 ### Starting the Client
