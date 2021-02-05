@@ -1,6 +1,6 @@
 # Tutorial - AlertR Sensor Client Raspberry Pi - Door Bell (Interrupt)
 
-In this document a tutorial for the version 0.600 is given.
+(For version 0.800)
 
 This tutorial describes the basic configuration of the AlertR Sensor Client Raspberry Pi with a connected door bell which is detected by an interrupt. It can be used as foundation to develop an own AlertR system setup. This tutorial assumes you have set up the AlertR Server according to the provided [Server Tutorial](Tutorial-Server).
 
@@ -11,7 +11,7 @@ This tutorial describes the basic configuration of the AlertR Sensor Client Rasp
 * [Configuration](#tutorial_configuration)
   * [Certificate](#tutorial_configuration_cert)
   * [User Credentials](#tutorial_configuration_usercreds)
-  * [AlertLevels](#tutorial_configuration_alert_levels)
+  * [Alert Levels](#tutorial_configuration_alert_levels)
   * [Configuration File](#tutorial_configuration_configfile)
     * [General](#tutorial_configuration_configfile_general)
     * [SMTP](#tutorial_configuration_configfile_smtp)
@@ -30,7 +30,7 @@ The client is described as the following by the installation:
 
 ```bash
 
-sqall@towel:~$ python3 alertRinstaller.py -l
+sqall@towel:~$ ./alertRinstaller.py -l
 
 [...]
 AlertR Sensor Client Raspberry Pi
@@ -42,7 +42,7 @@ Type:
 sensor
 
 Version:
-0.700-0
+0.800-0
 
 Dependencies:
 1: requests (pip packet: requests) (lowest version: 2.20.0)
@@ -117,7 +117,9 @@ alertr@towel:~$ wget https://raw.githubusercontent.com/sqall01/alertR/master/ale
 
 alertr@towel:~$ mkdir sensorClientRaspberryPi
 
-alertr@towel:~$ python3 alertRinstaller.py -i sensorClientRaspberryPi -t ./sensorClientRaspberryPi/
+alertr@towel:~$ chmod 755 alertRinstaller.py
+
+alertr@towel:~$ ./alertRinstaller.py -i sensorClientRaspberryPi -t ./sensorClientRaspberryPi/
 
 ```
 
@@ -176,9 +178,9 @@ Trigger no.: 4
 
 ```
 
-We see that using the door bell only once, triggers a lot of interrupts due to signal bouncing. In the AlertR client, this is tackled by counting the interrupts before triggering a sensorAlert. In this case, using the door bell triggered 4 interrupts. As a result, we set our counter to 3 in the GPIO settings of the AlertR Client Raspberry Pi which is addressed in a [later section](#tutorial_configuration_configfile_sensors).
+We see that using the door bell only once, triggers a lot of interrupts due to signal bouncing. In the AlertR client, this is tackled by counting the interrupts before triggering a Sensor Alert. In this case, using the door bell triggered 4 interrupts. As a result, we set our counter to 3 in the GPIO settings of the AlertR Client Raspberry Pi which is addressed in a [later section](#tutorial_configuration_configfile_sensors).
 
-Furthermore, the edge detection is also sensitive enough to trigger when we start other electrical devices, such as a vacuum cleaner. As the cable also acts as an antenna, a signal is detected by the Raspberry Pi which triggers an interrupt. This is also prevented by counting the numbers of interrupts before actually trigger a sensorAlert. Note that this number can vary and perhaps needs some fine tuning when the AlertR client is already set up and running (because some sensorAlerts are triggered when a vacuum cleaner is used for example).
+Furthermore, the edge detection is also sensitive enough to trigger when we start other electrical devices, such as a vacuum cleaner. As the cable also acts as an antenna, a signal is detected by the Raspberry Pi which triggers an interrupt. This is also prevented by counting the numbers of interrupts before actually trigger a Sensor Alert. Note that this number can vary and perhaps needs some fine tuning when the AlertR client is already set up and running (because some Sensor Alerts are triggered when a vacuum cleaner is used for example).
 
 
 ## Configuration
@@ -200,7 +202,7 @@ The client has to authenticate itself before it can work with the server. Theref
 
 ```bash
 
-alertr@towel:/home/alertr/server# python3 manageUsers.py -a -u user_interrupt_pi -p password_interrupt_pi -t sensor -i sensorClientRaspberryPi
+alertr@towel:/home/alertr/server# ./manageUsers.py -a -u user_interrupt_pi -p password_interrupt_pi -t sensor -i sensorClientRaspberryPi
 
 Please make sure that the AlertR Server is not running while adding a user.
 Otherwise it can lead to an inconsistent state and a corrupted database.
@@ -210,16 +212,16 @@ Are you sure to continue?
 ```
 
 
-### AlertLevels
+### Alert Levels
 <a name="tutorial_configuration_alert_levels"/>
 
-This tutorial assumes the alert levels configured in the [AlertR Server tutorial](Tutorial-Server#tutorial_configuration_alert_levels). The client will use the following for its configuration:
+This tutorial assumes the Alert Levels configured in the [AlertR Server tutorial](Tutorial-Server#tutorial_configuration_alert_levels). The client will use the following for its configuration:
 
-| AlertLevel   | Name                | Functionality                         |
-|:------------:|:-------------------:|:-------------------------------------:|
-| 1            | Silent Notification | Used to silently notify the user.     |
+| Alert Level  | Name                | Profiles               | Functionality                         |
+|:------------:|:-------------------:|:----------------------:|:-------------------------------------:|
+| 1            | Silent Notification | Activated, Deactivated | Used to silently notify the user.     |
 
-AlertLevel _1_ is used for sensors that trigger a sensorAlert, but not an urgent one. This silent notification is triggered when the door bell rings. This alertLevel triggers always despite if the alarm system is activated or not.
+Alert Level 1 is used for sensors that trigger a Sensor Alert, but not an urgent one. This silent notification should be triggered when the door bell rings. This Alert Level is member of every System Profile and thus triggers always.
 
 
 ### Configuration File
@@ -255,18 +257,18 @@ The _general_ section is used for options such as certificate file location. In 
 	<general>
 
 		<log
-			file="/home/alertr/sensorClientRaspberryPi/config/logfile.log"
+			file="./logfile.log"
 			level="INFO" />
 
 		<server
 			host="localhost"
 			port="44556"
-			caFile="/home/alertr/sensorClientRaspberryPi/config/alertr_server.crt" />
+			caFile="./config/alertr_server.crt" />
 
 		<client
 			certificateRequired="False"
-			certFile="/absolute/path/to/client.crt"
-			keyFile="/absolute/path/to/client.key" />
+			certFile="/path/to/client.crt"
+			keyFile="/path/to/client.key" />
 
 		<credentials
 			username="user_interrupt_pi"
@@ -276,9 +278,9 @@ The _general_ section is used for options such as certificate file location. In 
 
 ```
 
-Section _log_ is used to configure the log file setup. The _file_ attribute sets the location for the log file. Please note that this has to be the absolute path to the location. Make sure it exists and is writable by the user that starts the AlertR client. Otherwise the client will not start. For example, the directory /var/log is usually only writable by the "root" user and users of the group "syslog". If you want the client log file in this directory, please create a sub-directory for the AlertR client log file and set the correct permissions on it. The _level_ attribute sets the log level. Possible values are DEBUG, INFO, WARNING, ERROR, CRITICAL.
+Section _log_ is used to configure the log file setup. The _file_ attribute sets the location for the log file. Make sure it exists and is writable by the user that starts the AlertR client. Otherwise the client will not start. For example, the directory /var/log is usually only writable by the "root" user and users of the group "syslog". If you want the client log file in this directory, please create a sub-directory for the AlertR client log file and set the correct permissions on it. The _level_ attribute sets the log level. Possible values are DEBUG, INFO, WARNING, ERROR, CRITICAL.
 
-Section _server_ is used to configure the server connection setup. The _host_ and _port_ attribute sets the address and port of the AlertR server. The port was previously configured in the [server configuration file](Tutorial-Server#tutorial_configuration_configfile_general). The address can either be a name that can be resolved by the DNS system or an IP address. The _caFile_ attribute sets the location of the certificate file that is used to authenticate the server (see [Certificate](#tutorial_configuration_cert)). Please make sure that the location is an absolute path to the file.
+Section _server_ is used to configure the server connection setup. The _host_ and _port_ attribute sets the address and port of the AlertR server. The port was previously configured in the [server configuration file](Tutorial-Server#tutorial_configuration_configfile_general). The address can either be a name that can be resolved by the DNS system or an IP address. The _caFile_ attribute sets the location of the certificate file that is used to authenticate the server (see [Certificate](#tutorial_configuration_cert)).
 
 Section _client_ is used to configure the client connection setup. The _certificateRequired_ attribute determines if the client needs a certificate to connect to the server or not. The _certFile_ and _keyFile_ are used to determine the client certificate and key file. Since this tutorial is not using client certificates, we do not have to set sane values here.
 
@@ -368,11 +370,11 @@ The _sensors_ section configures the sensors of this client. In our tutorial con
 
 Each configured sensor is set up in its own &lt;sensor&gt;...&lt;/sensor&gt; context. The context has three main sections: _general_, _alertLevel_ and _gpio_. The following describes the settings of each section.
 
-Section _general_ is used to configure the basic sensor settings. The _id_ attribute gives the local id of the configured sensor. This id has to be unique for each sensor of this client. Since we configure two sensors, we give them the id 0 and 1. The _description_ attribute gives a short description of the sensor. The _alertDelay_ attribute sets how long in seconds the server has to wait until a sensorAlert is triggered. Normally, this is set to 0 to immediate react on a sensorAlert. But in some situations it might be necessary to react on a sensorAlert after a certain time and not directly. For our tutorial sensors we set this value to 0. The _triggerAlert_ attribute sets if the sensor triggers a sensorAlert with the state "triggered" and _triggerAlertNormal_ sets if the sensor triggers a sensorAlert with the state "normal". The door bell should trigger a sensorAlert only when it is used and hence only a sensorAlert for the state "triggered" should be sent to the server.
+Section _general_ is used to configure the basic sensor settings. The _id_ attribute gives the local id of the configured sensor. This id has to be unique for each sensor of this client. Since we configure two sensors, we give them the id 0 and 1. The _description_ attribute gives a short description of the sensor. The _alertDelay_ attribute sets how long in seconds the server has to wait until a Sensor Alert is triggered. Normally, this is set to 0 to immediate react on a Sensor Alert. But in some situations it might be necessary to react on a Sensor Alert after a certain time and not directly. For our tutorial sensors we set this value to 0. The _triggerAlert_ attribute sets if the sensor triggers a Sensor Alert with the state "triggered" and _triggerAlertNormal_ sets if the sensor triggers a Sensor Alert with the state "normal". The door bell should trigger a Sensor Alert only when it is used and hence only a Sensor Alert for the state "triggered" should be sent to the server.
 
-The _alertLevel_ sections set the alertLevel the sensor triggers. In our tutorial, the door bell triggers alertLevel 1. But it is not limited to only one alertLevel per sensor. If another alertLevel should be triggered, an additional _alertLevel_ section is added with the corresponding alertLevel.
+The _alertLevel_ sections set the Alert Level the sensor triggers. In our tutorial, the door bell triggers Alert Level 1. But it is not limited to only one Alert Level per sensor. If another Alert Level should be triggered, an additional _alertLevel_ section is added with the corresponding Alert Level.
 
-Section _gpio_ configures the GPIO sensor settings. The _type_ attribute sets the type of the GPIO sensor. In this case, it is set to "interrupt" since the sensor state is not polled by the client but triggered on an interrupt. The _gpioPin_ attribute sets the number of the pin that is used by the sensor. In our tutorial, it is the pin number 24. The _edge_ attribute sets on which edge the interrupt is triggered (either the falling or rising edge). In our case, we want an interrupt triggered on the falling edge. The _pulledUpOrDown_ attribute sets if the GPIO pin has a pull up or down resistor ([to avoid a floating state](https://sourceforge.net/p/raspberry-gpio-python/wiki/Inputs/)) set. In this case, a pull up resistor is set. The _delayBetweenTriggers_ attribute sets the delay in seconds that is waited before this sensor can trigger again. In the case of the door bell, it is used to prevent pranks like knock down ginger. The _timeSensorTriggered_ sets the time in seconds how long the sensor is set to the state "triggered" after a sensorAlert. The _edgeCountBeforeTrigger_ attribute sets the number of interrupts that have to occur before a sensorAlert is triggered. As described in the [setup section](#tutorial_setup), this is used to tackle signal bouncing.
+Section _gpio_ configures the GPIO sensor settings. The _type_ attribute sets the type of the GPIO sensor. In this case, it is set to "interrupt" since the sensor state is not polled by the client but triggered on an interrupt. The _gpioPin_ attribute sets the number of the pin that is used by the sensor. In our tutorial, it is the pin number 24. The _edge_ attribute sets on which edge the interrupt is triggered (either the falling or rising edge). In our case, we want an interrupt triggered on the falling edge. The _pulledUpOrDown_ attribute sets if the GPIO pin has a pull up or down resistor ([to avoid a floating state](https://sourceforge.net/p/raspberry-gpio-python/wiki/Inputs/)) set. In this case, a pull up resistor is set. The _delayBetweenTriggers_ attribute sets the delay in seconds that is waited before this sensor can trigger again. In the case of the door bell, it is used to prevent pranks like knock down ginger. The _timeSensorTriggered_ sets the time in seconds how long the sensor is set to the state "triggered" after a Sensor Alert. The _edgeCountBeforeTrigger_ attribute sets the number of interrupts that have to occur before a Sensor Alert is triggered. As described in the [setup section](#tutorial_setup), this is used to tackle signal bouncing.
 
 
 ### Autostart
