@@ -1,6 +1,6 @@
 # Tutorial - AlertR Sensor Client Raspberry Pi - Switch (Polling)
 
-(For version 0.600)
+(For version 0.800)
 
 This tutorial describes the basic configuration of the AlertR Sensor Client Raspberry Pi with a connected switch. It can be used as foundation to develop an own AlertR system setup. This tutorial assumes you have set up the AlertR Server according to the provided [Server Tutorial](Tutorial-Server).
 
@@ -11,7 +11,7 @@ This tutorial describes the basic configuration of the AlertR Sensor Client Rasp
 * [Configuration](#tutorial_configuration)
   * [Certificate](#tutorial_configuration_cert)
   * [User Credentials](#tutorial_configuration_usercreds)
-  * [AlertLevels](#tutorial_configuration_alert_levels)
+  * [Alert Levels](#tutorial_configuration_alert_levels)
   * [Configuration File](#tutorial_configuration_configfile)
     * [General](#tutorial_configuration_configfile_general)
     * [SMTP](#tutorial_configuration_configfile_smtp)
@@ -30,7 +30,7 @@ The client is described as the following by the installation:
 
 ```bash
 
-sqall@towel:~$ python3 alertRinstaller.py -l
+sqall@towel:~$ ./alertRinstaller.py -l
 
 [...]
 AlertR Sensor Client Raspberry Pi
@@ -42,7 +42,7 @@ Type:
 sensor
 
 Version:
-0.700-0
+0.800-0
 
 Dependencies:
 1: requests (pip packet: requests) (lowest version: 2.20.0)
@@ -117,7 +117,9 @@ alertr@towel:~$ wget https://raw.githubusercontent.com/sqall01/alertR/master/ale
 
 alertr@towel:~$ mkdir sensorClientRaspberryPi
 
-alertr@towel:~$ python3 alertRinstaller.py -i sensorClientRaspberryPi -t ./sensorClientRaspberryPi/
+alertr@towel:~$ chmod 755 alertRinstaller.py
+
+alertr@towel:~$ ./alertRinstaller.py -i sensorClientRaspberryPi -t ./sensorClientRaspberryPi/
 
 ```
 
@@ -125,7 +127,7 @@ alertr@towel:~$ python3 alertRinstaller.py -i sensorClientRaspberryPi -t ./senso
 ## Setup
 <a name="tutorial_setup"/>
 
-This tutorial connects two switches to the Raspberry Pi. One switch is a reed switch which is used to check if a window is open or not. The other switch is a normal mechanical switch which can be used to trigger a sensorAlert.
+This tutorial connects two switches to the Raspberry Pi. One switch is a reed switch which is used to check if a window is open or not. The other switch is a normal mechanical switch which can be used to trigger a Sensor Alert.
 
 The circuit diagram to connect a switch to the Raspberry Pi looks like this:
 
@@ -219,7 +221,7 @@ alertr@towel:~/sensorClientRaspberryPi/helperScripts$ python3 raspberryPiGpioInp
 
 ```
 
-When the switch is not pressed, the value 1 is returned. When it is pressed, the value 0 is returned. It is important to note that this is completely the other way around as in the window reed switch case. In the window case, we want to have a sensorAlert with the state "triggered" when the window is opened (value 1 is returned). In the mechanical switch case, we want a sensorAlert with the state "triggered" when the switch is pressed (value 0 is returned). This is important for the configuration of the GPIO settings of the AlertR Sensor Client Raspberry Pi which is addressed in a later section.
+When the switch is not pressed, the value 1 is returned. When it is pressed, the value 0 is returned. It is important to note that this is completely the other way around as in the window reed switch case. In the window case, we want to have a Sensor Alert with the state "triggered" when the window is opened (value 1 is returned). In the mechanical switch case, we want a Sensor Alert with the state "triggered" when the switch is pressed (value 0 is returned). This is important for the configuration of the GPIO settings of the AlertR Sensor Client Raspberry Pi which is addressed in a later section.
 
 
 ## Configuration
@@ -241,7 +243,7 @@ The client has to authenticate itself before it can work with the server. Theref
 
 ```bash
 
-alertr@towel:/home/alertr/server# python3 manageUsers.py -a -u user_switch_pi -p password_switch_pi -t sensor -i sensorClientRaspberryPi
+alertr@towel:/home/alertr/server# ./manageUsers.py -a -u user_switch_pi -p password_switch_pi -t sensor -i sensorClientRaspberryPi
 
 Please make sure that the AlertR Server is not running while adding a user.
 Otherwise it can lead to an inconsistent state and a corrupted database.
@@ -251,19 +253,19 @@ Are you sure to continue?
 ```
 
 
-### AlertLevels
+### Alert Levels
 <a name="tutorial_configuration_alert_levels"/>
 
-This tutorial assumes the alert levels configured in the [AlertR Server tutorial](Tutorial-Server#tutorial_configuration_alert_levels). The client will use the following for its configuration:
+This tutorial assumes the Alert Levels configured in the [AlertR Server tutorial](Tutorial-Server#tutorial_configuration_alert_levels). The client will use the following for its configuration:
 
-| AlertLevel   | Name                | Functionality                         |
-|:------------:|:-------------------:|:-------------------------------------:|
-| 1            | Silent Notification | Used to silently notify the user.     |
-| 2            | Urgent Notification | Used to "loudly" notify the user.     |
+| Alert Level  | Name                | Profiles               | Functionality                         |
+|:------------:|:-------------------:|:----------------------:|:-------------------------------------:|
+| 1            | Silent Notification | Activated, Deactivated | Used to silently notify the user.     |
+| 2            | Urgent Notification | Activated              | Used to "loudly" notify the user.     |
 
-AlertLevel _1_ is used for sensors that trigger a sensorAlert, but not an urgent one. This silent notification is used by the manual switch that we can trigger. This alertLevel triggers always despite if the alarm system is activated or not.
+Alert Level 1 is used for sensors that trigger a Sensor Alert, but not an urgent one. This Alert Level is member of every System Profile and thus triggers always.
 
-AlertLevel _2_ is used for sensors that trigger urgent sensorAlerts. Since this client checks if a window was opened, we want to be informed immediately if this happens because we assume a break in attempt. Also, this should also activate sirens that are connected to this alertLevel. This alertLevel triggers only if the alarm system is activated. Hence, it can be used as a burglar alarm since we can deactivate it when we are at home and activate it if we are out somewhere.
+Alert Level 2 is used for sensors that trigger urgent Sensor Alerts, such as a break in attempt. These sensors should notify the user immediately and loudly at best. Since this client checks if a window was opened, we want to be informed immediately if this happens because we assume a break in attempt. This Alert Level is only member of the System Profile "Activated" and will only trigger if this System Profile is used. Hence, it can be used as a burglar alarm since we can deactivate it when we are at home and activate it if we are out somewhere.
 
 
 ### Configuration File
@@ -299,18 +301,18 @@ The _general_ section is used for options such as certificate file location. In 
 	<general>
 
 		<log
-			file="/home/alertr/sensorClientRaspberryPi/config/logfile.log"
+			file="./logfile.log"
 			level="INFO" />
 
 		<server
 			host="localhost"
 			port="44556"
-			caFile="/home/alertr/sensorClientRaspberryPi/config/alertr_server.crt" />
+			caFile="./config/alertr_server.crt" />
 
 		<client
 			certificateRequired="False"
-			certFile="/absolute/path/to/client.crt"
-			keyFile="/absolute/path/to/client.key" />
+			certFile="/path/to/client.crt"
+			keyFile="/path/to/client.key" />
 
 		<credentials
 			username="user_switch_pi"
@@ -320,9 +322,9 @@ The _general_ section is used for options such as certificate file location. In 
 
 ```
 
-Section _log_ is used to configure the log file setup. The _file_ attribute sets the location for the log file. Please note that this has to be the absolute path to the location. Make sure it exists and is writable by the user that starts the AlertR client. Otherwise the client will not start. For example, the directory /var/log is usually only writable by the "root" user and users of the group "syslog". If you want the client log file in this directory, please create a sub-directory for the AlertR client log file and set the correct permissions on it. The _level_ attribute sets the log level. Possible values are DEBUG, INFO, WARNING, ERROR, CRITICAL.
+Section _log_ is used to configure the log file setup. The _file_ attribute sets the location for the log file. Make sure it exists and is writable by the user that starts the AlertR client. Otherwise the client will not start. For example, the directory /var/log is usually only writable by the "root" user and users of the group "syslog". If you want the client log file in this directory, please create a sub-directory for the AlertR client log file and set the correct permissions on it. The _level_ attribute sets the log level. Possible values are DEBUG, INFO, WARNING, ERROR, CRITICAL.
 
-Section _server_ is used to configure the server connection setup. The _host_ and _port_ attribute sets the address and port of the AlertR server. The port was previously configured in the [server configuration file](Tutorial-Server#tutorial_configuration_configfile_general). The address can either be a name that can be resolved by the DNS system or an IP address. The _caFile_ attribute sets the location of the certificate file that is used to authenticate the server (see [Certificate](#tutorial_configuration_cert)). Please make sure that the location is an absolute path to the file.
+Section _server_ is used to configure the server connection setup. The _host_ and _port_ attribute sets the address and port of the AlertR server. The port was previously configured in the [server configuration file](Tutorial-Server#tutorial_configuration_configfile_general). The address can either be a name that can be resolved by the DNS system or an IP address. The _caFile_ attribute sets the location of the certificate file that is used to authenticate the server (see [Certificate](#tutorial_configuration_cert)).
 
 Section _client_ is used to configure the client connection setup. The _certificateRequired_ attribute determines if the client needs a certificate to connect to the server or not. The _certFile_ and _keyFile_ are used to determine the client certificate and key file. Since this tutorial is not using client certificates, we do not have to set sane values here.
 
@@ -428,11 +430,11 @@ The _sensors_ section configures the sensors of this client. In our tutorial con
 
 Each configured sensor is set up in its own &lt;sensor&gt;...&lt;/sensor&gt; context. The context has three main sections: _general_, _alertLevel_ and _gpio_. The following describes the settings of each section.
 
-Section _general_ is used to configure the basic sensor settings. The _id_ attribute gives the local id of the configured sensor. This id has to be unique for each sensor of this client. Since we configure two sensors, we give them the id 0 and 1. The _description_ attribute gives a short description of the sensor. The _alertDelay_ attribute sets how long in seconds the server has to wait until a sensorAlert is triggered. Normally, this is set to 0 to immediate react on a sensorAlert. But in some situations it might be necessary to react on a sensorAlert after a certain time and not directly. For our tutorial sensors we set this value to 0. The _triggerAlert_ attribute sets if the sensor triggers a sensorAlert with the state "triggered" and _triggerAlertNormal_ sets if the sensor triggers a sensorAlert with the state "normal". The mechanical switch should trigger both sensorAlerts, whereas the window should only trigger the "triggered" sensorAlert.
+Section _general_ is used to configure the basic sensor settings. The _id_ attribute gives the local id of the configured sensor. This id has to be unique for each sensor of this client. Since we configure two sensors, we give them the id 0 and 1. The _description_ attribute gives a short description of the sensor. The _alertDelay_ attribute sets how long in seconds the server has to wait until a Sensor Alert is triggered. Normally, this is set to 0 to immediate react on a Sensor Alert. But in some situations it might be necessary to react on a Sensor Alert after a certain time and not directly. For our tutorial sensors we set this value to 0. The _triggerAlert_ attribute sets if the sensor triggers a Sensor Alert with the state "triggered" and _triggerAlertNormal_ sets if the sensor triggers a Sensor Alert with the state "normal". The mechanical switch should trigger both Sensor Alerts, whereas the window should only trigger the "triggered" Sensor Alert.
 
-The _alertLevel_ sections set the alertLevel the sensor triggers. In our tutorial, one sensor triggers alertLevel 1 and one alertLevel 2. But it is not limited to only one alertLevel per sensor. If another alertLevel should be triggered, an additional _alertLevel_ section is added with the corresponding alertLevel.
+The _alertLevel_ sections set the Alert Level the sensor triggers. In our tutorial, one sensor triggers Alert Level 1 and one Alert Level 2. But it is not limited to only one Alert Level per sensor. If another Alert Level should be triggered, an additional _alertLevel_ section is added with the corresponding Alert Level.
 
-Section _gpio_ configures the GPIO sensor settings. The _type_ attribute sets the type of the GPIO sensor. In both cases, this is set to "polling". The "polling" type fetches the state of the GPIO pin around every 0.5 seconds and reacts accordingly. The _gpioPin_ attribute sets the number of the pin that is used. In our tutorial, 24 for the window and 23 for the mechanical switch. The _triggerState_ attribute configures which internal state is used to trigger a sensorAlert. As we have seen in the [Setup Section](#tutorial_setup), the window sensor triggers a sensorAlert with the state "triggered" if the internal state is 1 (hence the triggerState is set to 1 => HIGH) and the mechanical switch sensor triggers a sensorAlert with the state "triggered" if the internal state is 0 (hence the triggerState is set to 0 => LOW). The _stateCounter_ attribute configures the number of consecutive reads of the GPIO pin that must have the same state before an alarm is triggered. What does this mean exactly? Well, the AlertR client reads around every 0.5 seconds the states of the GPIO pins (HIGH or LOW). If the state is the same as given in the _triggerState_ attribute, a sensor alert is raised. However, an electrical circuit is not perfect (e.g., bad isolation) and a state at a GPIO pin can change for a small period of time. If the AlertR client reads the state in this exact moment, a sensor alert is raised which is actually only a false-positive because of the electrical circuit. In order to compensate this, the AlertR client counts the consecutive reads with the same state at the GPIO. When a threshold is reached (configured by the _stateCounter_ attribute), the sensor alert is raised. In our example setting, we set this threshold to 2 which means the AlertR client has to read two times in a row the configured _triggerState_ before a sensor alert is raised (two times LOW for the "Mechanical Switch" and two times HIGH for the "Window" sensor). However, this also means that a sensor alert has a delay of around 1 second before it is raised. If this is too long for you and you want a direct detection, set the _stateCounter_ attribute to 1.
+Section _gpio_ configures the GPIO sensor settings. The _type_ attribute sets the type of the GPIO sensor. In both cases, this is set to "polling". The "polling" type fetches the state of the GPIO pin around every 0.5 seconds and reacts accordingly. The _gpioPin_ attribute sets the number of the pin that is used. In our tutorial, 24 for the window and 23 for the mechanical switch. The _triggerState_ attribute configures which internal state is used to trigger a Sensor Alert. As we have seen in the [Setup Section](#tutorial_setup), the window sensor triggers a Sensor Alert with the state "triggered" if the internal state is 1 (hence the triggerState is set to 1 => HIGH) and the mechanical switch sensor triggers a Sensor Alert with the state "triggered" if the internal state is 0 (hence the triggerState is set to 0 => LOW). The _stateCounter_ attribute configures the number of consecutive reads of the GPIO pin that must have the same state before an alarm is triggered. What does this mean exactly? Well, the AlertR client reads around every 0.5 seconds the states of the GPIO pins (HIGH or LOW). If the state is the same as given in the _triggerState_ attribute, a sensor alert is raised. However, an electrical circuit is not perfect (e.g., bad isolation) and a state at a GPIO pin can change for a small period of time. If the AlertR client reads the state in this exact moment, a sensor alert is raised which is actually only a false-positive because of the electrical circuit. In order to compensate this, the AlertR client counts the consecutive reads with the same state at the GPIO. When a threshold is reached (configured by the _stateCounter_ attribute), the sensor alert is raised. In our example setting, we set this threshold to 2 which means the AlertR client has to read two times in a row the configured _triggerState_ before a sensor alert is raised (two times LOW for the "Mechanical Switch" and two times HIGH for the "Window" sensor). However, this also means that a sensor alert has a delay of around 1 second before it is raised. If this is too long for you and you want a direct detection, set the _stateCounter_ attribute to 1.
 
 
 ### Autostart
