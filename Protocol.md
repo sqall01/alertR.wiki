@@ -1,6 +1,6 @@
 # Protocol
 
-In this document the protocol schematics for version 0.700 are shown.
+(For version 0.800-0)
 
 
 # Table of Contents
