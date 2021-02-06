@@ -62,7 +62,7 @@ table: **internals**
 
 ## Options
 
-Used for options of the alert system (at the moment only if active or not).
+Used for options of the AlertR system.
 
 table **options**
 * id (primary key)
@@ -237,7 +237,7 @@ table: **internals**
 
 ## Options
 
-Used for options of the alert system (at the moment only if active or not).
+Used for options of the AlertR system.
 
 table **options**
 * id (primary key)
@@ -249,7 +249,7 @@ table **options**
 
 ## Profiles
 
-Used for profiles of the alert system.
+Used for profiles of the AlertR system.
 
 table **profiles**
 * id (primary key)

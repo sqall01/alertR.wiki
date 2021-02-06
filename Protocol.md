@@ -28,7 +28,7 @@ In this document the protocol schematics for version 0.700 are shown.
   * [State Change Of Sensor](#protocol_schematics_sensor_statechange)
 * [Client: Manager](#protocol_schematics_manager)
   * [Communication Initialization (Second Part)](#protocol_schematics_manager_init)
-  * [Alert System State Update](#protocol_schematics_manager_update)
+  * [System State Update](#protocol_schematics_manager_update)
   * [Option Change](#protocol_schematics_manager_option)
   * [Sensor Alert Triggered](#protocol_schematics_manager_sensoralert)
   * [State Change Of Sensor](#protocol_schematics_manager_statechange)
@@ -1203,15 +1203,15 @@ s->c:
     }
 }
 
-# When successfully registered, a complete alert system state is sent to the client.
+# When successfully registered, a complete system state update is sent to the client.
 ```
 
 
 <a name="protocol_schematics_manager_update"/>
 
-### Alert System State Update
+### System State Update
 
-A complete alert system state update is sent from the server to the client.
+A complete system state update is sent from the server to the client.
 
 ```python
 s->c:
