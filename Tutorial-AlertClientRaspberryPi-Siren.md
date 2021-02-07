@@ -372,7 +372,11 @@ The _alerts_ section configures the alerts of this client. In our tutorial confi
                     state="1" />
 
                 <profilechange
-                    activated="True" />
+                    activated="True">
+
+                    <profile>1</profile>
+
+                </profilechange>
 
                 <reset
                     activated="True"
@@ -393,7 +397,7 @@ The _alertLevel_ sections set the Alert Level the alerts are triggered by. In ou
 Section _gpio_ configures the GPIO pins of the alert. The _gpioPin_ attribute sets the number of the pin that is used. In our tutorial, the siren is connected to pin 11. The _gpioPinStateNormal_ attribute sets the state in which the GPIO pin is set when the alert is in the "normal" state. In our case this is 0 which means `low`. The _gpioPinStateTriggered_ attribute sets the same for the "triggered" state of the alert. In our case it is 1 which means `high` and turns on the siren.
 The _triggered_ option configures if the GPIO pin should be set to HIGH or LOW when a Sensor Alert event with the state "triggered" is received. The _activated_ attribute sets if this event is handled or not. The _state_ attribute configures the state the GPIO pin should be set to. This can either be 0 (for "normal") or 1 (for "triggered"). This is translated to HIGH and LOW with the setting configured in _gpioPinStateNormal_ and _gpioPinStateTriggered_. In our example, the GPIO pin should be set to "triggered" which is translated with the help of _gpioPinStateTriggered_ to HIGH.
 The _normal_ option configures if the GPIO pin should be set to HIGH or LOW when a Sensor Alert event with the state "normal" is received. The _activated_ attribute sets if this event is handled or not. The _state_ attribute configures the state the GPIO pin should be set to. This can either be 0 (for "normal") or 1 (for "triggered"). This is translated to HIGH and LOW with the setting configured in _gpioPinStateNormal_ and _gpioPinStateTriggered_. In our example this option is deactivated.
-The _profilechange_ option configures if the GPIO pin should be set to HIGH or LOW when the AlertR system changes its used System Profile. It is translated with the help if the _gpioPinStateNormal_ to HIGH or LOW. The _activated_ attribute sets if this event is handled or not. In our example, the GPIO pin is set to LOW when the AlertR system changes its System Profile. Since we have configured it for an alarm system context with the System Profiles "Activated" and "Deactivated", a changing System Profile can be seen as deactivating the alarm system. 
+The _profilechange_ option configures if the GPIO pin should be reset to HIGH or LOW when the AlertR system changes its used System Profile. It is translated with the help if the _gpioPinStateNormal_ to HIGH or LOW. The _activated_ attribute sets if this event is handled or not. Further, the target System Profile (or multiple System Profiles) given by id has to be configured via the _profile_ setting. This means that when a System Profile change message is received, the Alert first checks if the System Profile changes to one of the configured System Profiles before resetting the GPIO pin. In our example, the GPIO pin is set to LOW when the AlertR system changes its System Profile to id 1. Since we have configured the AlertR system in an alarm system context as described in the [AlertR Server tutorial](Tutorial-Server), the GPIO pin will be reset if the System Profile changes from the "Activated" to the "Deactivated" profile.
 The _reset_ option configures if the GPIO pin is set to the "normal" state again when it was set to the "triggered" state after a given period of time. The _activated_ attribute sets if the reset is used. The _time_ attribute gives the time in seconds after which the GPIO pin is reset to the "normal" state. In our example it is set to 900 seconds (15 minutes). This means when an alarm is triggered and the siren is turned on, it will be automatically turned of after 900 seconds (or if the System profile is changed in between).
 
 
