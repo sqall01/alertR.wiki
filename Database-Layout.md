@@ -13,9 +13,6 @@ In this document the database layout is shown for version 0.700.
 * [SensorsAlertLevels](#database_layout_server_sensors_alert_levels)
 * [SensorsDataInt](#database_layout_server_sensors_data_int)
 * [SensorsDataFloat](#database_layout_server_sensors_data_float)
-* [SensorAlerts](#database_layout_server_sensor_alerts)
-* [SensorAlertsDataInt](#database_layout_server_sensor_alerts_data_int)
-* [SensorAlertsDataFloat](#database_layout_server_sensor_alerts_data_float)
 * [Alerts](#database_layout_server_alerts) 
 * [AlertsAlertLevels](#database_layout_server_alerts_alert_levels) 
 * [Managers](#database_layout_server_managers)
@@ -97,7 +94,7 @@ Used for each sensor watched by a client.
 table **sensors**
 * id (primary key)
 * nodeId (id to the entry in the _nodes_ table)
-* remoteSensorId (id used by the client for this sensor)
+* clientSensorId (id used by the client for this sensor)
 * description
 * state (0 = normal, 1 = triggered)
 * lastStateUpdated (unix timestamp)
@@ -138,46 +135,6 @@ table **sensorsDataFloat**
 * data
 
 
-<a name="database_layout_server_sensor_alerts"/>
-
-## SensorAlerts
-
-Used for a triggered sensor alert (will be deleted after it is processed).
-
-table **sensorAlerts**
-* id (primary key)
-* nodeId (id to the entry in the _nodes_ table)
-* sensorId (id to the entry in the _sensors_ table)
-* state (0 = normal, 1 = triggered)
-* timeReceived (unix timestamp)
-* dataJson (json string that represents the optional data that was sent by the sensor during an alert)
-* changeState (0 = false, 1 = true)
-* hasLatestData (0 = false, 1 = true)
-* dataType (gives the type of data the sensor alert holds and consequentially where to find it: 0 = none, 1 = int, 2 = float)
-
-
-<a name="database_layout_server_sensor_alerts_data_int"/>
-
-## SensorAlertsDataInt
-
-Used to store the integer data of the corresponding sensor alert.
-
-table **sensorAlertsDataInt**
-* sensorAlertId (id to the entry in the _sensorAlerts_ table, primary key)
-* data
-
-
-<a name="database_layout_server_sensor_alerts_data_float"/>
-
-## SensorAlertsDataFloat
-
-Used to store the floating point data of the corresponding sensor alert.
-
-table **sensorAlertsDataFloat**
-* sensorAlertId (id to the entry in the _sensorAlerts_ table, primary key)
-* data
-
-
 <a name="database_layout_server_alerts"/>
 
 ## Alerts
@@ -187,7 +144,7 @@ Used for each alert that is managed by a client. It has to be notified by the se
 table **alerts**
 * id (primary key)
 * nodeId (id to the entry in the _nodes_ table)
-* remoteAlertId (id used by the client for this alert)
+* clientAlertId (id used by the client for this alert)
 * description
 
 
@@ -285,7 +242,7 @@ Used for each sensor watched by a client.
 table **sensors**
 * id (primary key)
 * nodeId (id to the entry in the _nodes_ table)
-* remoteSensorId (id used by the client for this sensor)
+* clientSensorId (id used by the client for this sensor)
 * description
 * state (0 = normal, 1 = triggered)
 * lastStateUpdated (unix timestamp)
@@ -386,7 +343,7 @@ Used for each alert that is managed by a client.
 table **alerts**
 * id (primary key)
 * nodeId (id to the entry in the _nodes_ table)
-* remoteAlertId (id used by the client for this alert)
+* clientAlertId (id used by the client for this alert)
 * description
 
 

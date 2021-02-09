@@ -1353,8 +1353,7 @@ s->c:
                 "state": <int>,
 
                 # ID used by the client for this sensor.
-                # The same as the clientSensorId in other messages.
-                "remoteSensorId": <int>,
+                "clientSensorId": <int>,
 
                 # Gives the type of the carried data (0 = none, 1 = int, 2 = float).
                 "dataType": <int>,
@@ -1381,8 +1380,7 @@ s->c:
                 "state": <int>,
 
                 # ID used by the client for this sensor.
-                # The same as the clientSensorId in other messages.
-                "remoteSensorId": <int>,
+                "clientSensorId": <int>,
 
                 # Gives the type of the carried data (0 = none, 1 = int, 2 = float).
                 "dataType": <int>,
@@ -1425,8 +1423,7 @@ s->c:
                 "alertLevels": [<int>, <int>, ...],
 
                 # ID used by the client for this alert.
-                # The same as the clientAlertId in other messages.
-                "remoteAlertId": <int>,
+                "clientAlertId": <int>,
             },
 
             {
@@ -1439,8 +1436,7 @@ s->c:
                 "alertLevels": [<int>, <int>, ...],
 
                 # ID used by the client for this alert.
-                # The same as the clientAlertId in other messages.
-                "remoteAlertId": <int>,
+                "clientAlertId": <int>,
             },
 
             # [...]
@@ -1992,8 +1988,6 @@ in JSON format. The following shows the layout of this argument:
 {
     "sensorId": <int>,
 
-    "sensorAlertId": <int>,
-
     "nodeId": <int>,
 
     "description": <string>,
@@ -2068,9 +2062,6 @@ __IMPORTANT:__ Note that some fields are immutable and cannot be changed by the 
 {
     # IMMUTABLE
     "sensorId": <int>,
-
-    # IMMUTABLE
-    "sensorAlertId": <int>,
 
     # IMMUTABLE
     "nodeId": <int>,
