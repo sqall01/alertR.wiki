@@ -1256,12 +1256,12 @@ s->c:
         "options": [
             {
                 "type": <string>,
-                "value": <float>,
+                "value": <int>,
             },
 
             {
                 "type": <string>,
-                "value": <float>,
+                "value": <int>,
             },
 
             # [...]
@@ -1539,7 +1539,7 @@ c->s:
 
         "optionType": <string>,
 
-        "value": <float>,
+        "value": <int>,
 
         "timeDelay": <int>,
     }

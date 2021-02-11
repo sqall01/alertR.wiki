@@ -50,8 +50,7 @@ In the following the database layout of the AlertR server is described.
 Used for internal settings/options/values that should not be changed from the outside.
 
 table: **internals**
-* id (primary key)
-* type
+* type (primary key)
 * value
 
 
@@ -62,8 +61,7 @@ table: **internals**
 Used for options of the AlertR system.
 
 table **options**
-* id (primary key)
-* type
+* type (primary key)
 * value
 
 
