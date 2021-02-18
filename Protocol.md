@@ -2027,6 +2027,9 @@ in JSON format. The following shows the layout of this argument:
     # List of Alert Levels the Sensor Alert triggers (satisfy trigger condition).
     "triggeredAlertLevels": [<int>, <int>, ...],
 
+    # The Alert Level that executes the instrumentation script.
+    "instrumentationAlertLevel": <int>,
+
     # Delay this Sensor Alert has to wait.
     "alertDelay": <int>,
 
@@ -2106,6 +2109,10 @@ __IMPORTANT:__ Note that some fields are immutable and cannot be changed by the 
     # IMMUTABLE
     # List of Alert Levels the Sensor Alert triggers (satisfy trigger condition).
     "triggeredAlertLevels": [<int>, <int>, ...],
+
+    # IMMUTABLE
+    # The Alert Level that executes the instrumentation script.
+    "instrumentationAlertLevel": <int>,
 
     # IMMUTABLE
     # Delay this Sensor Alert has to wait.
