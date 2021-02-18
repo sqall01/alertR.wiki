@@ -2025,6 +2025,8 @@ in JSON format. The following shows the layout of this argument:
     "alertLevels": [<int>, <int>, ...],
 
     # List of Alert Levels the Sensor Alert triggers (satisfy trigger condition).
+    # IMPORTANT: Does not contain the Alert Level that executes the instrumentation script
+    # since the instrumentation script decides if this Alert Level is actually triggered.
     "triggeredAlertLevels": [<int>, <int>, ...],
 
     # The Alert Level that executes the instrumentation script.
@@ -2108,6 +2110,8 @@ __IMPORTANT:__ Note that some fields are immutable and cannot be changed by the 
 
     # IMMUTABLE
     # List of Alert Levels the Sensor Alert triggers (satisfy trigger condition).
+    # IMPORTANT: Does not contain the Alert Level that executes the instrumentation script
+    # since the instrumentation script decides if this Alert Level is actually triggered.
     "triggeredAlertLevels": [<int>, <int>, ...],
 
     # IMMUTABLE
