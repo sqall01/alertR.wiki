@@ -28,6 +28,7 @@
 * [Executer](https://github.com/sqall01/alertR/wiki/Tutorial-SensorClientExecuter)<br>
 * [Executer lm sensors](https://github.com/sqall01/alertR/wiki/Tutorial-SensorClientExecuter-lm-sensors)<br>
 * [FIFO](https://github.com/sqall01/alertR/wiki/Tutorial-SensorClientFIFO)<br>
+* [iCalendar](https://github.com/sqall01/alertR/wiki/Tutorial-SensorClientICalendar)<br>
 * [Ping](https://github.com/sqall01/alertR/wiki/Tutorial-SensorClientPing)<br>
 * [RaspberryPi Door Bell (Interrupt)](https://github.com/sqall01/alertR/wiki/Tutorial-SensorClientRaspberryPi-DoorBellInterrupt)<br>
 * [RaspberryPi DS18B20 (1-Wire)](https://github.com/sqall01/alertR/wiki/Tutorial-SensorClientRaspberryPi-DS18B20)<br>

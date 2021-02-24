@@ -27,6 +27,7 @@ Please make sure you read the [Installation](Installation) documentation to unde
 * [AlertR Sensor Client Executer](#sensor_client_executer)
 * [AlertR Sensor Client Executer- lm-sensors](#sensor_client_executer_lm_sensors)
 * [AlertR Sensor Client FIFO](#sensor_client_fifo)
+* [AlertR Sensor Client iCalendar](#sensor_client_icalendar)
 * [AlertR Sensor Client Ping](#sensor_client_ping)
 * [AlertR Sensor Client Raspberry Pi - Switch (Polling)](#sensor_client_raspberry_switch_polling)
 * [AlertR Sensor Client Raspberry Pi - Door Bell (Interrupt)](#sensor_client_raspberry_door_bell_interrupt)
@@ -379,6 +380,42 @@ This client is build for the integration of already developed scripts or other s
 ```
 
 [AlertR Sensor Client FIFO Tutorial](Tutorial-SensorClientFIFO)
+
+
+## AlertR Sensor Client iCalendar
+<a name="sensor_client_icalendar"/>
+
+This tutorial describes the basic installation and configuration of the AlertR Sensor Client iCalendar. The client is described as the following by the installation script:
+
+```bash
+
+sqall@towel:~$ ./alertRinstaller.py -l
+
+[...]
+AlertR Sensor Client iCalendar
+------------------------------
+Instance:
+sensorClientICalendar
+
+Type:
+sensor
+
+Version:
+0.800-0
+
+Dependencies:
+1: requests (pip packet: requests) (lowest version: 2.20.0)
+2: icalendar (pip packet: icalendar) (lowest version: 4.0.2)
+3: dateutil (pip packet: python-dateutil) (lowest version: 2.7.3)
+4: pytz (pip packet: pytz) (lowest version: 2019.3)
+
+Description:
+This client handles calendar services as a sensor. For this, reminders in this calendar are used to trigger sensor alerts. Every calendar service that gives the option to retrieve the calendar data as .ics file via an URL can be used with this sensor client. For example, you can combine this sensor client with your Google calendar to generate sensor alerts every time a reminder is triggered. These sensor alerts can then be instrumented by AlertR to perform a certain task (e.g., display a message on your Kodi media center setup). Furthermore, this allows you to generate a schedule in your calender which then trigger certain tasks in your AlertR system.
+[...]
+
+```
+
+[AlertR Sensor Client iCalendar Tutorial](Tutorial-SensorClientICalendar)
 
 
 ## AlertR Sensor Client Ping
