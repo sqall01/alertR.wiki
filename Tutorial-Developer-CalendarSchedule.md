@@ -1,0 +1,388 @@
+# Tutorial - Developer - Calendar Schedule
+
+This tutorial describes how you can built a schedule in a calendar and utilize the reminder notifications as Sensor Alerts in your AlertR system. These Sensor Alerts are then used to switch on, for example a light, connected to a Raspberry Pi GPIO as well as executing a script. It is explained at a practical example that I used in my own network. For this to work, we assume you have set up the [AlertR Server](Tutorial-Server), the [AlertR Sensor Client iCalendar](Tutorial-SensorClientICalendar), the [AlertR Alert Client Raspberry Pi](Tutorial-AlertClientRaspberryPi-Siren), and the [AlertR Alert Client Executer](Tutorial-AlertClientExecuter). Tutorials to set them up are linked.
+
+The setting explained in this tutorial works only from version 0.700 upwards.
+
+
+# Table of Contents
+* [Description](#description)
+* [Overview](#tutorial_overview)
+* [Configuration](#tutorial_configuration)
+  * [AlertR Server](#tutorial_configuration_server)
+  * [AlertR Sensor Client iCalendar](#tutorial_configuration_icalendar)
+  * [AlertR Alert Client Raspberry Pi](#tutorial_configuration_pi)
+  * [AlertR Alert Client Executer](#tutorial_configuration_executer)
+  * [Instrumentation Script](#tutorial_configuration_script)
+  * [Calendar Schedule](#tutorial_configuration_schedule)
+* [Further Information](#tutorial_furtherinformation)
+* [Troubleshooting](#tutorial_troubleshooting)
+
+
+## Description
+<a name="description"/>
+
+The following gives you an example on how to use your calendar (for example the Google Calendar) as a schedule for your AlertR system. This allows you to utilize the AlertR system easily as automation system in a flexible manner. The example shown in this tutorial is a simpler version of an instrumentation I deployed in my own network.
+
+
+## Overview
+<a name="tutorial_overview"/>
+
+The scenario in this example is the following: We have a light connected to our Raspberry Pi GPIO port and want to switch it on and off according to a schedule. Furthermore, we have also a script which we want to start and stop according to a schedule. To have a comfortable way to schedule things, we want to use our Google Calendar. Switching and executing scripts with AlertR is easily done. The question is: how can I schedule events with an external calendar?
+
+AlertR already provides all necessary components to do this. As mentioned before, you need the _AlertR Server_, _AlertR Sensor Client iCalendar_, _AlertR Alert Client Executer_ and _AlertR Alert Client Raspberry Pi_ for it. The following graphic shows how the whole instrumentation works:
+
+![AlertR Calendar Schedule](pics/calendar_schedule.png)
+
+The _AlertR Sensor Client iCalendar_ periodically fetches your Google Calendar and processes it. If a reminder is triggered on your calendar, the _AlertR Sensor Client iCalendar_ transforms this reminder into a Sensor Alert in step 1). In our setting, this Sensor Alert is for Alert Level 3 and 4. The _AlertR Server_ uses instrumentation scripts for Alert Level 3 and 4 in step 2). The instrumentation scripts filter if the Sensor Alert received is either for executing the script (Alert Level 4) or switching the light on or off (Alert Level 3). The result comes back to the _AlertR Server_ which then processes it further. In step 3), the server then sends a Sensor Alert (depending on the result of the instrumentation script) either to the _AlertR Alert Client Raspberry Pi_ or _AlertR Alert Client Executer_.
+
+What does this mean in our scenario? Well, simply depending on the entry in our calendar, either the light is switched on/off or the script is executed.
+
+
+## Configuration
+<a name="tutorial_configuration"/>
+
+So, how do we actually set everything up. Well, we use the alarm system context from our [AlertR Server tutorial](Tutorial-Server) for the System Profiles and define new Alert Levels. We use the following configuration:
+
+| Alert Level  | Name                | Profiles               | Functionality                         |
+|:------------:|:-------------------:|:----------------------:|:-------------------------------------:|
+| 3            | Light Switch        | Activated, Deactivated | Used to switch light on/off.          |
+| 4            | Execute Script      | Activated, Deactivated | Used to execute script.               |
+
+Alert Level 3 is used to switch the light connected to the GPIO on the Raspberry Pi on or off. Since we want to different actions, it is important that the Alert Level in this case triggers for the "normal" and "triggered" state. This Alert Level is member of both System Profiles and thus triggers always.
+
+Alert Level 4 is used to execute a script. Since we only want to execute the script with the same arguments, this Alert level only needs to trigger for the "triggered" state. This Alert Level is member of both System Profiles and thus triggers always.
+
+
+
+### AlertR Server
+<a name="tutorial_configuration_server"/>
+
+The Alert Level configuration of the server then looks something like this:
+
+```xml
+
+    <alertLevels>
+
+        <alertLevel>
+
+            <general
+                level="3"
+                name="Light Switch"
+                triggerAlertTriggered="True"
+                triggerAlertNormal="True" />
+
+            <instrumentation
+                activated="True"
+                cmd="./scripts/calendar_schedule.py"
+                timeout="10" />
+
+            <profile>0</profile>
+            <profile>1</profile>
+
+        </alertLevel>
+
+        <alertLevel>
+
+            <general
+                level="4"
+                name="Execute Script"
+                triggerAlertTriggered="True"
+                triggerAlertNormal="False" />
+
+            <instrumentation
+                activated="True"
+                cmd="./scripts/calendar_schedule.py"
+                timeout="10" />
+
+            <profile>0</profile>
+            <profile>1</profile>
+
+        </alertLevel>
+
+    </alertLevels>
+
+```
+
+The important part here is that the Alert Level trigger always. Otherwise, our instrumentation would only work if the AlertR system uses a specific system profile. Also, the Alert Level 3 has to be triggered for both states _triggered_ and _normal_ (to turn the light on or off), while Alert Level 4 only needs to trigger for the state "triggered" (execute the script). Furthermore, the instrumentation has to be activated and the path to the script given (the script needs execution permission on the file system). Since the instrumentation script only filters locally, it is fast and a timeout of 10 seconds is more than sufficient. A complete _AlertR Server_ example configuration can be seen in the [tutorial](Tutorial-Server) in detail.
+
+
+### AlertR Sensor Client iCalendar
+<a name="tutorial_configuration_icalendar"/>
+
+TODO
+
+Next, we take a look at the _AlertR Sensor Client iCalendar_ configuration. An example configuration to fetch your Google Calendar looks as the following:
+
+```xml
+
+    <sensors>
+
+        <sensor>
+
+            <general
+                id="0"
+                description="My Google Calendar"
+                alertDelay="0"
+                triggerAlert="True"
+                triggerAlertNormal="False" />
+
+            <alertLevel>3</alertLevel>
+            <alertLevel>4</alertLevel>
+
+            <icalendar
+                name="google_calendar"
+                intervalFetch="1800"
+                intervalProcess="10"
+                location="https://www.google.com/calendar/ical/my_gmail_account%40gmail.com/private-231d23bac23628bda11adac0d1238eb5/basic.ics"
+                htaccessAuth="NONE"
+                htaccessUser=""
+                htaccessPass="" />
+
+        </sensor>
+
+    </sensors>
+
+```
+
+The setup of a Google Calendar with the AlertR sensor client is explained in detail in the [AlertR Sensor Client iCalendar tutorial](Tutorial-SensorClientICalendar). The important part in this configuration is that we trigger a Sensor Alert for Alert Level 3 and 4. 
+
+
+### AlertR Alert Client Raspberry Pi
+<a name="tutorial_configuration_pi"/>
+
+The next configuration step concerns the _AlertR Alert Client Raspberry Pi_. The important configuration part looks like the following:
+
+```xml
+
+    <alerts>
+
+        <alert>
+
+            <general
+                id="0"
+                description="Light" />
+
+            <alertLevel>3</alertLevel>
+
+            <gpio
+                gpioPin="11"
+                gpioPinStateNormal="0"
+                gpioPinStateTriggered="1" />
+
+                <triggered
+                    activated="True"
+                    state="1" />
+
+                <normal
+                    activated="True"
+                    state="0" />
+
+                <profilechange
+                    activated="False">
+
+                </profilechange>
+
+                <reset
+                    activated="False"
+                    time="900" />
+
+        </alert>
+
+    </alerts>
+
+```
+
+The basic setup of a the AlertR Alert Client Raspberry Pi is explained in detail in a [separated tutorial](Tutorial-AlertClientRaspberryPi-Siren). The important part in this configuration is that we have a light connected to the GPIO pin 11. This GPIO pin is set to HIGH when a Sensor Alert for Alert Level 3 with the state "triggered" is received and the GPIO pin is set to LOW if the Sensor Alert is for the state "normal". Nothing happens with the GPIO pin if the system profile changes as well as we deactivate any reset setting.
+
+
+### AlertR Alert Client Executer
+<a name="tutorial_configuration_executer"/>
+
+Then we have to setup the _AlertR Alert Client Executer_ to execute our instrumentation script:
+
+```xml
+
+    <alerts>
+
+        <alert>
+
+            <general
+                id="0"
+                description="Some Script" />
+
+            <alertLevel>4</alertLevel>
+
+            <executer
+                execute="/home/alertr/some_script.py">
+
+                <triggered
+                    activated="True">
+                    <argument>start</argument>
+                </triggered>
+
+                <normal
+                    activated="False">
+                </normal>
+
+                <off
+                    activated="False">
+                </off>
+
+            </executer>
+
+        </alert>
+
+    </alerts>
+
+```
+
+Everything used here is explained in detail in the [AlertR Alert Client Executer tutorial](Tutorial-AlertClientExecuter). The important part shortly summarized: When a Sensor Alert with Alert Level 4 for the state "triggered" is received, the script `/home/alertr/some_script.py` is executed with the argument "start".
+
+
+### Instrumentation Script
+<a name="tutorial_configuration_script"/>
+
+TODO CONTINUE HERE
+
+
+
+The last part missing is our instrumentation script. However, before we can write it we should take a look how the Sensor Alert argument looks like that is passed by the keyword `$SENSORALERT$` in the _AlertR Alert Client Executer_. It looks like the following json string for a _triggered_ Sensor Alert (window opened):
+
+```
+{"description": "Window Bedroom", "dataType": 0, "hasLatestData": false, "instrumentation_active": false, "instrumentation_cmd": null, "instrumentation_timeout": null, "sensorId": 48, "hasOptionalData": false, "data": null, "optionalData": null, "alertLevels": [1], "state": 1, "changeState": true}
+```
+
+And it looks like the following for a _normal_ Sensor Alert (window closed):
+
+```
+{"description": "Window Bedroom", "dataType": 0, "hasLatestData": false, "instrumentation_active": false, "instrumentation_cmd": null, "instrumentation_timeout": null, "sensorId": 48, "hasOptionalData": false, "data": null, "optionalData": null, "alertLevels": [1], "state": 0, "changeState": true}
+```
+
+The difference between both is the _state_ signaled. The _triggered_ has the state 1 and the _normal_ the state 0. A detailed explanation about each field in the message is given in the [protocol documentation](Protocol#protocol_schematics_sensor_sensoralert).
+
+Now we can take a look at our script. It is a simplified version of the one I am using in my setting at home:
+
+```python
+#!/usr/bin/python3
+
+import sys
+import json
+import time
+import fcntl
+import datetime
+
+state_file = "/tmp/alertr_filter_bedroom_state.txt"
+wait_time = 600
+alertr_fifo_file = "/home/alertr/processed_window.fifo"
+
+
+def load_state():
+    old_state = 0
+    try:
+        with open(state_file, 'r') as fp:
+            old_state = int(fp.read())
+
+    except:
+        pass
+    return old_state
+
+
+def write_state(curr_state):
+    with open(state_file, 'w') as fp:
+        fcntl.lockf(fp, fcntl.LOCK_EX)
+        fp.write("%d" % curr_state)
+        fcntl.lockf(fp, fcntl.LOCK_UN)
+
+
+def wait_and_trigger():
+    # Wait 10 minutes before triggering sensor alert.
+    for _ in range(wait_time):
+        time.sleep(1)
+
+        # Check if the window was closed during our wait time.
+        curr_state = load_state()
+        if curr_state == 0:
+            return
+
+    result = dict()
+    result["message"] = "sensoralert"
+
+    payload = dict()
+    payload["state"] = 1
+    payload["hasOptionalData"] = False
+    payload["optionalData"] = dict()
+    payload["dataType"] = 0
+    payload["hasLatestData"] = False
+    payload["changeState"] = False
+    result["payload"] = payload
+
+    with open(alertr_fifo_file, 'w') as fp:
+        fp.write(json.dumps(result))
+
+
+def main():
+    old_state = load_state()
+
+    data = json.loads(sys.argv[1])
+    state = int(data["state"])
+
+    # Check reminder active
+    # (deactivated approximately from June to August).
+    curr_week_no = datetime.date.today().isocalendar()[1]
+    if 23 < curr_week_no < 37:
+        return
+
+    # Only consider state changes.
+    if old_state == state:
+        return
+
+    write_state(state)
+
+    # Window opened, trigger our reminder.
+    if state == 1:
+        wait_and_trigger()
+
+
+if __name__ == '__main__':
+    # Check if we have an argument (the $SENSORALERT$ json string),
+    # otherwise do nothing.
+    if len(sys.argv) == 2:
+        main()
+```
+
+What does this script do. Well, first of all it checks if it has the `$SENSORALERT$` json string argument. Otherwise, it does simply nothing. If it has, it checks if we have summer or not. Only outside of summer we want to get a reminder. Since the script tracks the state of the window, it checks if we have a new state (open or close). If the window was opened, then we start a counter that reminds us in 10 minutes. The protocol used to signal the FIFO client is described in detail in the [protocol documentation](Protocol#protocol_schematics_fifo_sensor_sensoralert).
+
+
+### Calendar Schedule
+<a name="tutorial_configuration_schedule"/>
+
+TODO
+
+
+
+
+### Further Information
+<a name="tutorial_furtherinformation"/>
+
+TODO
+
+The script is only a simple example script. The script I use has to distinguish between two windows in the bedroom and also checks if the temperature is under 18 degree Celsius. However, with this instrumentation capability of AlertR you can do anything. The only limitation is your imagination ;).
+
+
+## Troubleshooting
+<a name="tutorial_troubleshooting"/>
+
+TODO
+
+If you experience problems, please check the log file first. If it is not helpful, change the log level to DEBUG and check again. If no error can be seen, please start the AlertR client manually and check if an error occurs that is not printed into the log file. This can be done by just executing the AlertR client as the user that it normally runs with.
+
+```bash
+
+alertr@towel:~/AlertRInstance$ ./alertRclient.py
+
+```
+
+Also, let your script write the received `$SENSORALERT$` argument into a file to check if everything is working fine here.
+
+If you still have problems and do not know how to solve them, you can ask on the community page on [reddit](https://www.reddit.com/r/AlertR/) or you can use the [Github Issues](https://github.com/sqall01/alertR/issues).

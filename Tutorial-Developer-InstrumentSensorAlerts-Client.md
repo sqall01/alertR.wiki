@@ -68,7 +68,6 @@ The Alert Level configuration of the server then looks something like this:
             <general
                 level="1"
                 name="Window Opened"
-                triggerAlways="True"
                 triggerAlertTriggered="True"
                 triggerAlertNormal="True" />
 
@@ -87,7 +86,6 @@ The Alert Level configuration of the server then looks something like this:
             <general
                 level="2"
                 name="Window Reminder"
-                triggerAlways="True"
                 triggerAlertTriggered="True"
                 triggerAlertNormal="True" />
 

@@ -257,30 +257,30 @@ The _general_ section is used for options such as certificate file location. In 
 
 ```xml
 
-	<general>
+    <general>
 
-		<log
-			file="./logfile.log"
-			level="INFO" />
+        <log
+            file="./logfile.log"
+            level="INFO" />
 
-		<server
-			host="localhost"
-			port="44556"
-			caFile="./config/alertr_server.crt" />
+        <server
+            host="localhost"
+            port="44556"
+            caFile="./config/alertr_server.crt" />
 
-		<client
-			certificateRequired="False"
-			certFile="/path/to/client.crt"
-			keyFile="/path/to/client.key" />
+        <client
+            certificateRequired="False"
+            certFile="/path/to/client.crt"
+            keyFile="/path/to/client.key" />
 
-		<credentials
-			username="user_alert_pi"
-			password="password_alert_pi" />
+        <credentials
+            username="user_alert_pi"
+            password="password_alert_pi" />
 
-		<connection
-			persistent="True" />
+        <connection
+            persistent="True" />
 
-	</general>
+    </general>
 
 ```
 
@@ -302,18 +302,18 @@ The _smtp_ section is used for options that configure the used SMTP server. In o
 
 ```xml
 
-	<smtp>
+    <smtp>
 
-		<general
-			activated="True"
-			fromAddr="alertClientRaspberryPi@alertr.de"
-			toAddr="myalarmaddress@example.org" />
+        <general
+            activated="True"
+            fromAddr="alertClientRaspberryPi@alertr.de"
+            toAddr="myalarmaddress@example.org" />
 
-		<server
-			host="127.0.0.1"
-			port="25" />
+        <server
+            host="127.0.0.1"
+            port="25" />
 
-	</smtp>
+    </smtp>
 
 ```
 
@@ -348,20 +348,20 @@ The _alerts_ section configures the alerts of this client. In our tutorial confi
 
 ```xml
 
-	<alerts>
+    <alerts>
 
-		<alert>
+        <alert>
 
-			<general
-				id="0"
-				description="Siren" />
+            <general
+                id="0"
+                description="Siren" />
 
-			<alertLevel>2</alertLevel>
+            <alertLevel>2</alertLevel>
 
-			<gpio
-				gpioPin="11"
-				gpioPinStateNormal="0"
-				gpioPinStateTriggered="1" />
+            <gpio
+                gpioPin="11"
+                gpioPinStateNormal="0"
+                gpioPinStateTriggered="1" />
 
                 <triggered
                     activated="True"
@@ -382,9 +382,9 @@ The _alerts_ section configures the alerts of this client. In our tutorial confi
                     activated="True"
                     time="900" />
 
-		</alert>
+        </alert>
 
-	</alerts>
+    </alerts>
 
 ```
 
