@@ -247,111 +247,109 @@ TODO CONTINUE HERE
 
 
 
-The last part missing is our instrumentation script. However, before we can write it we should take a look how the Sensor Alert argument looks like that is passed by the keyword `$SENSORALERT$` in the _AlertR Alert Client Executer_. It looks like the following json string for a _triggered_ Sensor Alert (window opened):
+The last part missing on the AlertR side is our instrumentation script. However, before we can write it we should take a look how the argument for the instrumentation script looks like. It looks like the following json string for a Sensor Alert for a calendar reminder:
 
 ```
-{"description": "Window Bedroom", "dataType": 0, "hasLatestData": false, "instrumentation_active": false, "instrumentation_cmd": null, "instrumentation_timeout": null, "sensorId": 48, "hasOptionalData": false, "data": null, "optionalData": null, "alertLevels": [1], "state": 1, "changeState": true}
+{"nodeId": 3, "sensorId": 6, "description": "test alertr schedule", "timeReceived": 1613647505, "alertDelay": 0, "state": 1, "hasOptionalData": true, "optionalData": {"message": "Reminder for event 'Test Alert' at 02/18/21 12:25:00", "calendar": "alertr_schedule", "type": "reminder", "title": "Test Alert", "description": "I am a description", "location": "I am a Location", "trigger": 1613647500, "start": 1613647500}, "changeState": false, "alertLevels": [3, 4], "hasLatestData": false, "dataType": 0, "data": null, "instrumentationAlertLevel": 4}
 ```
 
-And it looks like the following for a _normal_ Sensor Alert (window closed):
+The expected output of the instrumentation script has the same structure.
 
-```
-{"description": "Window Bedroom", "dataType": 0, "hasLatestData": false, "instrumentation_active": false, "instrumentation_cmd": null, "instrumentation_timeout": null, "sensorId": 48, "hasOptionalData": false, "data": null, "optionalData": null, "alertLevels": [1], "state": 0, "changeState": true}
-```
-
-The difference between both is the _state_ signaled. The _triggered_ has the state 1 and the _normal_ the state 0. A detailed explanation about each field in the message is given in the [protocol documentation](Protocol#protocol_schematics_sensor_sensoralert).
+Next we have to figure out a way to tell the filter script that we want to switch on or off the light or that we want to execute the script. As we can see in our example json argument above, `optionalData` fields are added by the _AlertR Sensor Client iCalendar_ (the fields are explained in detail in the [optional data for iCalendar sensor client of the protocol](Protocol#protocol_schematics_sensor_sensoralert_optionaldata_sensoricalendar)). Thus, we can just one of these fields for data we want to provide to the filter script. In our example, we use the "description" of the calendar event to transfer our information to the script.
 
 Now we can take a look at our script. It is a simplified version of the one I am using in my setting at home:
 
 ```python
-#!/usr/bin/python3
+#!/usr/bin/env python3
 
 import sys
 import json
-import time
-import fcntl
-import datetime
-
-state_file = "/tmp/alertr_filter_bedroom_state.txt"
-wait_time = 600
-alertr_fifo_file = "/home/alertr/processed_window.fifo"
 
 
-def load_state():
-    old_state = 0
+def main(arg: str) -> bool:
+
+    data = {}
+
+    # Parse argument.
     try:
-        with open(state_file, 'r') as fp:
-            old_state = int(fp.read())
+        sensor_alert = json.loads(arg)
 
-    except:
-        pass
-    return old_state
+        if "instrumentationAlertLevel" not in sensor_alert.keys():
+            raise ValueError("Sensor Alert does not hold instrumentationAlertLevel.")
 
+        if ("hasOptionalData" not in sensor_alert.keys()
+                or not sensor_alert["hasOptionalData"]
+                or "optionalData" not in sensor_alert.keys()):
+            raise ValueError("Sensor Alert does not hold optionalData.")
 
-def write_state(curr_state):
-    with open(state_file, 'w') as fp:
-        fcntl.lockf(fp, fcntl.LOCK_EX)
-        fp.write("%d" % curr_state)
-        fcntl.lockf(fp, fcntl.LOCK_UN)
+        optional_data = sensor_alert["optionalData"]
 
+        if "description" not in optional_data.keys():
+            raise ValueError("Optional Data does not hold description data.")
 
-def wait_and_trigger():
-    # Wait 10 minutes before triggering sensor alert.
-    for _ in range(wait_time):
-        time.sleep(1)
+        # Data in description stored as "key1: value1\nkey2: value2"
+        rows = optional_data["description"].strip().split("\n")
 
-        # Check if the window was closed during our wait time.
-        curr_state = load_state()
-        if curr_state == 0:
-            return
+        for row in rows:
+            line = row.strip().split(":")
+            if len(line) != 2:
+                raise ValueError("Illegal description format.")
+            key = line[0].strip()
+            value = line[1].strip()
+            data[key] = value
 
-    result = dict()
-    result["message"] = "sensoralert"
+        if "alertLevel" not in data.keys():
+            raise ValueError("Description data does not hold alertLevel.")
 
-    payload = dict()
-    payload["state"] = 1
-    payload["hasOptionalData"] = False
-    payload["optionalData"] = dict()
-    payload["dataType"] = 0
-    payload["hasLatestData"] = False
-    payload["changeState"] = False
-    result["payload"] = payload
+        if "state" not in data.keys():
+            raise ValueError("Description data does not hold state.")
 
-    with open(alertr_fifo_file, 'w') as fp:
-        fp.write(json.dumps(result))
+    except Exception as e:
+        print("Sensor Alert argument '%s' invalid: %s" % (arg, str(e)))
+        return False
 
+    # Check if Sensor Alert is meant for this Alert Level and suppress Sensor Alert if not.
+    try:
+        target_alert_level = int(data["alertLevel"])
 
-def main():
-    old_state = load_state()
+    except Exception:
+        print("Target alert level '%s' has to be an integer." % data["alertLevel"])
+        return False
 
-    data = json.loads(sys.argv[1])
-    state = int(data["state"])
+    if sensor_alert["instrumentationAlertLevel"] != target_alert_level:
+        print(json.dumps({}))
+        return True
 
-    # Check reminder active
-    # (deactivated approximately from June to August).
-    curr_week_no = datetime.date.today().isocalendar()[1]
-    if 23 < curr_week_no < 37:
-        return
+    # Update state value.
+    try:
+        target_state = int(data["state"])
+        sensor_alert["state"] = target_state
 
-    # Only consider state changes.
-    if old_state == state:
-        return
+    except Exception:
+        print("Target state '%s' has to be an integer." % data["state"])
+        return False
 
-    write_state(state)
-
-    # Window opened, trigger our reminder.
-    if state == 1:
-        wait_and_trigger()
+    print(json.dumps(sensor_alert))
+    return True
 
 
 if __name__ == '__main__':
-    # Check if we have an argument (the $SENSORALERT$ json string),
-    # otherwise do nothing.
     if len(sys.argv) == 2:
-        main()
+        if not main(sys.argv[1]):
+            sys.exit(1)
+    else:
+        print("Usage: %s <Sensor Alert Json>" % sys.argv[0])
 ```
 
-What does this script do. Well, first of all it checks if it has the `$SENSORALERT$` json string argument. Otherwise, it does simply nothing. If it has, it checks if we have summer or not. Only outside of summer we want to get a reminder. Since the script tracks the state of the window, it checks if we have a new state (open or close). If the window was opened, then we start a counter that reminds us in 10 minutes. The protocol used to signal the FIFO client is described in detail in the [protocol documentation](Protocol#protocol_schematics_fifo_sensor_sensoralert).
+What does this script do. Well, first of all it checks if it has the json string argument. Otherwise, it does simply nothing. If it has, in will parse the data from the json argument and process it. The important part is it expects data in the "description" field of the calendar event. More specifically, it expects the "description" field to have the data in the following form:
+
+```
+key1: value1
+key2: value2
+key3: value3
+```
+
+Expected keys and values are "alertLevel" and "state". The "alertLevel" is expected to have the Alert Level as an integer as value. In our example, it should either be 3 or 4 (depending on if the reminder should switching the light on or off or executing the script). The instrumentation script will check if the value of the "alertLevel" field is the same as the Alert Level that is currently triggered by the AlertR system (and thus continue processing it or dropping it). The "state" is expected to be either 0 or 1. If the "state" is 1, then the Sensor Alert is rewritten to be for the state "triggered". If the "state" is 0, then the Sensor Alert is rewritten to be for the state "normal". This is important for Alert Level 3 to switch the light on or off. If we set the "state" to 1 in our calendar event description field, then the reminder will turn the light on. If we set the "state" to 0 in the description field, then the reminder will turn the light off. For the script (Alert Level 4), we always have to use "state" with the value 1 since a value of 0 will do nothing.
 
 
 ### Calendar Schedule
