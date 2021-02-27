@@ -103,7 +103,7 @@ The Alert Level configuration of the server then looks something like this:
 
 ```
 
-The important part here is that the Alert Levels trigger always. Otherwise, our instrumentation would only work if the alarm system is activated. Also, the Alert Level 1 has to be triggered for both states: _triggered_ and _normal_. Otherwise, we only would detect if the window was opened or was closed, but not both cases. A complete _AlertR Server_ example configuration can be seen in the [tutorial](Tutorial-Server) in detail.
+The important part here is that the Alert Levels trigger always by being a member of all System Profiles. Otherwise, our instrumentation would only work if the alarm system is activated. Also, the Alert Level 1 has to be triggered for both states: _triggered_ and _normal_. Otherwise, we only would detect if the window was opened or was closed, but not both cases. A complete _AlertR Server_ example configuration can be seen in the [tutorial](Tutorial-Server) in detail.
 
 
 ### AlertR Sensor Client Raspberry Pi

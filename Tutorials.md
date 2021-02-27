@@ -615,7 +615,7 @@ This tutorial describes how to create a basic script that writes into a FIFO fil
 ## Developer - Calendar Schedule
 <a name="dev_calendar_schedule"/>
 
-This tutorial describes how you can use your calendar (for example your Google calendar) as schedule for actions that are then executed by your AlertR system. As example scenario it explains how to setup your Google calendar to use the reminders to switch on and off a light and to execute a script.
+This tutorial describes how you can use your calendar (for example your Google Calendar) as schedule for actions that are then executed by your AlertR system. As example scenario it explains how to setup your Google Calendar to use the reminders to switch on and off a light and to execute a script.
 
 [Developer - Calendar Schedule](Tutorial-Developer-CalendarSchedule)
 
