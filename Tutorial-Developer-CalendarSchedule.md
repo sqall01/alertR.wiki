@@ -32,7 +32,7 @@ The scenario in this example is the following: We have a light connected to our 
 
 AlertR already provides all necessary components to do this. As mentioned before, you need the _AlertR Server_, _AlertR Sensor Client iCalendar_, _AlertR Alert Client Executer_ and _AlertR Alert Client Raspberry Pi_ for it. The following graphic shows how the whole instrumentation works:
 
-![AlertR Calendar Schedule](pics/calendar_schedule.png)
+![AlertR Calendar Schedule Infrastructure](pics/calendar_schedule_infrastructure.png)
 
 The _AlertR Sensor Client iCalendar_ periodically fetches your Google Calendar and processes it. If a reminder is triggered on your calendar, the _AlertR Sensor Client iCalendar_ transforms this reminder into a Sensor Alert in step 1). In our setting, this Sensor Alert is for Alert Level 3 and 4. The _AlertR Server_ uses instrumentation scripts for Alert Level 3 and 4 in step 2). The instrumentation scripts filter if the Sensor Alert received is either for executing the script (Alert Level 4) or switching the light on or off (Alert Level 3). The result comes back to the _AlertR Server_ which then processes it further. In step 3), the server then sends a Sensor Alert (depending on the result of the instrumentation script) either to the _AlertR Alert Client Raspberry Pi_ or _AlertR Alert Client Executer_.
 
@@ -109,8 +109,6 @@ The important part here is that the Alert Level trigger always. Otherwise, our i
 
 ### AlertR Sensor Client iCalendar
 <a name="tutorial_configuration_icalendar"/>
-
-TODO
 
 Next, we take a look at the _AlertR Sensor Client iCalendar_ configuration. An example configuration to fetch your Google Calendar looks as the following:
 
@@ -243,10 +241,6 @@ Everything used here is explained in detail in the [AlertR Alert Client Executer
 ### Instrumentation Script
 <a name="tutorial_configuration_script"/>
 
-TODO CONTINUE HERE
-
-
-
 The last part missing on the AlertR side is our instrumentation script. However, before we can write it we should take a look how the argument for the instrumentation script looks like. It looks like the following json string for a Sensor Alert for a calendar reminder:
 
 ```
@@ -255,7 +249,7 @@ The last part missing on the AlertR side is our instrumentation script. However,
 
 The expected output of the instrumentation script has the same structure.
 
-Next we have to figure out a way to tell the filter script that we want to switch on or off the light or that we want to execute the script. As we can see in our example json argument above, `optionalData` fields are added by the _AlertR Sensor Client iCalendar_ (the fields are explained in detail in the [optional data for iCalendar sensor client of the protocol](Protocol#protocol_schematics_sensor_sensoralert_optionaldata_sensoricalendar)). Thus, we can just one of these fields for data we want to provide to the filter script. In our example, we use the "description" of the calendar event to transfer our information to the script.
+Next we have to figure out a way to tell the filter script that we want to switch on or off the light or that we want to execute the script. As we can see in our example json argument above, `optionalData` fields are added by the _AlertR Sensor Client iCalendar_ (the fields are explained in detail in the [optional data for iCalendar sensor client of the protocol](Protocol#protocol_schematics_sensor_sensoralert_optionaldata_sensoricalendar)). Thus, we can just use one of these fields for data we want to provide to the filter script. In our example, we use the "description" of the calendar event to transfer our information to the script.
 
 Now we can take a look at our script. It is a simplified version of the one I am using in my setting at home:
 
@@ -341,7 +335,7 @@ if __name__ == '__main__':
         print("Usage: %s <Sensor Alert Json>" % sys.argv[0])
 ```
 
-What does this script do. Well, first of all it checks if it has the json string argument. Otherwise, it does simply nothing. If it has, in will parse the data from the json argument and process it. The important part is it expects data in the "description" field of the calendar event. More specifically, it expects the "description" field to have the data in the following form:
+What does this script do. Well, first of all it checks if it has the json string argument. Otherwise, it does simply nothing. If it has, it will parse the data from the json argument and process it. The important part is it expects data in the "description" field of the calendar event. More specifically, it expects the "description" field to have the data in the following form:
 
 ```
 key1: value1
@@ -355,23 +349,25 @@ Expected keys and values are "alertLevel" and "state". The "alertLevel" is expec
 ### Calendar Schedule
 <a name="tutorial_configuration_schedule"/>
 
-TODO
+The last part thing we have to do now is to set our schedule in our Google calendar. An example schedule could look like the following:
 
+![AlertR Calendar Schedule](pics/calendar_schedule.png)
 
+An event to turn on the light looks like this:
+
+![AlertR Calendar Event](pics/calendar_schedule_event.png)
+
+Note two things here: first, the reminder is set to trigger. This is the most important part because otherwise AlertR would not create a Sensor Alert for this event. In this example it is set to trigger 0 minutes before the event, meaning exactly at 7am when the event starts. This is in my opinion the most convenient setting since you can see exactly what is executed at what time. Second, the description contains as explained in the [Instrumentation Script section](#tutorial_configuration_script) the key-value pairs for the instrumentation script ("alertLevel" and "state"). The Alert Level is set to 3 which is our configured Alert Level to switch the light on or off and the state is set to 1 ("triggered") to switch the light on.
 
 
 ### Further Information
 <a name="tutorial_furtherinformation"/>
 
-TODO
-
-The script is only a simple example script. The script I use has to distinguish between two windows in the bedroom and also checks if the temperature is under 18 degree Celsius. However, with this instrumentation capability of AlertR you can do anything. The only limitation is your imagination ;).
+This is only a small example how you can build a schedule with a calendar compatible to the _AlertR Sensor Client iCalendar_. You can make it more complex and powerful, for example, by adding additional key-value pairs which are processed by the instrumentation script (or by the script that is executed by the _AlertR Alert Client Executer_ since the optional data can also be passed as argument there). As usual, the only limitation is your imagination ;). In my personal setting, I use the calendar schedule, for example, to set my thermostats to specific temperatures. The values for the temperature are also set in the description field of the event.
 
 
 ## Troubleshooting
 <a name="tutorial_troubleshooting"/>
-
-TODO
 
 If you experience problems, please check the log file first. If it is not helpful, change the log level to DEBUG and check again. If no error can be seen, please start the AlertR client manually and check if an error occurs that is not printed into the log file. This can be done by just executing the AlertR client as the user that it normally runs with.
 
@@ -381,6 +377,6 @@ alertr@towel:~/AlertRInstance$ ./alertRclient.py
 
 ```
 
-Also, let your script write the received `$SENSORALERT$` argument into a file to check if everything is working fine here.
+Also, let your script write the received argument into a file to check if everything is working fine here.
 
 If you still have problems and do not know how to solve them, you can ask on the community page on [reddit](https://www.reddit.com/r/AlertR/) or you can use the [Github Issues](https://github.com/sqall01/alertR/issues).
