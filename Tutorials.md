@@ -42,6 +42,7 @@ Please make sure you read the [Installation](Installation) documentation to unde
 * [Developer - AlertR Sensor Client Executer Output](#dev_sensor_executer_output)
 * [Developer - AlertR Sensor Client Executer Processable Output](#dev_sensor_executer_process_output)
 * [Developer - AlertR Sensor Client FIFO Write](#dev_sensor_fifo_write)
+* [Developer - Calendar Schedule](#dev_calendar_schedule)
 * [Developer - Instrument Sensor Alerts on the Server](#dev_instrument_server)
 * [Developer - Instrument Sensor Alerts with Clients](#dev_instrument_client)
 
@@ -609,6 +610,14 @@ This tutorial describes how to create a basic script that is executed by the Ale
 This tutorial describes how to create a basic script that writes into a FIFO file provided by the AlertR Sensor FIFO Executer. With a FIFO file you can trigger an event in the AlertR system as soon as it occurs in contrast to the AlertR Sensor Client Executer which executes scripts in an interval.
 
 [Developer - AlertR Sensor Client FIFO Write](Tutorial-Developer-SensorClientFIFOWrite)
+
+
+## Developer - Calendar Schedule
+<a name="dev_calendar_schedule"/>
+
+This tutorial describes how you can use your calendar (for example your Google calendar) as schedule for actions that are then executed by your AlertR system. As example scenario it explains how to setup your Google calendar to use the reminders to switch on and off a light and to execute a script.
+
+[Developer - Calendar Schedule](Tutorial-Developer-CalendarSchedule)
 
 
 ## Developer - Instrument Sensor Alerts on the Server
