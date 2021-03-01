@@ -1,5 +1,7 @@
 # Tutorial - Developer - Calendar Schedule
 
+<meta property="og:image" content="pics/alertr_thumbnail.jpg" />
+
 This tutorial describes how you can built a schedule in a calendar and utilize the reminder notifications as Sensor Alerts in your AlertR system. These Sensor Alerts are then used to switch on, for example, a light, connected to a Raspberry Pi GPIO as well as executing a script. It is explained at a practical example that I used in my own network. For this to work, we assume you have set up the [AlertR Server](Tutorial-Server), the [AlertR Sensor Client iCalendar](Tutorial-SensorClientICalendar), the [AlertR Alert Client Raspberry Pi](Tutorial-AlertClientRaspberryPi-Siren), and the [AlertR Alert Client Executer](Tutorial-AlertClientExecuter). Tutorials to set them up are linked.
 
 The setting explained in this tutorial works only from version 0.700 upwards.
