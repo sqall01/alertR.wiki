@@ -122,7 +122,8 @@ Used to store the integer data of the corresponding sensor.
 
 table **sensorsDataInt**
 * sensorId (id to the entry in the _sensors_ table, primary key)
-* data
+* value
+* unit
 
 
 <a name="database_layout_server_sensors_data_float"/>
@@ -133,7 +134,8 @@ Used to store the floating point data of the corresponding sensor.
 
 table **sensorsDataFloat**
 * sensorId (id to the entry in the _sensors_ table, primary key)
-* data
+* value
+* unit
 
 
 <a name="database_layout_server_sensors_data_gps"/>
