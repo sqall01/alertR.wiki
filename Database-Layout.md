@@ -283,7 +283,8 @@ Used to store the integer data of the corresponding sensor.
 
 table **sensorsDataInt**
 * sensorId (id to the entry in the _sensors_ table, unique, primary key)
-* data
+* value
+* unit
 
 
 <a name="database_layout_db_manager_sensors_data_float"/>
@@ -294,7 +295,8 @@ Used to store the floating point data of the corresponding sensor.
 
 table **sensorsDataFloat**
 * sensorId (id to the entry in the _sensors_ table, unique, primary key)
-* data
+* value
+* unit
 
 
 <a name="database_layout_db_manager_sensors_data_gps"/>
@@ -347,7 +349,8 @@ Used to store the integer data of the corresponding sensor.
 
 table **sensorAlertsDataInt**
 * sensorAlertId (id to the entry in the _sensorAlerts_ table, unique, primary key)
-* data
+* value
+* unit
 
 
 <a name="database_layout_db_manager_sensor_alerts_data_float"/>
@@ -358,7 +361,8 @@ Used to store the floating point data of the corresponding sensor.
 
 table **sensorAlertsDataFloat**
 * sensorAlertId (id to the entry in the _sensorAlerts_ table, unique, primary key)
-* data
+* value
+* unit
 
 
 <a name="database_layout_db_manager_sensor_alerts_data_gps"/>
