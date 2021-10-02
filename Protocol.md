@@ -1,6 +1,6 @@
 # Protocol
 
-(For version 0.800-0)
+(For version 0.900)
 
 
 # Table of Contents
@@ -55,6 +55,11 @@
 [Protocol Schematics: AlertR Alert Client Push Notification](#protocol_schematics_alert_push)
 * [Push Notification](#protocol_schematics_alert_push_notification)
 
+[Protocol Schematics: Sensor Data](#protocol_schematics_sensor_data)
+* [None](#protocol_schematics_sensor_data_none)
+* [Int](#protocol_schematics_sensor_data_int)
+* [Float](#protocol_schematics_sensor_data_float)
+* [GPS](#protocol_schematics_sensor_data_gps)
 
 <a name="protocol_schematics_alertr"/>
 
@@ -273,11 +278,11 @@ c->s:
                 # 1 => triggered
                 "state": <int>,
 
-                # Gives the type of the carried data (0 = none, 1 = int, 2 = float).
+                # Gives the type of the carried data (0 = none, 1 = int, 2 = float, 3 = GPS).
                 "dataType": <int>,
 
-                # Only set if dataType is not 0.
-                "data": <None/int/float>,
+                # Layout described in section "Protocol Schematics: Sensor Data"
+                "data": <SensorData>,
             },
 
             {
@@ -293,11 +298,11 @@ c->s:
                 # 1 => triggered
                 "state": <int>,
 
-                # Gives the type of the carried data (0 = none, 1 = int, 2 = float).
+                # Gives the type of the carried data (0 = none, 1 = int, 2 = float, 3 = GPS).
                 "dataType": <int>,
 
-                # Only set if dataType is not 0.
-                "data": <None/int/float>,
+                # Layout described in section "Protocol Schematics: Sensor Data"
+                "data": <SensorData>,
             },
 
             # [...]
@@ -370,11 +375,11 @@ c->s:
                 # 1 => triggered
                 "state": <int>,
 
-                # Gives the type of the carried data (0 = none, 1 = int, 2 = float).
+                # Gives the type of the carried data (0 = none, 1 = int, 2 = float, 3 = GPS).
                 "dataType": <int>,
 
-                # Only set if dataType is not 0.
-                "data": <None/int/float>,
+                # Layout described in section "Protocol Schematics: Sensor Data"
+                "data": <SensorData>,
             },
 
             {
@@ -384,11 +389,11 @@ c->s:
                 # 1 => triggered
                 "state": <int>,
 
-                # Gives the type of the carried data (0 = none, 1 = int, 2 = float).
+                # Gives the type of the carried data (0 = none, 1 = int, 2 = float, 3 = GPS).
                 "dataType": <int>,
 
-                # Only set if dataType is not 0.
-                "data": <None/int/float>,
+                # Layout described in section "Protocol Schematics: Sensor Data"
+                "data": <SensorData>,
             },
 
             # [...]
@@ -464,11 +469,11 @@ c->s:
         # A dictionary that is only set if hasOptionalData is set.
         "optionalData": {...}
 
-        # Gives the type of the carried data (0 = none, 1 = int, 2 = float).
+        # Gives the type of the carried data (0 = none, 1 = int, 2 = float, 3 = GPS).
         "dataType": <int>,
 
-        # Only set if dataType is not 0.
-        "data": <None/int/float>,
+        # Layout described in section "Protocol Schematics: Sensor Data"
+        "data": <SensorData>,
 
         # Flag indicates if this sensor alert also holds
         # the data the sensor has. For example, the data send
@@ -1130,11 +1135,11 @@ c->s:
         # 1 => triggered
         "state": <int>,
 
-        # Gives the type of the carried data (0 = none, 1 = int, 2 = float).
+        # Gives the type of the carried data (0 = none, 1 = int, 2 = float, 3 = GPS).
         "dataType": <int>,
 
-        # Only set if dataType is not 0.
-        "data": <None/int/float>,
+        # Layout described in section "Protocol Schematics: Sensor Data"
+        "data": <SensorData>,
     }
 }
 
@@ -1355,11 +1360,11 @@ s->c:
                 # ID used by the client for this sensor.
                 "clientSensorId": <int>,
 
-                # Gives the type of the carried data (0 = none, 1 = int, 2 = float).
+                # Gives the type of the carried data (0 = none, 1 = int, 2 = float, 3 = GPS).
                 "dataType": <int>,
 
-                # Only set if dataType is not 0.
-                "data": <None/int/float>,
+                # Layout described in section "Protocol Schematics: Sensor Data"
+                "data": <SensorData>,
             },
 
             {
@@ -1382,11 +1387,11 @@ s->c:
                 # ID used by the client for this sensor.
                 "clientSensorId": <int>,
 
-                # Gives the type of the carried data (0 = none, 1 = int, 2 = float).
+                # Gives the type of the carried data (0 = none, 1 = int, 2 = float, 3 = GPS).
                 "dataType": <int>,
 
-                # Only set if dataType is not 0.
-                "data": <None/int/float>,
+                # Layout described in section "Protocol Schematics: Sensor Data"
+                "data": <SensorData>,
             },
 
             # [...]
@@ -1617,11 +1622,11 @@ s->c:
         # A dictionary that is only set if hasOptionalData is set.
         "optionalData": {...}
 
-        # Gives the type of the carried data (0 = none, 1 = int, 2 = float).
+        # Gives the type of the carried data (0 = none, 1 = int, 2 = float, 3 = GPS).
         "dataType": <int>,
 
-        # Only set if dataType is not 0.
-        "data": <None/int/float>,
+        # Layout described in section "Protocol Schematics: Sensor Data"
+        "data": <SensorData>,
 
         # Flag indicates if this sensor alert also holds
         # the data the sensor has. For example, the data send
@@ -1708,11 +1713,11 @@ s->c:
         # 1 => triggered
         "state": <int>,
 
-        # Gives the type of the carried data (0 = none, 1 = int, 2 = float).
+        # Gives the type of the carried data (0 = none, 1 = int, 2 = float, 3 = GPS).
         "dataType": <int>,
 
-        # Only set if dataType is not 0.
-        "data": <None/int/float>,
+        # Layout described in section "Protocol Schematics: Sensor Data"
+        "data": <SensorData>,
     }
 }
 
@@ -1864,11 +1869,11 @@ s->c:
         # A dictionary that is only set if hasOptionalData is set.
         "optionalData": {...}
 
-        # Gives the type of the carried data (0 = none, 1 = int, 2 = float).
+        # Gives the type of the carried data (0 = none, 1 = int, 2 = float, 3 = GPS).
         "dataType": <int>,
 
-        # Only set if dataType is not 0.
-        "data": <None/int/float>,
+        # Layout described in section "Protocol Schematics: Sensor Data"
+        "data": <SensorData>,
 
         # Flag indicates if this sensor alert also holds
         # the data the sensor has. For example, the data send
@@ -2033,11 +2038,11 @@ in JSON format. The following shows the layout of this argument:
     # 0 = normal, 1 = triggered
     "state": <int>,
 
-    # Gives the type of the carried data (0 = none, 1 = int, 2 = float).
+    # Gives the type of the carried data (0 = none, 1 = int, 2 = float, 3 = GPS).
     "dataType": <int>,
 
-    # Only set if dataType is not 0.
-    "data": <None/int/float>,
+    # Layout described in section "Protocol Schematics: Sensor Data"
+    "data": <SensorData>,
 }
 ```
 
@@ -2115,11 +2120,11 @@ __IMPORTANT:__ Note that some fields are immutable and cannot be changed by the 
     "state": <int>,
 
     # IMMUTABLE
-    # Gives the type of the carried data (0 = none, 1 = int, 2 = float).
+    # Gives the type of the carried data (0 = none, 1 = int, 2 = float, 3 = GPS).
     "dataType": <int>,
 
-    # Only set if dataType is not 0.
-    "data": <None/int/float>,
+    # Layout described in section "Protocol Schematics: Sensor Data"
+    "data": <SensorData>,
 }
 ```
 
@@ -2152,11 +2157,11 @@ A sensor alert is triggered either for the state "triggered" or "normal". Option
         # A dictionary that is only set if hasOptionalData is set.
         "optionalData": {...}
 
-        # Gives the type of the carried data (0 = none, 1 = int, 2 = float).
+        # Gives the type of the carried data (0 = none, 1 = int, 2 = float, 3 = GPS).
         "dataType": <int>,
 
-        # Only set if dataType is not 0.
-        "data": <None/int/float>,
+        # Layout described in section "Protocol Schematics: Sensor Data"
+        "data": <SensorData>,
 
         # Flag indicates if this sensor alert also holds
         # the data the sensor has. For example, the data send
@@ -2185,7 +2190,7 @@ Example on a bash shell (triggers a sensor alert with the state "triggered" that
 
 ```bash
 
-sqall@pc:~/alertR/sensorClientFIFO$ echo '{"message": "sensoralert", "payload": {"state": 1, "hasOptionalData": true, "optionalData": {"message": "test sensor alert"}, "dataType": 0, "hasLatestData": false, "changeState": true}}' > sensor0fifo
+sqall@pc:~/alertR/sensorClientFIFO$ echo '{"message": "sensoralert", "payload": {"state": 1, "hasOptionalData": true, "optionalData": {"message": "test sensor alert"}, "dataType": 0, data: {}, "hasLatestData": false, "changeState": true}}' > sensor0fifo
 
 ```
 
@@ -2204,11 +2209,11 @@ The state of the sensor is set to either "triggered" or "normal". The sensor can
         # 0 = normal, 1 = triggered
         "state": <int>,
 
-        # Gives the type of the carried data (0 = none, 1 = int, 2 = float).
+        # Gives the type of the carried data (0 = none, 1 = int, 2 = float, 3 = GPS).
         "dataType": <int>,
 
-        # Only set if dataType is not 0.
-        "data": <None/int/float>,
+        # Layout described in section "Protocol Schematics: Sensor Data"
+        "data": <SensorData>,
     }
 }
 ```
@@ -2217,7 +2222,7 @@ Example on a bash shell (sets state of the sensor to "triggered" and also update
 
 ```bash
 
-sqall@pc:~/alertR/sensorClientFIFO$ echo '{"message": "statechange", "payload": {"state": 1, "dataType": 1, "data": 42}}' > sensor0fifo
+sqall@pc:~/alertR/sensorClientFIFO$ echo '{"message": "statechange", "payload": {"state": 1, "dataType": 1, "data": {"value:" 42, "unit": "$"}}' > sensor0fifo
 
 ```
 
@@ -2249,11 +2254,11 @@ A sensor alert is triggered either for the state "triggered" or "normal". Option
         # A dictionary that is only set if hasOptionalData is set.
         "optionalData": {...}
 
-        # Gives the type of the carried data (0 = none, 1 = int, 2 = float).
+        # Gives the type of the carried data (0 = none, 1 = int, 2 = float, 3 = GPS).
         "dataType": <int>,
 
-        # Only set if dataType is not 0.
-        "data": <None/int/float>,
+        # Layout described in section "Protocol Schematics: Sensor Data"
+        "data": <SensorData>,
 
         # Flag indicates if this sensor alert also holds
         # the data the sensor has. For example, the data send
@@ -2281,7 +2286,7 @@ A sensor alert is triggered either for the state "triggered" or "normal". Option
 Example output of an executed command (triggers a sensor alert with the state "triggered" that does not hold sensor data but has a message as optional data):
 
 ```bash
-{"message": "sensoralert", "payload": {"state": 1, "hasOptionalData": true, "optionalData": {"message": "test sensor alert"}, "dataType": 0, "hasLatestData": false, "changeState": true}}
+{"message": "sensoralert", "payload": {"state": 1, "hasOptionalData": true, "optionalData": {"message": "test sensor alert"}, "dataType": 0, "data": {}, "hasLatestData": false, "changeState": true}}
 
 ```
 
@@ -2300,11 +2305,11 @@ The state of the sensor is set to either "triggered" or "normal". The sensor can
         # 0 = normal, 1 = triggered
         "state": <int>,
 
-        # Gives the type of the carried data (0 = none, 1 = int, 2 = float).
+        # Gives the type of the carried data (0 = none, 1 = int, 2 = float, 3 = GPS).
         "dataType": <int>,
 
-        # Only set if dataType is not 0.
-        "data": <None/int/float>,
+        # Layout described in section "Protocol Schematics: Sensor Data"
+        "data": <SensorData>,
     }
 }
 ```
@@ -2313,7 +2318,7 @@ Example output of an executed command (sets state of the sensor to "triggered" a
 
 ```bash
 
-{"message": "statechange", "payload": {"state": 1, "dataType": 1, "data": 42}}
+{"message": "statechange", "payload": {"state": 1, "dataType": 1, "data": {"value": 42, "unit": "$"}}
 
 ```
 
@@ -2432,4 +2437,77 @@ base64(
         }
     )
 )
+```
+
+
+<a name="protocol_schematics_sensor_data"/>
+
+# Protocol Schematics: Sensor Data
+
+The following describes the layout of the Sensor Data (noted as `<SensorData>` in the protocol descriptions) inside the protocol messages (e.g., in the [Sensor Alert Triggered Message](#protocol_schematics_sensor_sensoralert)).
+
+
+<a name="protocol_schematics_sensor_data_none"/>
+
+### None
+
+If no data is hold by the message, the following format is expected:
+
+```python
+{
+}
+```
+
+
+<a name="protocol_schematics_sensor_data_int"/>
+
+### Int
+
+If an integer is hold by the message, the following format is expected:
+
+```python
+{
+    # The value of the data.
+    "value": <int>,
+
+    # The unit of the data (e.g., "°C" or "$"")
+    "unit": <str>,
+}
+```
+
+
+<a name="protocol_schematics_sensor_data_float"/>
+
+### Float
+
+If a floating point number is hold by the message, the following format is expected:
+
+```python
+{
+    # The value of the data.
+    "value": <float>,
+
+    # The unit of the data (e.g., "°C" or "$"")
+    "unit": <str>,
+}
+```
+
+
+<a name="protocol_schematics_sensor_data_gps"/>
+
+### GPS
+
+If a GPS position is hold by the message, the following format is expected:
+
+```python
+{
+    # Latitude
+    "lat": <float>,
+
+    # Longitude
+    "lon": <float>,
+
+    # UTC timestamp
+    "utctime": <int>,
+}
 ```
