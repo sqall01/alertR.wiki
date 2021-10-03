@@ -98,7 +98,7 @@ To see if everything works correctly, we can manually execute the command with t
 
 sqall@towel:~/sensorClientExecuter/scripts_example/lm-sensors$ python3 lm-sensors.py -d coretemp-isa-0000 -s "Physical id 0" -k temp1_input
 
-{"message": "statechange", "payload": {"dataType": 2, "state": 0, "data": 48.0}}
+{"message": "statechange", "payload": {"dataType": 2, "state": 0, "data": {"value": 48.0, "unit": "°C"}}}
 
 ```
 
