@@ -88,7 +88,7 @@ def create_sensor_alert(value, msg, state):
     payload["hasOptionalData"] = True
     payload["optionalData"] = optionalData
     payload["dataType"] = 1
-    payload["data"] = value
+    payload["data"] = {"value": value, "unit": ""}
     payload["hasLatestData"] = True
     payload["changeState"] = True
 
@@ -105,7 +105,7 @@ def create_state_change(value, state):
     payload = dict()
     payload["state"] = state
     payload["dataType"] = 1
-    payload["data"] = value
+    payload["data"] = {"value": value, "unit": ""}
 
     result["payload"] = payload
     return result

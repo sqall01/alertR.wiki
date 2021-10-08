@@ -122,13 +122,13 @@ The setup of a Raspberry Pi with the AlertR sensor client is explained in detail
 The last part missing is our instrumentation script. However, before we can write it we should take a look how the Sensor Alert argument looks like that is passed by the server. It looks like the following json string for a _triggered_ Sensor Alert (window opened):
 
 ```
-{"description": "Window: Bedroom", "hasLatestData": false, "changeState": true, "optionalData": null, "triggeredAlertLevels": [1], "dataType": 0, "timeReceived": 1604342185, "alertLevels": [1], "alertDelay": 0, "state": 1, "sensorId": 48, "nodeId": 21, "data": null, "hasOptionalData": false}
+{"description": "Window: Bedroom", "hasLatestData": false, "changeState": true, "optionalData": null, "triggeredAlertLevels": [1], "dataType": 0, "timeReceived": 1604342185, "alertLevels": [1], "alertDelay": 0, "state": 1, "sensorId": 48, "nodeId": 21, "data": {}, "hasOptionalData": false}
 ```
 
 And it looks like the following for a _normal_ Sensor Alert (window closed):
 
 ```
-{"description": "Window: Bedroom", "hasLatestData": false, "changeState": true, "optionalData": null, "triggeredAlertLevels": [1], "dataType": 0, "timeReceived": 1604342185, "alertLevels": [1], "alertDelay": 0, "state": 0, "sensorId": 48, "nodeId": 21, "data": null, "hasOptionalData": false}
+{"description": "Window: Bedroom", "hasLatestData": false, "changeState": true, "optionalData": null, "triggeredAlertLevels": [1], "dataType": 0, "timeReceived": 1604342185, "alertLevels": [1], "alertDelay": 0, "state": 0, "sensorId": 48, "nodeId": 21, "data": {}, "hasOptionalData": false}
 ```
 
 The difference between both is the _state_ signaled. The _triggered_ has the state 1 and the _normal_ the state 0. A detailed explanation about each field in the message is given in the [protocol documentation](Protocol#protocol_schematics_server_alert_level_instrumentation).
