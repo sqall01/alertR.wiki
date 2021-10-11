@@ -118,7 +118,53 @@ alertr@towel:~$ ./alertRinstaller.py -i sensorClientGPS -t ./sensorClientGPS/
 ## Setup
 <a name="tutorial_setup"/>
 
-TODO
+This tutorial monitors a GPS device and uses geofencing to create an alarm if the device is outside its allowed areas. The [end-to-end encrypted GPS tracking system ChasR](https://alertr.de/chasr/) is used as GPS provider. In order to use it, you have to register an account at [alertr.de](https://alertr.de/register). Without the account, you cannot use this service or have to host it yourself. The ChasR tracking application is available for [Android devices](https://play.google.com/store/apps/details?id=de.alertr.chasr) as well as [daemon for Linux systems](https://github.com/sqall01/chasr-linux-logger).
+
+The scenario in this tutorial is that we monitor the position of our car. An article on how to use an old mobile phone for tracking your car is [here](https://h4des.org/blog/index.php?/archives/362-Dude,-where-is-my-car-Android-Edition-Part-2.html) available. Please note that the settings in this tutorial are just fictional and can be adapted to any other scenario.
+
+We create two geofences for this tutorial:
+
+1. An area that shows if the car is parked at our home.
+
+2. An area that covers the places our car usually resides.
+
+The first geofence can be used for automation (e.g., change the temperature on your thermostats as soon as you come home) and the second geofence can be used as a car alarm system.
+
+A great website to build your geofence and export the GPS coordinates can be found [here](https://umap.openstreetmap.fr/en/map/new).
+
+The first geofence to monitor if our car is parked at home has the following coordinates:
+
+```
+52.52017719408913, 13.384780883789064
+52.520500343932724, 13.385542631149294
+52.51964513411749, 13.388434052467348
+52.51943296116605, 13.384974002838137
+```
+
+And looks visually like this (this is a screenshot from the website mentioned above):
+
+![Geofence 01](pics/gps_geofence_01.png)
+
+The second geofence that we use as a car alarm system consists of two areas:
+
+```
+Area1
+52.49657756892365, 13.26805114746094
+52.535855381130304, 13.279724121093752
+52.55694226242951, 13.42357635498047
+52.507027222951635, 13.488464355468752
+52.48633449800855, 13.385810852050783
+
+Area2:
+52.507027222951635, 13.488464355468752
+52.48633449800855, 13.385810852050783
+52.4101684069425, 13.387527465820314
+52.43612988923729, 13.51524353027344
+```
+
+In this scenario, we usually drive our car inside Berlin but sometimes we are driving it to the south, hence the two areas. Visually it looks like the following:
+
+![Geofence 02](pics/gps_geofence_02.png)
 
 
 ## Configuration
