@@ -126,7 +126,7 @@ We create two geofences for this tutorial:
 
 1. An area that shows if the car is parked at our home.
 
-2. An area that covers the places our car usually resides.
+2. An area that covers the places our car usually resides in.
 
 The first geofence can be used for automation (e.g., change the temperature on your thermostats as soon as you come home) and the second geofence can be used as a car alarm system.
 
@@ -141,7 +141,7 @@ The first geofence to monitor if our car is parked at home has the following coo
 52.51943296116605, 13.384974002838137
 ```
 
-And looks visually like this (this is a screenshot from the website mentioned above):
+This area looks visually like this (this is a screenshot from the website mentioned above):
 
 ![Geofence 01](pics/gps_geofence_01.png)
 
@@ -351,8 +351,17 @@ The _sensors_ section configures the sensors of this client. In our tutorial con
 
                 <polygon>
                     <position
-                       lat="TODO"
-                       lon="TODO" />
+                        lat="52.52017719408913"
+                        lon="13.384780883789064" />
+                    <position
+                        lat="52.520500343932724"
+                        lon="13.385542631149294" />
+                    <position
+                        lat="52.51964513411749"
+                        lon="13.388434052467348" />
+                    <position
+                        lat="52.51943296116605"
+                        lon="13.384974002838137" />
                 </polygon>
 
             </gps>
@@ -379,10 +388,39 @@ The _sensors_ section configures the sensors of this client. In our tutorial con
                 password="my_account_password"
                 secret="my_encryption_secret">
 
+                <!-- Area 1 -->
                 <polygon>
                     <position
-                       lat="TODO"
-                       lon="TODO" />
+                        lat="52.49657756892365"
+                        lon="13.26805114746094" />
+                    <position
+                        lat="52.535855381130304"
+                        lon="13.279724121093752" />
+                    <position
+                        lat="52.55694226242951"
+                        lon="13.42357635498047" />
+                    <position
+                        lat="52.507027222951635"
+                        lon="13.488464355468752" />
+                    <position
+                        lat="52.48633449800855"
+                        lon="13.385810852050783" />
+                </polygon>
+
+                <!-- Area 2 -->
+                <polygon>
+                    <position
+                        lat="52.507027222951635"
+                        lon="13.488464355468752" />
+                    <position
+                        lat="52.48633449800855"
+                        lon="13.385810852050783" />
+                    <position
+                        lat="52.4101684069425"
+                        lon="13.387527465820314" />
+                    <position
+                        lat="52.43612988923729"
+                        lon="13.51524353027344" />
                 </polygon>
 
             </gps>
@@ -399,7 +437,7 @@ Section _general_ is used to configure the basic sensor settings. The _id_ attri
 
 The _alertLevel_ sections set the Alert Level the sensor triggers. In our tutorial, one sensors triggers Alert Level 0 and one Alert Level 1. But it is not limited to only one Alert Level. If another Alert Level should be triggered, an additional _alertLevel_ section is added with the corresponding Alert Level.
 
-Section _gps_ configures the GPS sensor settings. The _interval_ attribute sets the interval in settings in which new GPS data is fetched from the used provider. In our tutorial, both sensors should fetch new GPS data for processing every 30 seconds. The _triggerWithin_ attribute sets if a Sensor Alert should be triggered if the GPS device is inside the given geofence or outside of it. In this case, both sensors trigger if the GPS device we are monitoring leaves the geofence. The _provider_ attribute configures the used GPS provider. In our case, the  [end-to-end encrypted GPS tracking system ChasR](https://alertr.de/chasr/) is used. The _device_ attribute sets the name of the GPS device we want to monitor. Both our sensors should monitor the same device named `my_car`. The _username_ and _password_ attributes configure the credentials of your ChasR account. The _secret_ attribute sets the secret used to encrypt the devices GPS data. It is needed to decrypt the GPS data fetched from the ChasR server to process it. The _polygon_ attribute sets one polygon which represents a geofence for the GPS device you want to monitor. A polygon consists of at least three positions and multiple polygons can be configured sensor. A position needs to have the settings _lat_ (latitude) and _lon_ (longitude) configured. In our example, one sensor is used to monitor if the car is parked at home and the other monitors if the car resides inside its normal area (for example, the city in which you live).
+Section _gps_ configures the GPS sensor settings. The _interval_ attribute sets the interval in seconds in which new GPS data is fetched from the used provider. In our tutorial, both sensors should fetch new GPS data for processing every 30 seconds. The _triggerWithin_ attribute sets if a Sensor Alert should be triggered if the GPS device is inside the given geofence or outside of it. In this case, both sensors trigger if the GPS device we are monitoring leaves the geofence. The _provider_ attribute configures the used GPS provider. In our case, the [end-to-end encrypted GPS tracking system ChasR](https://alertr.de/chasr/) is used. The _device_ attribute sets the name of the GPS device we want to monitor. Both our sensors should monitor the same device named `my_car`. The _username_ and _password_ attributes configure the credentials of your ChasR account. The _secret_ attribute sets the secret used to encrypt the devices GPS data. It is needed to decrypt the GPS data fetched from the ChasR server in order to process it. The _polygon_ attribute sets one polygon which represents a geofence for the GPS device you want to monitor. A polygon consists of at least three positions and multiple polygons can be configured for a sensor. A position needs to have the settings _lat_ (latitude) and _lon_ (longitude) configured. As described in the [Setup](#tutorial_setup) section, in our example the first sensor is used to monitor if the car is parked at home and the second sensor monitors if the car resides inside its usual area (in our example scenario inside Berlin). The second sensor also configures not one, but two polygons in which the car can drive without triggering a Sensor Alert. 
 
 
 ### Autostart
