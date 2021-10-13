@@ -1,6 +1,6 @@
 # Infrastructure
 
-In this document a simple overview is given of the AlertR infrastructure for version 0.800.
+In this document a simple overview is given of the AlertR infrastructure for version 0.900.
 
 
 # Table of Contents

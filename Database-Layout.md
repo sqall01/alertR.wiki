@@ -1,6 +1,6 @@
 # Database Layout
 
-(For version 0.800-0)
+(For version 0.900-0)
 
 
 # Table of Contents
@@ -13,6 +13,7 @@
 * [SensorsAlertLevels](#database_layout_server_sensors_alert_levels)
 * [SensorsDataInt](#database_layout_server_sensors_data_int)
 * [SensorsDataFloat](#database_layout_server_sensors_data_float)
+* [SensorsDataGPS](#database_layout_server_sensors_data_gps)
 * [Alerts](#database_layout_server_alerts) 
 * [AlertsAlertLevels](#database_layout_server_alerts_alert_levels) 
 * [Managers](#database_layout_server_managers)
@@ -26,10 +27,12 @@
 * [SensorsAlertLevels](#database_layout_db_manager_sensors_alert_levels)
 * [SensorsDataInt](#database_layout_db_manager_sensors_data_int)
 * [SensorsDataFloat](#database_layout_db_manager_sensors_data_float)
+* [SensorsDataGPS](#database_layout_db_manager_sensors_data_gps)
 * [SensorAlerts](#database_layout_db_manager_sensor_alerts)
 * [SensorAlertsAlertLevels](#database_layout_db_manager_sensor_alerts_alert_levels)
 * [SensorAlertsDataInt](#database_layout_db_manager_sensor_alerts_data_int)
 * [SensorAlertsDataFloat](#database_layout_db_manager_sensor_alerts_data_float)
+* [SensorAlertsDataGPS](#database_layout_db_manager_sensor_alerts_data_gps)
 * [Alerts](#database_layout_db_manager_alerts)
 * [AlertsAlertLevels](#database_layout_db_manager_alerts_alert_levels)
 * [Managers](#database_layout_db_manager_managers)
@@ -119,7 +122,8 @@ Used to store the integer data of the corresponding sensor.
 
 table **sensorsDataInt**
 * sensorId (id to the entry in the _sensors_ table, primary key)
-* data
+* value
+* unit
 
 
 <a name="database_layout_server_sensors_data_float"/>
@@ -130,7 +134,21 @@ Used to store the floating point data of the corresponding sensor.
 
 table **sensorsDataFloat**
 * sensorId (id to the entry in the _sensors_ table, primary key)
-* data
+* value
+* unit
+
+
+<a name="database_layout_server_sensors_data_gps"/>
+
+## SensorsDataGPS
+
+Used to store the GPS data of the corresponding sensor.
+
+table **sensorsDataGPS**
+* sensorId (id to the entry in the _sensors_ table, primary key)
+* lat
+* lon
+* utctime
 
 
 <a name="database_layout_server_alerts"/>
@@ -267,7 +285,8 @@ Used to store the integer data of the corresponding sensor.
 
 table **sensorsDataInt**
 * sensorId (id to the entry in the _sensors_ table, unique, primary key)
-* data
+* value
+* unit
 
 
 <a name="database_layout_db_manager_sensors_data_float"/>
@@ -278,7 +297,21 @@ Used to store the floating point data of the corresponding sensor.
 
 table **sensorsDataFloat**
 * sensorId (id to the entry in the _sensors_ table, unique, primary key)
-* data
+* value
+* unit
+
+
+<a name="database_layout_db_manager_sensors_data_gps"/>
+
+## SensorsDataGPS
+
+Used to store the GPS data of the corresponding sensor.
+
+table **sensorsDataGPS**
+* sensorId (id to the entry in the _sensors_ table, unique, primary key)
+* lat
+* lon
+* utctime
 
 
 <a name="database_layout_db_manager_sensor_alerts"/>
@@ -318,7 +351,8 @@ Used to store the integer data of the corresponding sensor.
 
 table **sensorAlertsDataInt**
 * sensorAlertId (id to the entry in the _sensorAlerts_ table, unique, primary key)
-* data
+* value
+* unit
 
 
 <a name="database_layout_db_manager_sensor_alerts_data_float"/>
@@ -329,7 +363,21 @@ Used to store the floating point data of the corresponding sensor.
 
 table **sensorAlertsDataFloat**
 * sensorAlertId (id to the entry in the _sensorAlerts_ table, unique, primary key)
-* data
+* value
+* unit
+
+
+<a name="database_layout_db_manager_sensor_alerts_data_gps"/>
+
+## SensorAlertsDataGPS
+
+Used to store the GPS data of the corresponding sensor.
+
+table **sensorAlertsDataGPS**
+* sensorAlertId (id to the entry in the _sensorAlerts_ table, unique, primary key)
+* lat
+* lon
+* lat
 
 
 <a name="database_layout_db_manager_alerts"/>

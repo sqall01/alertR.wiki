@@ -1,6 +1,6 @@
 # Tutorial - AlertR Alert Client Raspberry Pi - Siren
 
-(For version 0.800)
+(For version 0.900)
 
 This tutorial describes the basic configuration of the AlertR Alert Client Raspberry Pi with a connected siren. It can be used as foundation to develop an own AlertR system setup. This tutorial assumes you have set up the AlertR Server according to the provided [Server Tutorial](Tutorial-Server).
 

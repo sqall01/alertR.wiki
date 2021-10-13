@@ -27,6 +27,7 @@ Please make sure you read the [Installation](Installation) documentation to unde
 * [AlertR Sensor Client Executer](#sensor_client_executer)
 * [AlertR Sensor Client Executer- lm-sensors](#sensor_client_executer_lm_sensors)
 * [AlertR Sensor Client FIFO](#sensor_client_fifo)
+* [AlertR Sensor Client GPS](#sensor_client_gps)
 * [AlertR Sensor Client iCalendar](#sensor_client_icalendar)
 * [AlertR Sensor Client Ping](#sensor_client_ping)
 * [AlertR Sensor Client Raspberry Pi - Switch (Polling)](#sensor_client_raspberry_switch_polling)
@@ -66,7 +67,7 @@ Type:
 alert
 
 Version:
-0.800-0
+0.900-0
 
 Dependencies:
 1: requests (pip packet: requests) (lowest version: 2.20.0)
@@ -100,7 +101,7 @@ Type:
 alert
 
 Version:
-0.800-0
+0.900-0
 
 Dependencies:
 1: requests (pip packet: requests) (lowest version: 2.20.0)
@@ -133,7 +134,7 @@ Type:
 alert
 
 Version:
-0.800-0
+0.900-0
 
 Dependencies:
 1: requests (pip packet: requests) (lowest version: 2.20.0)
@@ -167,7 +168,7 @@ Type:
 alert
 
 Version:
-0.800-0
+0.900-0
 
 Dependencies:
 1: requests (pip packet: requests) (lowest version: 2.20.0)
@@ -201,7 +202,7 @@ Type:
 manager
 
 Version:
-0.800-0
+0.900-0
 
 Dependencies:
 1: requests (pip packet: requests) (lowest version: 2.20.0)
@@ -235,7 +236,7 @@ Type:
 manager
 
 Version:
-0.800-0
+0.900-0
 
 Dependencies:
 1: requests (pip packet: requests) (lowest version: 2.20.0)
@@ -269,7 +270,7 @@ Type:
 manager
 
 Version:
-0.800-0
+0.900-0
 
 Dependencies:
 1: requests (pip packet: requests) (lowest version: 2.20.0)
@@ -303,7 +304,7 @@ Type:
 sensor
 
 Version:
-0.800-0
+0.900-0
 
 Dependencies:
 1: requests (pip packet: requests) (lowest version: 2.20.0)
@@ -336,7 +337,7 @@ Type:
 sensor
 
 Version:
-0.800-0
+0.900-0
 
 Dependencies:
 1: requests (pip packet: requests) (lowest version: 2.20.0)
@@ -369,7 +370,7 @@ Type:
 sensor
 
 Version:
-0.800-0
+0.900-0
 
 Dependencies:
 1: requests (pip packet: requests) (lowest version: 2.20.0)
@@ -381,6 +382,41 @@ This client is build for the integration of already developed scripts or other s
 ```
 
 [AlertR Sensor Client FIFO Tutorial](Tutorial-SensorClientFIFO)
+
+
+## AlertR Sensor Client GPS
+<a name="sensor_client_gps"/>
+
+This tutorial describes the basic installation and configuration of the AlertR Sensor Client GPS. The client is described as the following by the installation script:
+
+```bash
+
+sqall@towel:~$ ./alertRinstaller.py -l
+
+[...]
+AlertR Sensor Client GPS
+------------------------
+Instance:
+sensorClientGPS
+
+Type:
+sensor
+
+Version:
+0.900-0
+
+Dependencies:
+1: requests (pip packet: requests) (lowest version: 2.20.0)
+2: Crypto (pip packet: pycryptodome) (lowest version: 3.10.1)
+3: shapely (pip packet: Shapely) (lowest version: 1.7.1)
+
+Description:
+This client handles the GPS position of a device as a sensor. It allows you to build a geofence which triggers an alarm as soon as the device leaves it (or enters it). With this you can build home automation (e.g., turn on the thermostats as soon as I am coming home) as well as alarm systems for movable objects (e.g., car leaves the "home zone" in which it normally drives). Currently, only ChasR is supported as GPS provider (https://alertr.de/chasr).
+[...]
+
+```
+
+[AlertR Sensor Client GPS Tutorial](Tutorial-SensorClientGPS)
 
 
 ## AlertR Sensor Client iCalendar
@@ -402,7 +438,7 @@ Type:
 sensor
 
 Version:
-0.800-0
+0.900-0
 
 Dependencies:
 1: requests (pip packet: requests) (lowest version: 2.20.0)
@@ -438,7 +474,7 @@ Type:
 sensor
 
 Version:
-0.800-0
+0.900-0
 
 Dependencies:
 1: requests (pip packet: requests) (lowest version: 2.20.0)
@@ -471,7 +507,7 @@ Type:
 sensor
 
 Version:
-0.800-0
+0.900-0
 
 Dependencies:
 1: requests (pip packet: requests) (lowest version: 2.20.0)
@@ -505,7 +541,7 @@ Type:
 sensor
 
 Version:
-0.800-0
+0.900-0
 
 Dependencies:
 1: requests (pip packet: requests) (lowest version: 2.20.0)
@@ -539,7 +575,7 @@ Type:
 sensor
 
 Version:
-0.800-0
+0.900-0
 
 Dependencies:
 1: requests (pip packet: requests) (lowest version: 2.20.0)
@@ -573,7 +609,7 @@ Type:
 server
 
 Version:
-0.800-0
+0.900-0
 
 Dependencies:
 1: bcrypt (pip packet: bcrypt) (lowest version: 3.1.4)

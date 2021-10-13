@@ -244,7 +244,7 @@ Everything used here is explained in detail in the [AlertR Alert Client Executer
 The last part missing on the AlertR side is our instrumentation script. However, before we can write it we should take a look how the argument for the instrumentation script looks like. It looks like the following json string for a Sensor Alert for a calendar reminder:
 
 ```
-{"nodeId": 3, "sensorId": 6, "description": "test alertr schedule", "timeReceived": 1613647505, "alertDelay": 0, "state": 1, "hasOptionalData": true, "optionalData": {"message": "Reminder for event 'Test Alert' at 02/18/21 12:25:00", "calendar": "alertr_schedule", "type": "reminder", "title": "Test Alert", "description": "I am a description", "location": "I am a Location", "trigger": 1613647500, "start": 1613647500}, "changeState": false, "alertLevels": [3, 4], "hasLatestData": false, "dataType": 0, "data": null, "instrumentationAlertLevel": 4}
+{"nodeId": 3, "sensorId": 6, "description": "test alertr schedule", "timeReceived": 1613647505, "alertDelay": 0, "state": 1, "hasOptionalData": true, "optionalData": {"message": "Reminder for event 'Test Alert' at 02/18/21 12:25:00", "calendar": "alertr_schedule", "type": "reminder", "title": "Test Alert", "description": "I am a description", "location": "I am a Location", "trigger": 1613647500, "start": 1613647500}, "changeState": false, "alertLevels": [3, 4], "hasLatestData": false, "dataType": 0, "data": {}, "instrumentationAlertLevel": 4}
 ```
 
 The expected output of the instrumentation script has the same structure.

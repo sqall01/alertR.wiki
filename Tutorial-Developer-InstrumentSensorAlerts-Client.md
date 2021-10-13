@@ -228,13 +228,13 @@ The sensor triggers a Sensor Alert event for the Alert Level 2 and places the FI
 The last part missing is our instrumentation script. However, before we can write it we should take a look how the Sensor Alert argument looks like that is passed by the keyword `$SENSORALERT$` in the _AlertR Alert Client Executer_. It looks like the following json string for a _triggered_ Sensor Alert (window opened):
 
 ```
-{"description": "Window Bedroom", "dataType": 0, "hasLatestData": false, "instrumentation_active": false, "instrumentation_cmd": null, "instrumentation_timeout": null, "sensorId": 48, "hasOptionalData": false, "data": null, "optionalData": null, "alertLevels": [1], "state": 1, "changeState": true}
+{"description": "Window Bedroom", "dataType": 0, "hasLatestData": false, "instrumentation_active": false, "instrumentation_cmd": null, "instrumentation_timeout": null, "sensorId": 48, "hasOptionalData": false, "data": {}, "optionalData": null, "alertLevels": [1], "state": 1, "changeState": true}
 ```
 
 And it looks like the following for a _normal_ Sensor Alert (window closed):
 
 ```
-{"description": "Window Bedroom", "dataType": 0, "hasLatestData": false, "instrumentation_active": false, "instrumentation_cmd": null, "instrumentation_timeout": null, "sensorId": 48, "hasOptionalData": false, "data": null, "optionalData": null, "alertLevels": [1], "state": 0, "changeState": true}
+{"description": "Window Bedroom", "dataType": 0, "hasLatestData": false, "instrumentation_active": false, "instrumentation_cmd": null, "instrumentation_timeout": null, "sensorId": 48, "hasOptionalData": false, "data": {}, "optionalData": null, "alertLevels": [1], "state": 0, "changeState": true}
 ```
 
 The difference between both is the _state_ signaled. The _triggered_ has the state 1 and the _normal_ the state 0. A detailed explanation about each field in the message is given in the [protocol documentation](Protocol#protocol_schematics_sensor_sensoralert).
@@ -289,8 +289,9 @@ def wait_and_trigger():
     payload = dict()
     payload["state"] = 1
     payload["hasOptionalData"] = False
-    payload["optionalData"] = dict()
+    payload["optionalData"] = {}
     payload["dataType"] = 0
+    payload["data"] = {}
     payload["hasLatestData"] = False
     payload["changeState"] = False
     result["payload"] = payload
