@@ -1,6 +1,6 @@
 # Tutorial - AlertR Server
 
-(For version 0.900-0)
+(For version 0.901-0)
 
 This tutorial describes the basic configuration of the AlertR server. It can be used as foundation to develop your own AlertR system setup. If you are not familiar yet with the basic AlertR terminology and how the infrastructure looks like, please read the article [Infrastructure](Infrastructure) first.
 
@@ -127,7 +127,9 @@ The following describes the configuration of the AlertR server. It shows a basic
 ### Certificate
 <a name="tutorial_configuration_cert"/>
 
-For security reasons, the AlertR system enforces a TLS connection. This means that you have to create your own certificate before you can start the server. With the following commands, you can create a self-signed certificate that can be used by the AlertR server:
+For security reasons, it is strongly recommended to use a TLS connection for your AlertR system. Hence, all tutorials will use TLS. However, for testing purposes AlertR gives you the option to disable TLS. If you do so, you have to disable it for the complete AlertR system.
+
+To use TLS you have to create your own certificate before you can start the server. With the following commands, you can create a self-signed certificate that can be used by the AlertR server:
 
 ```bash
 
@@ -259,20 +261,25 @@ The _general_ section is used for options such as certificate file locations. In
             level="INFO" />
 
         <server
-            certFile="./config/alertr_server.crt"
-            keyFile="./config/alertr_server.key"
             port="44556" />
 
-        <client
-            useClientCertificates="False"
-            clientCAFile="/path/to/some_CA.pem" />
-
         <ssl
+            enabled="True"
             noSSLv2="True"
             noSSLv3="True"
             noTLSv1_0="True"
             noTLSv1_1="True"
-            noTLSv1_2="False" />
+            noTLSv1_2="False">
+
+            <server
+                certFile="./config/alertr_server.crt"
+                keyFile="./config/alertr_server.key" />
+
+            <client
+                useClientCertificates="False"
+                clientCAFile="/path/to/some_CA.pem" />
+
+        </ssl>
 
         <survey
             participate="True" />
@@ -283,11 +290,9 @@ The _general_ section is used for options such as certificate file locations. In
 
 Section _log_ is used to configure the log file setup. The _dir_ attribute sets the directory in which the log files are written to. Make sure it exists and is writable by the user that starts the AlertR server. Otherwise the server will not start. For example, the directory /var/log is usually only writable by the "root" user and users of the group "syslog". If you want the server log files in this directory, please create a sub-directory for the AlertR server log files and set the correct permissions on it. The _level_ attribute sets the log level. Possible values are DEBUG, INFO, WARNING, ERROR, CRITICAL.
 
-Section _server_ is used to configure the server connection setup. The _certFile_ attribute sets the location of the certificate file and the _keyFile_ attribute the location of the corresponding key file. Both files were created during the tutorial (see [Certificate](#tutorial_configuration_cert)). The _port_ attribute sets the port that is used for the server. In this tutorial, we use the port 44556.
+Section _server_ is used to configure the server connection setup. The _port_ attribute sets the port that is used for the server. In this tutorial, we use the port 44556.
 
-Section _client_ is used to configure the client connection setup. The _useClientCertificates_ attribute determines if the client needs a certificate to connect to the server or not. The _clientCAFile_ attribute sets the location of the client certificate that is used to verify the client connection. Since this tutorial is not using client certificates, we do not have to set a sane value here.
-
-Section _ssl_ is used to configure the TLS/SSL version for the connection. Each switch in this configuration disallows the given version. In order to be as secure as possible, we only allow the highest version that is supported by all our hosts. However, since TLSv1.3 is not widely adopted yet (OpenSSL version 1.1.1), we also allow TLSv1.2. Therefore, we set the attributes _noSSLv2_, _noSSLv3_, _noTLSv1_0_, and _noTLSv1_1_ to "True". To allow TLSv1.2 we set _noTLSv1_2_ to "False".
+Section _ssl_ is used to configure the TLS/SSL setup. The _enabled_ attributes gives you the option to disable or enable it. This setting has to be the same for your complete AlertR setup. It is strongly recommended to enable TLS/SSL and only disable it in a testing environment. In this tutorial, we enable TLS/SSL. The remaining switches in the _ssl_ section configure the TLS/SSL version used for the connection. Each one disallows the given version. In order to be as secure as possible, we only allow the highest version that is supported by all our hosts. However, since TLSv1.3 is not widely adopted yet (OpenSSL version 1.1.1), we also allow TLSv1.2. Therefore, we set the attributes _noSSLv2_, _noSSLv3_, _noTLSv1_0_, and _noTLSv1_1_ to "True". To allow TLSv1.2 we set _noTLSv1_2_ to "False". The _certFile_ attribute in the _server_ section sets the location of the certificate file and the _keyFile_ attribute the location of the corresponding key file. Both files were created during the tutorial (see [Certificate](#tutorial_configuration_cert)). Section _client_ is used to configure the client connection setup. The _useClientCertificates_ attribute determines if the client needs a certificate to connect to the server or not. The _clientCAFile_ attribute sets the location of the client certificate that is used to verify the client connection. Since this tutorial is not using client certificates, we do not have to set a sane value here.
 
 Section _survey_ is used to configure if you are participating in the AlertR survey or not. The data that is transfered are the AlertR instances that your setup uses, the version and revision of each instance, and what repository you are using for updates. This is sent once a week to a central server and used to get a better notion of what of AlertR is actually used. The participation to this survey is completely voluntarily, but it would help to get a better understanding on the usage of AlertR (or if it is used after all).
 
