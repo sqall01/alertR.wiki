@@ -9,6 +9,7 @@ This tutorial describes how you can monitor your Linux system for suspicious beh
 * [Configuration](#configuration)
   * [AlertR Sensor Client FIFO](#configuration_fifo)
   * [Linux Security and Monitoring Scripts](#configuration_lsms)
+* [Troubleshooting](#troubleshooting)
 
 
 ## Description
@@ -16,7 +17,11 @@ This tutorial describes how you can monitor your Linux system for suspicious beh
 
 The following gives you a short example on how to configure the AlertR Sensor Client FIFO with a collection of [Linux Security and Monitoring Scripts](https://github.com/sqall01/LSMS). The configuration for the security and monitoring scripts has to be individually fine-tuned for your Linux environment and hence are not handled in detail in this tutorial.
 
-TODO graphic representation or better description how LSMS connects to AlertR
+On a high-level, the setup looks like the following:
+
+![LSMS](pics/lsms.jpg)
+
+The Linux Security and Monitoring Scripts will notify the AlertR Sensor Client FIFO of a suspicious event by writing into the FIFO file. The AlertR client will then send a corresponding event to the AlertR server which then processes it accordingly.
 
 
 ## Alert Levels
@@ -78,4 +83,67 @@ This configuration sets up a FIFO file called `security_event.fifo` in the direc
 ### Linux Security and Monitoring Scripts
 <a name="configuration_lsms"/>
 
-TODO
+In this example, we install the collection of [Linux Security and Monitoring Scripts](https://github.com/sqall01/LSMS) under `/opt`. To install them there, we have to execute the following command as root:
+
+```
+root@towelie:/opt# git clone git@github.com:sqall01/LSMS.git
+```
+
+Afterwards, we configure the scripts to use AlertR as notification channel by editing the file `/opt/LSMS/scripts/config/config.py`. The edited file looks like the following:
+
+```
+from typing import Optional
+
+# NOTE: If no "AlertR alert settings" and "Mail alert settings" are set to
+# None, each script will fall back to print its output.
+
+# AlertR alert settings.
+ALERTR_FIFO = "/home/alertr/sensorClientFIFO/security_event.fifo"  # type: Optional[str]
+
+# Mail alert settings.
+FROM_ADDR = None  # type: Optional[str]
+TO_ADDR = None  # type: Optional[str]
+
+# Directory to hold states in. Defaults to "/tmp" if not set.
+STATE_DIR = "state"
+
+# If "start_search.py" is used to execute all scripts, this setting configures
+# the time in seconds before a script times out.
+START_PROCESS_TIMEOUT = 60
+```
+
+We leave the rest of the configuration files their default setting. Since every Linux environment is different, you have to fine-tune the scripts yourself to your environment.
+
+Finally, we setup cron to run these scripts every hour by executing `/opt/LSMS/start_search.py`. For this, we add the following lines to `/etc/crontab`:
+
+```
+0 *    * * *   root    /opt/LSMS/start_search.py
+#
+```
+
+Afterwards, we restart cron by executing:
+
+```
+root@towelie:/opt# systemctl restart cron
+```
+
+From now on, cron will execute the Linux Security and Monitoring Scripts every hour and changes/suspicious activity will be sent to AlertR.
+
+
+## Troubleshooting
+<a name="troubleshooting"/>
+
+To check your setup is actually working, you can activate the alert test script of the Linux Security and Monitoring Scripts by editing its configuration file located at `/opt/LSMS/scripts/config/test_alert.py`:
+
+```
+# Is the script allowed to run or not?
+ACTIVATED = True
+```
+
+Next, you have to execute the scripts as `root`:
+
+```
+root@towelie:/opt# /opt/LSMS/start_search.py
+```
+
+If everything is set up correctly, the execution should run without errors and terminate after a while. The alert test script should have sent a Sensor Alert to AlertR via the configured FIFO file. If the Sensor Alert was received by AlertR, you can deactivate the alert test in the configuration file again. Otherwise, check the log file of the AlertR Sensor Client FIFO (located at `/home/alertr/sensorClientFIFO/logfile.log`) and fix any problems that occurred.
