@@ -39,7 +39,7 @@ Alert Level 3 is used for sensors that trigger a Sensor Alert that needs direct 
 ## Configuration
 <a name="configuration"/>
 
-The following describes the configuration of the AlertR Sensor Client FIFO as well as a set up of a collection of [Linux Security and Monitoring Scripts](https://github.com/sqall01/LSMS). It shows a basic configuration that can be used as a template for own installations.
+The following describes the configuration of the AlertR Sensor Client FIFO as well as a setup of a collection of [Linux Security and Monitoring Scripts](https://github.com/sqall01/LSMS). It shows a basic configuration that can be used as a template for own installations.
 
 
 ### AlertR Sensor Client FIFO
@@ -112,11 +112,12 @@ STATE_DIR = "state"
 START_PROCESS_TIMEOUT = 60
 ```
 
-We leave the rest of the configuration files their default setting. Since every Linux environment is different, you have to fine-tune the scripts yourself to your environment.
+We leave the rest of the configuration files in their default setting. Since every Linux environment is different, you have to fine-tune the scripts yourself to fit your environment.
 
-Finally, we setup cron to run these scripts every hour by executing `/opt/LSMS/start_search.py`. For this, we add the following lines to `/etc/crontab`:
+Finally, we set up cron to run these scripts every hour by executing `/opt/LSMS/start_search.py`. For this, we add the following lines to `/etc/crontab`:
 
 ```
+# Security monitoring
 0 *    * * *   root    /opt/LSMS/start_search.py
 #
 ```
@@ -146,4 +147,4 @@ Next, you have to execute the scripts as `root`:
 root@towelie:/opt# /opt/LSMS/start_search.py
 ```
 
-If everything is set up correctly, the execution should run without errors and terminate after a while. The alert test script should have sent a Sensor Alert to AlertR via the configured FIFO file. If the Sensor Alert was received by AlertR, you can deactivate the alert test in the configuration file again. Otherwise, check the log file of the AlertR Sensor Client FIFO (located at `/home/alertr/sensorClientFIFO/logfile.log`) and fix any problems that occurred.
+If everything is set up correctly, the execution should run without errors and terminate after a while. The alert test script should have sent a Sensor Alert to AlertR via the configured FIFO file. If the Sensor Alert was received by AlertR, you can deactivate the alert test script in the configuration file again. Otherwise, check the log file of the AlertR Sensor Client FIFO (located at `/home/alertr/sensorClientFIFO/logfile.log`) and fix any problems that occurred.
