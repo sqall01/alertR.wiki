@@ -28,6 +28,7 @@
 * [Executer](https://github.com/sqall01/alertR/wiki/Tutorial-SensorClientExecuter)<br>
 * [Executer lm sensors](https://github.com/sqall01/alertR/wiki/Tutorial-SensorClientExecuter-lm-sensors)<br>
 * [FIFO](https://github.com/sqall01/alertR/wiki/Tutorial-SensorClientFIFO)<br>
+* [FIFO (Linux Security Monitoring)](https://github.com/sqall01/alertR/wiki/Tutorial-SensorClientFIFO-LinuxSecurityMonitoring)<br>
 * [GPS](https://github.com/sqall01/alertR/wiki/Tutorial-SensorClientGPS)<br>
 * [iCalendar](https://github.com/sqall01/alertR/wiki/Tutorial-SensorClientICalendar)<br>
 * [Ping](https://github.com/sqall01/alertR/wiki/Tutorial-SensorClientPing)<br>

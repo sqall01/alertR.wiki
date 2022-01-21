@@ -27,6 +27,7 @@ Please make sure you read the [Installation](Installation) documentation to unde
 * [AlertR Sensor Client Executer](#sensor_client_executer)
 * [AlertR Sensor Client Executer- lm-sensors](#sensor_client_executer_lm_sensors)
 * [AlertR Sensor Client FIFO](#sensor_client_fifo)
+* [AlertR Sensor Client FIFO - Linux Security Monitoring](#sensor_client_fifo_linux_monitoring)
 * [AlertR Sensor Client GPS](#sensor_client_gps)
 * [AlertR Sensor Client iCalendar](#sensor_client_icalendar)
 * [AlertR Sensor Client Ping](#sensor_client_ping)
@@ -382,6 +383,14 @@ This client is build for the integration of already developed scripts or other s
 ```
 
 [AlertR Sensor Client FIFO Tutorial](Tutorial-SensorClientFIFO)
+
+
+## AlertR Sensor Client FIFO - Linux Security Monitoring
+<a name="sensor_client_fifo_linux_monitoring"/>
+
+This tutorial describes how to use AlertR as a notification channel for a collection of [Linux Security and Monitoring Scripts](https://github.com/sqall01/LSMS) to monitor your Linux system for suspicious and malicious behavior.
+
+[AlertR Sensor Client FIFO - Linux Security Monitoring Tutorial](Tutorial-SensorClientFIFO-LinuxSecurityMonitoring)
 
 
 ## AlertR Sensor Client GPS
