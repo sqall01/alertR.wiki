@@ -31,7 +31,7 @@ This tutorial assumes the Alert Levels configured in the [AlertR Server tutorial
 
 | Alert Level  | Name                | Profiles               | Functionality                         |
 |:------------:|:-------------------:|:----------------------:|:-------------------------------------:|
-| 3            | Urgent Notification | Activated, Deactivated | Used to directly notify the user regardless of the used System Profile.     |
+| 3            | Security Event       | Activated, Deactivated | Used to directly notify the user regardless of the used System Profile.     |
 
 Alert Level 3 is used for sensors that trigger a Sensor Alert that needs direct attention by the user. These sensors should notify the user immediately. This Alert Level is member of every System Profile and thus triggers always.
 
