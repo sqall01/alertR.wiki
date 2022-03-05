@@ -44,10 +44,12 @@
 [Protocol Schematics: AlertR Sensor Client FIFO](#protocol_schematics_fifo_sensor)
 * [Sensor Alert Triggered](#protocol_schematics_fifo_sensor_sensoralert)
 * [State Change Of Sensor](#protocol_schematics_fifo_sensor_statechange)
+* [Error State Change Of Sensor](#protocol_schematics_fifo_sensor_errorstatechange)
 
 [Protocol Schematics: AlertR Sensor Client Executer](#protocol_schematics_executer_sensor)
 * [Sensor Alert Triggered](#protocol_schematics_executer_sensor_sensoralert)
 * [State Change Of Sensor](#protocol_schematics_executer_sensor_statechange)
+* [Error State Change Of Sensor](#protocol_schematics_executer_sensor_errorstatechange)
 
 [Protocol Schematics: AlertR Manager Client Database](#protocol_schematics_manager_database)
 * [Option Change](#protocol_schematics_manager_database_option)
@@ -2227,6 +2229,45 @@ sqall@pc:~/alertR/sensorClientFIFO$ echo '{"message": "statechange", "payload": 
 ```
 
 
+<a name="protocol_schematics_fifo_sensor_errorstatechange"/>
+
+### Error State Change Of Sensor
+
+The error state of the sensor can hold different states. Additionally, the error state contains a message for each non-OK state. This message only changes the error state of the sensor but does not affect any other data of the sensor (such as state or data).
+
+```python
+{
+    "message": "errorstatechange",
+
+    "payload": {
+
+        "error_state": {
+            # 0 = OK
+            # 1 = GenericError
+            # 2 = ProcessingError
+            # 3 = TimeoutError
+            # 4 = ConnectionError
+            # 5 = ExecutionError
+            "state": <int>,
+
+            # A message to give additional information to the given error state.
+            # Is not allowed to be empty if error state is non-OK.
+            # Has to be set to "" if error state is OK.
+            "msg": <str>,
+        }
+    }
+}
+```
+
+Example on a bash shell (sets error state to  "GenericError" and sets the message to "Some description message"):
+
+```bash
+
+sqall@pc:~/alertR/sensorClientFIFO$ echo '{"message": "errorstatechange", "payload": {"error_state": {"state": 1, "msg": "Some description message"}}}' > sensor0fifo
+
+```
+
+
 <a name="protocol_schematics_executer_sensor"/>
 
 # Protocol Schematics: AlertR Sensor Client Executer
@@ -2318,7 +2359,46 @@ Example output of an executed command (sets state of the sensor to "triggered" a
 
 ```bash
 
-{"message": "statechange", "payload": {"state": 1, "dataType": 1, "data": {"value": 42, "unit": "$"}}
+{"message": "statechange", "payload": {"state": 1, "dataType": 1, "data": {"value": 42, "unit": "$"}}}
+
+```
+
+
+<a name="protocol_schematics_executer_sensor_errorstatechange"/>
+
+### Error State Change Of Sensor
+
+The error state of the sensor can hold different states. Additionally, the error state contains a message for each non-OK state. This message only changes the error state of the sensor but does not affect any other data of the sensor (such as state or data).
+
+```python
+{
+    "message": "errorstatechange",
+
+    "payload": {
+
+        "error_state": {
+            # 0 = OK
+            # 1 = GenericError
+            # 2 = ProcessingError
+            # 3 = TimeoutError
+            # 4 = ConnectionError
+            # 5 = ExecutionError
+            "state": <int>,
+
+            # A message to give additional information to the given error state.
+            # Is not allowed to be empty if error state is non-OK.
+            # Has to be set to "" if error state is OK.
+            "msg": <str>,
+        }
+    }
+}
+```
+
+Example output of an executed command (sets error state to  "GenericError" and sets the message to "Some description message"):
+
+```bash
+
+{"message": "errorstatechange", "payload": {"error_state": {"state": 1, "msg": "Some description message"}}}
 
 ```
 
