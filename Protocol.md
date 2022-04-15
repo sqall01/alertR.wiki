@@ -269,7 +269,24 @@ c->s:
 
         "sensors": [
             {
-                "clientSensorId": <string>,
+                "clientSensorId": <int>,
+
+                "error_state": {
+                    # 0 = OK
+                    # 1 = GenericError
+                    # 2 = ProcessingError
+                    # 3 = TimeoutError
+                    # 4 = ConnectionError
+                    # 5 = ExecutionError
+                    # 6 = ValueError
+                    "state": <int>,
+
+                    # A message to give additional information to the given error state.
+                    # Is not allowed to be empty if error state is non-OK.
+                    # Has to be set to "" if error state is OK.
+                    "msg": <str>,
+                }
+
                 "alertDelay": <int>,
 
                 # List of Alert Levels the Sensor belongs to.
@@ -289,7 +306,24 @@ c->s:
             },
 
             {
-                "clientSensorId": <string>,
+                "clientSensorId": <int>,
+
+                "error_state": {
+                    # 0 = OK
+                    # 1 = GenericError
+                    # 2 = ProcessingError
+                    # 3 = TimeoutError
+                    # 4 = ConnectionError
+                    # 5 = ExecutionError
+                    # 6 = ValueError
+                    "state": <int>,
+
+                    # A message to give additional information to the given error state.
+                    # Is not allowed to be empty if error state is non-OK.
+                    # Has to be set to "" if error state is OK.
+                    "msg": <str>,
+                }
+
                 "alertDelay": <int>,
 
                 # List of Alert Levels the Sensor belongs to.
@@ -372,7 +406,23 @@ c->s:
 
         "sensors": [
             {
-                "clientSensorId": <string>,
+                "clientSensorId": <int>,
+
+                "error_state": {
+                    # 0 = OK
+                    # 1 = GenericError
+                    # 2 = ProcessingError
+                    # 3 = TimeoutError
+                    # 4 = ConnectionError
+                    # 5 = ExecutionError
+                    # 6 = ValueError
+                    "state": <int>,
+
+                    # A message to give additional information to the given error state.
+                    # Is not allowed to be empty if error state is non-OK.
+                    # Has to be set to "" if error state is OK.
+                    "msg": <str>,
+                }
 
                 # 0 => normal
                 # 1 => triggered
@@ -386,7 +436,23 @@ c->s:
             },
 
             {
-                "clientSensorId": <string>,
+                "clientSensorId": <int>,
+
+                "error_state": {
+                    # 0 = OK
+                    # 1 = GenericError
+                    # 2 = ProcessingError
+                    # 3 = TimeoutError
+                    # 4 = ConnectionError
+                    # 5 = ExecutionError
+                    # 6 = ValueError
+                    "state": <int>,
+
+                    # A message to give additional information to the given error state.
+                    # Is not allowed to be empty if error state is non-OK.
+                    # Has to be set to "" if error state is OK.
+                    "msg": <str>,
+                }
 
                 # 0 => normal
                 # 1 => triggered
@@ -1132,7 +1198,7 @@ c->s:
     "payload": {
         "type": "request",
 
-        "clientSensorId": <string>,
+        "clientSensorId": <int>,
 
         # 0 => normal
         # 1 => triggered
@@ -1203,7 +1269,7 @@ c->s:
     "payload": {
         "type": "request",
 
-        "clientSensorId": <string>,
+        "clientSensorId": <int>,
 
         "error_state": {
             # 0 = OK
