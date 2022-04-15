@@ -26,6 +26,7 @@
       * [Server Internal Sensor "Sensor Timeout"](#protocol_schematics_sensor_sensoralert_optionaldata_serversensortimeout)
       * [Server Internal Sensor "Version Informer"](#protocol_schematics_sensor_sensoralert_optionaldata_serverversion)
   * [State Change Of Sensor](#protocol_schematics_sensor_statechange)
+  * [Error State Change Of Sensor](#protocol_schematics_sensor_errorstatechange)
 * [Client: Manager](#protocol_schematics_manager)
   * [Communication Initialization (Second Part)](#protocol_schematics_manager_init)
   * [System State Update](#protocol_schematics_manager_update)
@@ -1157,6 +1158,83 @@ s->c:
 ```
 
 
+<a name="protocol_schematics_sensor_errorstatechange"/>
+
+### Error State Change Of Sensor
+
+The client sends the notification to the server that the error state of a sensor has changed.
+
+```python
+c->s:
+{
+    # Size refers to the next message send by the initator
+    # to the receiver (in this case the next "c->s" message).
+    "size": <int>,
+
+    "message": "errorstatechange",
+
+    "payload": {
+        "type": "rts"
+
+        # Unique ID
+        "id": <int>
+    }
+}
+
+s->c:
+{
+    "message": "errorstatechange",
+
+    "payload": {
+        "type": "cts"
+
+        # Unique ID from the rts message.
+        "id": <int>
+    }
+}
+
+c->s:
+{
+    # unix utc timestamp when message was created on host
+    "msgTime": <int>,
+
+    "message": "errorstatechange",
+
+    "payload": {
+        "type": "request",
+
+        "clientSensorId": <string>,
+
+        "error_state": {
+            # 0 = OK
+            # 1 = GenericError
+            # 2 = ProcessingError
+            # 3 = TimeoutError
+            # 4 = ConnectionError
+            # 5 = ExecutionError
+            # 6 = ValueError
+            "state": <int>,
+
+            # A message to give additional information to the given error state.
+            # Is not allowed to be empty if error state is non-OK.
+            # Has to be set to "" if error state is OK.
+            "msg": <str>,
+        }
+    }
+}
+
+s->c:
+{
+    "message": "errorstatechange",
+
+    "payload": {
+        "type": "response"
+        "result": "ok"
+    }
+}
+```
+
+
 <a name="protocol_schematics_manager"/>
 
 ## Client: Manager
@@ -2248,6 +2326,7 @@ The error state of the sensor can hold different states. Additionally, the error
             # 3 = TimeoutError
             # 4 = ConnectionError
             # 5 = ExecutionError
+            # 6 = ValueError
             "state": <int>,
 
             # A message to give additional information to the given error state.
@@ -2383,6 +2462,7 @@ The error state of the sensor can hold different states. Additionally, the error
             # 3 = TimeoutError
             # 4 = ConnectionError
             # 5 = ExecutionError
+            # 6 = ValueError
             "state": <int>,
 
             # A message to give additional information to the given error state.
