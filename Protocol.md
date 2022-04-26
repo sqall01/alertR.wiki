@@ -26,7 +26,7 @@
       * [Server Internal Sensor "Sensor Timeout"](#protocol_schematics_sensor_sensoralert_optionaldata_serversensortimeout)
       * [Server Internal Sensor "Version Informer"](#protocol_schematics_sensor_sensoralert_optionaldata_serverversion)
   * [State Change Of Sensor](#protocol_schematics_sensor_statechange)
-  * [Error State Change Of Sensor](#protocol_schematics_sensor_errorstatechange)
+  * [Error State Change Of Sensor](#protocol_schematics_sensor_sensorerrorstatechange)
 * [Client: Manager](#protocol_schematics_manager)
   * [Communication Initialization (Second Part)](#protocol_schematics_manager_init)
   * [System State Update](#protocol_schematics_manager_update)
@@ -45,12 +45,12 @@
 [Protocol Schematics: AlertR Sensor Client FIFO](#protocol_schematics_fifo_sensor)
 * [Sensor Alert Triggered](#protocol_schematics_fifo_sensor_sensoralert)
 * [State Change Of Sensor](#protocol_schematics_fifo_sensor_statechange)
-* [Error State Change Of Sensor](#protocol_schematics_fifo_sensor_errorstatechange)
+* [Error State Change Of Sensor](#protocol_schematics_fifo_sensor_sensorerrorstatechange)
 
 [Protocol Schematics: AlertR Sensor Client Executer](#protocol_schematics_executer_sensor)
 * [Sensor Alert Triggered](#protocol_schematics_executer_sensor_sensoralert)
 * [State Change Of Sensor](#protocol_schematics_executer_sensor_statechange)
-* [Error State Change Of Sensor](#protocol_schematics_executer_sensor_errorstatechange)
+* [Error State Change Of Sensor](#protocol_schematics_executer_sensor_sensorerrorstatechange)
 
 [Protocol Schematics: AlertR Manager Client Database](#protocol_schematics_manager_database)
 * [Option Change](#protocol_schematics_manager_database_option)
@@ -1224,7 +1224,7 @@ s->c:
 ```
 
 
-<a name="protocol_schematics_sensor_errorstatechange"/>
+<a name="protocol_schematics_sensor_sensorerrorstatechange"/>
 
 ### Error State Change Of Sensor
 
@@ -1237,7 +1237,7 @@ c->s:
     # to the receiver (in this case the next "c->s" message).
     "size": <int>,
 
-    "message": "errorstatechange",
+    "message": "sensorerrorstatechange",
 
     "payload": {
         "type": "rts"
@@ -1249,7 +1249,7 @@ c->s:
 
 s->c:
 {
-    "message": "errorstatechange",
+    "message": "sensorerrorstatechange",
 
     "payload": {
         "type": "cts"
@@ -1264,7 +1264,7 @@ c->s:
     # unix utc timestamp when message was created on host
     "msgTime": <int>,
 
-    "message": "errorstatechange",
+    "message": "sensorerrorstatechange",
 
     "payload": {
         "type": "request",
@@ -1291,7 +1291,7 @@ c->s:
 
 s->c:
 {
-    "message": "errorstatechange",
+    "message": "sensorerrorstatechange",
 
     "payload": {
         "type": "response"
@@ -2373,7 +2373,7 @@ sqall@pc:~/alertR/sensorClientFIFO$ echo '{"message": "statechange", "payload": 
 ```
 
 
-<a name="protocol_schematics_fifo_sensor_errorstatechange"/>
+<a name="protocol_schematics_fifo_sensor_sensorerrorstatechange"/>
 
 ### Error State Change Of Sensor
 
@@ -2381,7 +2381,7 @@ The error state of the sensor can hold different states. Additionally, the error
 
 ```python
 {
-    "message": "errorstatechange",
+    "message": "sensorerrorstatechange",
 
     "payload": {
 
@@ -2408,7 +2408,7 @@ Example on a bash shell (sets error state to  "GenericError" and sets the messag
 
 ```bash
 
-sqall@pc:~/alertR/sensorClientFIFO$ echo '{"message": "errorstatechange", "payload": {"error_state": {"state": 1, "msg": "Some description message"}}}' > sensor0fifo
+sqall@pc:~/alertR/sensorClientFIFO$ echo '{"message": "sensorerrorstatechange", "payload": {"error_state": {"state": 1, "msg": "Some description message"}}}' > sensor0fifo
 
 ```
 
@@ -2509,7 +2509,7 @@ Example output of an executed command (sets state of the sensor to "triggered" a
 ```
 
 
-<a name="protocol_schematics_executer_sensor_errorstatechange"/>
+<a name="protocol_schematics_executer_sensor_sensorerrorstatechange"/>
 
 ### Error State Change Of Sensor
 
@@ -2517,7 +2517,7 @@ The error state of the sensor can hold different states. Additionally, the error
 
 ```python
 {
-    "message": "errorstatechange",
+    "message": "sensorerrorstatechange",
 
     "payload": {
 
@@ -2544,7 +2544,7 @@ Example output of an executed command (sets error state to  "GenericError" and s
 
 ```bash
 
-{"message": "errorstatechange", "payload": {"error_state": {"state": 1, "msg": "Some description message"}}}
+{"message": "sensorerrorstatechange", "payload": {"error_state": {"state": 1, "msg": "Some description message"}}}
 
 ```
 
