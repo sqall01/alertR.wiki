@@ -13,6 +13,7 @@
   * [Ping Request](#protocol_schematics_ping)
 * [Client: Sensor](#protocol_schematics_sensor)
   * [Communication Initialization (Second Part)](#protocol_schematics_sensor_init)
+  * [Error State Change Of Sensor](#protocol_schematics_sensor_sensorerrorstatechange)
   * [Sensor Status Update](#protocol_schematics_sensor_update)
   * [Sensor Alert Triggered](#protocol_schematics_sensor_sensoralert)
     * [Optional Data](#protocol_schematics_sensor_sensoralert_optionaldata)
@@ -25,14 +26,14 @@
       * [Server Internal Sensor "Node Timeout"](#protocol_schematics_sensor_sensoralert_optionaldata_servernodetimeout)
       * [Server Internal Sensor "Sensor Timeout"](#protocol_schematics_sensor_sensoralert_optionaldata_serversensortimeout)
       * [Server Internal Sensor "Version Informer"](#protocol_schematics_sensor_sensoralert_optionaldata_serverversion)
-  * [State Change Of Sensor](#protocol_schematics_sensor_statechange)
-  * [Error State Change Of Sensor](#protocol_schematics_sensor_sensorerrorstatechange)
+  * [State Change Of Sensor](#protocol_schematics_sensor_statechange)  
 * [Client: Manager](#protocol_schematics_manager)
   * [Communication Initialization (Second Part)](#protocol_schematics_manager_init)
   * [System State Update](#protocol_schematics_manager_update)
   * [Option Change](#protocol_schematics_manager_option)
   * [Sensor Alert Triggered](#protocol_schematics_manager_sensoralert)
   * [State Change Of Sensor](#protocol_schematics_manager_statechange)
+  * [Error State Change Of Sensor](#protocol_schematics_manager_sensorerrorstatechange)
 * [Client: Alert](#protocol_schematics_alert)
   * [Communication Initialization (Second Part)](#protocol_schematics_alert_init)
   * [Sensor Alert Triggered](#protocol_schematics_alert_sensoralert)
@@ -63,6 +64,9 @@
 * [Int](#protocol_schematics_sensor_data_int)
 * [Float](#protocol_schematics_sensor_data_float)
 * [GPS](#protocol_schematics_sensor_data_gps)
+
+[Protocol Schematics: Sensor Error State](#protocol_schematics_sensor_error_state)
+
 
 <a name="protocol_schematics_alertr"/>
 
@@ -271,21 +275,8 @@ c->s:
             {
                 "clientSensorId": <int>,
 
-                "error_state": {
-                    # 0 = OK
-                    # 1 = GenericError
-                    # 2 = ProcessingError
-                    # 3 = TimeoutError
-                    # 4 = ConnectionError
-                    # 5 = ExecutionError
-                    # 6 = ValueError
-                    "state": <int>,
-
-                    # A message to give additional information to the given error state.
-                    # Is not allowed to be empty if error state is non-OK.
-                    # Has to be set to "" if error state is OK.
-                    "msg": <str>,
-                }
+                # Layout described in section "Protocol Schematics: Sensor Error State"
+                "error_state": <SensorErrorState>,
 
                 "alertDelay": <int>,
 
@@ -308,21 +299,8 @@ c->s:
             {
                 "clientSensorId": <int>,
 
-                "error_state": {
-                    # 0 = OK
-                    # 1 = GenericError
-                    # 2 = ProcessingError
-                    # 3 = TimeoutError
-                    # 4 = ConnectionError
-                    # 5 = ExecutionError
-                    # 6 = ValueError
-                    "state": <int>,
-
-                    # A message to give additional information to the given error state.
-                    # Is not allowed to be empty if error state is non-OK.
-                    # Has to be set to "" if error state is OK.
-                    "msg": <str>,
-                }
+                # Layout described in section "Protocol Schematics: Sensor Error State"
+                "error_state": <SensorErrorState>,
 
                 "alertDelay": <int>,
 
@@ -408,21 +386,8 @@ c->s:
             {
                 "clientSensorId": <int>,
 
-                "error_state": {
-                    # 0 = OK
-                    # 1 = GenericError
-                    # 2 = ProcessingError
-                    # 3 = TimeoutError
-                    # 4 = ConnectionError
-                    # 5 = ExecutionError
-                    # 6 = ValueError
-                    "state": <int>,
-
-                    # A message to give additional information to the given error state.
-                    # Is not allowed to be empty if error state is non-OK.
-                    # Has to be set to "" if error state is OK.
-                    "msg": <str>,
-                }
+                # Layout described in section "Protocol Schematics: Sensor Error State"
+                "error_state": <SensorErrorState>,
 
                 # 0 => normal
                 # 1 => triggered
@@ -438,21 +403,8 @@ c->s:
             {
                 "clientSensorId": <int>,
 
-                "error_state": {
-                    # 0 = OK
-                    # 1 = GenericError
-                    # 2 = ProcessingError
-                    # 3 = TimeoutError
-                    # 4 = ConnectionError
-                    # 5 = ExecutionError
-                    # 6 = ValueError
-                    "state": <int>,
-
-                    # A message to give additional information to the given error state.
-                    # Is not allowed to be empty if error state is non-OK.
-                    # Has to be set to "" if error state is OK.
-                    "msg": <str>,
-                }
+                # Layout described in section "Protocol Schematics: Sensor Error State"
+                "error_state": <SensorErrorState>,
 
                 # 0 => normal
                 # 1 => triggered
@@ -1271,21 +1223,8 @@ c->s:
 
         "clientSensorId": <int>,
 
-        "error_state": {
-            # 0 = OK
-            # 1 = GenericError
-            # 2 = ProcessingError
-            # 3 = TimeoutError
-            # 4 = ConnectionError
-            # 5 = ExecutionError
-            # 6 = ValueError
-            "state": <int>,
-
-            # A message to give additional information to the given error state.
-            # Is not allowed to be empty if error state is non-OK.
-            # Has to be set to "" if error state is OK.
-            "msg": <str>,
-        }
+        # Layout described in section "Protocol Schematics: Sensor Error State"
+        "error_state": <SensorErrorState>,
     }
 }
 
@@ -1853,7 +1792,7 @@ s->c:
     "payload": {
         "type": "request",
 
-        "sensorId": <string>,
+        "sensorId": <int>,
 
         # 0 => normal
         # 1 => triggered
@@ -1870,6 +1809,70 @@ s->c:
 c->s:
 {
     "message": "statechange",
+
+    "payload": {
+        "type": "response"
+        "result": "ok"
+    }
+}
+```
+
+
+<a name="protocol_schematics_manager_sensorerrorstatechange"/>
+
+### Error State Change Of Sensor
+
+The server sends the notification to the client that the error state of a sensor has changed.
+
+```python
+s->c:
+{
+    # Size refers to the next message send by the initator
+    # to the receiver (in this case the next "c->s" message).
+    "size": <int>,
+
+    "message": "sensorerrorstatechange",
+
+    "payload": {
+        "type": "rts"
+
+        # Unique ID
+        "id": <int>
+    }
+}
+
+c->s:
+{
+    "message": "sensorerrorstatechange",
+
+    "payload": {
+        "type": "cts"
+
+        # Unique ID from the rts message.
+        "id": <int>
+    }
+}
+
+s->c:
+{
+    # unix utc timestamp when message was created on host
+    "msgTime": <int>,
+
+    "message": "sensorerrorstatechange",
+
+    "payload": {
+        "type": "request",
+
+        "sensorId": <int>,
+
+        # Layout described in section "Protocol Schematics: Sensor Error State"
+        "error_state": <SensorErrorState>,
+    }
+}
+
+c->s:
+{
+    "message": "sensorerrorstatechange",
 
     "payload": {
         "type": "response"
@@ -2385,21 +2388,8 @@ The error state of the sensor can hold different states. Additionally, the error
 
     "payload": {
 
-        "error_state": {
-            # 0 = OK
-            # 1 = GenericError
-            # 2 = ProcessingError
-            # 3 = TimeoutError
-            # 4 = ConnectionError
-            # 5 = ExecutionError
-            # 6 = ValueError
-            "state": <int>,
-
-            # A message to give additional information to the given error state.
-            # Is not allowed to be empty if error state is non-OK.
-            # Has to be set to "" if error state is OK.
-            "msg": <str>,
-        }
+        # Layout described in section "Protocol Schematics: Sensor Error State"
+        "error_state": <SensorErrorState>
     }
 }
 ```
@@ -2521,21 +2511,8 @@ The error state of the sensor can hold different states. Additionally, the error
 
     "payload": {
 
-        "error_state": {
-            # 0 = OK
-            # 1 = GenericError
-            # 2 = ProcessingError
-            # 3 = TimeoutError
-            # 4 = ConnectionError
-            # 5 = ExecutionError
-            # 6 = ValueError
-            "state": <int>,
-
-            # A message to give additional information to the given error state.
-            # Is not allowed to be empty if error state is non-OK.
-            # Has to be set to "" if error state is OK.
-            "msg": <str>,
-        }
+        # Layout described in section "Protocol Schematics: Sensor Error State"
+        "error_state": <SensorErrorState>
     }
 }
 ```
@@ -2735,5 +2712,30 @@ If a GPS position is hold by the message, the following format is expected:
 
     # UTC timestamp
     "utctime": <int>,
+}
+```
+
+
+<a name="protocol_schematics_sensor_error_state"/>
+
+# Protocol Schematics: Sensor Error State
+
+The following describes the layout of the Sensor Error State (noted as `<SensorErrorState>` in the protocol descriptions) inside the protocol messages (e.g., in the [Error State Change Of Sensor Message](#protocol_schematics_sensor_sensorerrorstatechange)).
+
+```python
+{
+    # 0 = OK
+    # 1 = GenericError
+    # 2 = ProcessingError
+    # 3 = TimeoutError
+    # 4 = ConnectionError
+    # 5 = ExecutionError
+    # 6 = ValueError
+    "state": <int>,
+
+    # A message to give additional information to the given error state.
+    # Is not allowed to be empty if error state is non-OK.
+    # Has to be set to "" if error state is OK.
+    "msg": <str>,
 }
 ```
