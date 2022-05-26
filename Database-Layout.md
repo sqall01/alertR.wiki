@@ -101,6 +101,8 @@ table **sensors**
 * lastStateUpdated (unix timestamp)
 * alertDelay
 * dataType (gives the type of data the sensor holds and consequentially where to find it: 0 = none, 1 = int, 2 = float)
+* error_state
+* error_msg
 
 
 <a name="database_layout_server_sensors_alert_levels"/>
@@ -264,6 +266,8 @@ table **sensors**
 * lastStateUpdated (unix timestamp)
 * alertDelay
 * dataType (gives the type of data the sensor holds and consequentially where to find it: 0 = none, 1 = int, 2 = float)
+* error_state
+* error_msg
 
 
 <a name="database_layout_db_manager_sensors_alert_levels"/>
