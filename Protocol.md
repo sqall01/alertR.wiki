@@ -24,7 +24,6 @@
       * [Sensor Client Raspberry Pi](#protocol_schematics_sensor_sensoralert_optionaldata_sensorraspberrypi)
       * [Sensor Client Weather Service](#protocol_schematics_sensor_sensoralert_optionaldata_sensorweather)
       * [Server Internal Sensor "Node Timeout"](#protocol_schematics_sensor_sensoralert_optionaldata_servernodetimeout)
-      * [Server Internal Sensor "Sensor Timeout"](#protocol_schematics_sensor_sensoralert_optionaldata_serversensortimeout)
       * [Server Internal Sensor "Sensor Error State"](#protocol_schematics_sensor_sensoralert_optionaldata_serversensorerrorstate)
       * [Server Internal Sensor "Version Informer"](#protocol_schematics_sensor_sensoralert_optionaldata_serverversion)
   * [State Change Of Sensor](#protocol_schematics_sensor_statechange)  
@@ -916,133 +915,6 @@ This optional data is sent when a sensor error state changed.
 
 
 
-<a name="protocol_schematics_sensor_sensoralert_optionaldata_serversensortimeout"/>
-
-##### Server Internal Sensor "Sensor Timeout"
-
-This optional data is sent when a sensor timed out.
-
-```python
-
-# [...]
-
-# Contains additional data specific to sensor.
-"optionalData": {
-    # message string
-    "message": <string>,
-
-    # description of the sensor as string
-    "description": <string>,
-
-    # hostname of node as string
-    "hostname": <string>,
-
-    # username of node as string
-    "username": <string>,
-
-    # instance of node as string
-    "instance": <string>,
-
-    # type of node as string
-    "nodeType": <string>,
-}
-
-# [...]
-
-```
-
-This optional data is sent when a sensor has reconnected.
-
-```python
-
-# [...]
-
-# Contains additional data specific to sensor.
-"optionalData": {
-    # message string
-    "message": <string>,
-
-    # description of the sensor as string
-    "description": <string>,
-    
-    # hostname of node as string
-    "hostname": <string>,
-
-    # username of node as string
-    "username": <string>,
-
-    # instance of node as string
-    "instance": <string>,
-
-    # type of node as string
-    "nodeType": <string>,
-}
-
-# [...]
-
-```
-
-This optional data is sent when at least one sensor is still timed out after a longer time period.
-
-```python
-
-# [...]
-
-# Contains additional data specific to sensor.
-"optionalData": {
-    # message string
-    "message": <string>,
-
-    "sensors": [
-        {
-            # description of the sensor as string
-            "description": <string>,
-            
-            # hostname of node as string
-            "hostname": <string>,
-
-            # username of node as string
-            "username": <string>,
-
-            # instance of node as string
-            "instance": <string>,
-
-            # type of node as string
-            "nodeType": <string>,
-
-            # sensor's last update as unix timestamp integer
-            "lastStateUpdated": <int>,
-        },
-
-        {
-            # description of the sensor as string
-            "description": <string>,
-            
-            # hostname of node as string
-            "hostname": <string>,
-
-            # username of node as string
-            "username": <string>,
-
-            # instance of node as string
-            "instance": <string>,
-
-            # type of node as string
-            "nodeType": <string>,
-
-            # sensor's last update as unix timestamp integer
-            "lastStateUpdated": <int>,
-        },
-
-        # [...]
-    ],
-}
-
-# [...]
-
-```
-
-
 <a name="protocol_schematics_sensor_sensoralert_optionaldata_serverversion"/>
 
 ##### Server Internal Sensor "Version Informer"
@@ -1451,8 +1323,6 @@ s->c:
 
                 "description": <string>,
 
-                "lastStateUpdated": <int>,
-
                 # Layout described in section "Protocol Schematics: Sensor Error State"
                 "error_state": <SensorErrorState>,
 
@@ -1480,8 +1350,6 @@ s->c:
                 "alertLevels": [<int>, <int>, ...],
 
                 "description": <string>,
-
-                "lastStateUpdated": <int>,
 
                 # Layout described in section "Protocol Schematics: Sensor Error State"
                 "error_state": <SensorErrorState>,

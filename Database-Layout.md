@@ -98,7 +98,6 @@ table **sensors**
 * clientSensorId (id used by the client for this sensor)
 * description
 * state (0 = normal, 1 = triggered)
-* lastStateUpdated (unix timestamp)
 * alertDelay
 * dataType (gives the type of data the sensor holds and consequentially where to find it: 0 = none, 1 = int, 2 = float)
 * error_state
@@ -263,7 +262,6 @@ table **sensors**
 * clientSensorId (id used by the client for this sensor)
 * description
 * state (0 = normal, 1 = triggered)
-* lastStateUpdated (unix timestamp)
 * alertDelay
 * dataType (gives the type of data the sensor holds and consequentially where to find it: 0 = none, 1 = int, 2 = float)
 * error_state
