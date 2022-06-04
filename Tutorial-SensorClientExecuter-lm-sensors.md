@@ -43,48 +43,48 @@ sqall@towel:~/sensorClientExecuter/scripts_example/lm-sensors$ python3 lm-sensor
 Device: acpitz-virtual-0
 Adapter: Virtual device
 Sensors:
-	Sensor: temp1
-		temp1_crit - 128.0
-		temp1_input - 43.0
+    Sensor: temp1
+        temp1_crit - 128.0
+        temp1_input - 43.0
 
 -----------------------
 
 Device: coretemp-isa-0000
 Adapter: ISA adapter
 Sensors:
-	Sensor: Core 3
-		temp5_crit - 100.0
-		temp5_input - 50.0
-		temp5_crit_alarm - 0.0
-		temp5_max - 100.0
-	Sensor: Core 2
-		temp4_input - 42.0
-		temp4_max - 100.0
-		temp4_crit - 100.0
-		temp4_crit_alarm - 0.0
-	Sensor: Core 0
-		temp2_crit - 100.0
-		temp2_max - 100.0
-		temp2_input - 43.0
-		temp2_crit_alarm - 0.0
-	Sensor: Physical id 0
-		temp1_crit_alarm - 0.0
-		temp1_max - 100.0
-		temp1_crit - 100.0
-		temp1_input - 49.0
-	Sensor: Core 1
-		temp3_crit_alarm - 0.0
-		temp3_max - 100.0
-		temp3_crit - 100.0
-		temp3_input - 45.0
+    Sensor: Core 3
+        temp5_crit - 100.0
+        temp5_input - 50.0
+        temp5_crit_alarm - 0.0
+        temp5_max - 100.0
+    Sensor: Core 2
+        temp4_input - 42.0
+        temp4_max - 100.0
+        temp4_crit - 100.0
+        temp4_crit_alarm - 0.0
+    Sensor: Core 0
+        temp2_crit - 100.0
+        temp2_max - 100.0
+        temp2_input - 43.0
+        temp2_crit_alarm - 0.0
+    Sensor: Physical id 0
+        temp1_crit_alarm - 0.0
+        temp1_max - 100.0
+        temp1_crit - 100.0
+        temp1_input - 49.0
+    Sensor: Core 1
+        temp3_crit_alarm - 0.0
+        temp3_max - 100.0
+        temp3_crit - 100.0
+        temp3_input - 45.0
 
 -----------------------
 
 Device: thinkpad-isa-0000
 Adapter: ISA adapter
 Sensors:
-	Sensor: fan1
-		fan1_input - 2262.0
+    Sensor: fan1
+        fan1_input - 2262.0
 
 -----------------------
 
@@ -116,35 +116,35 @@ The corresponding sensor configuration for the AlertR Sensor Client Executer loo
 
 <sensors>
 
-	<sensor>
+    <sensor>
 
-		<general
-			id="0"
-			description="lm-sensors CPU"
-			alertDelay="0"
-			triggerAlert="True"
-			triggerAlertNormal="True" />
+        <general
+            id="0"
+            description="lm-sensors CPU"
+            alertDelay="0"
+            triggerAlert="True"
+            triggerAlertNormal="True" />
 
-		<alertLevel>0</alertLevel>
+        <alertLevel>0</alertLevel>
 
-		<executer
-			execute="/usr/bin/python3"
-			timeout="5"
-			intervalToCheck="10"
-			parseOutput="True"
-			dataType="2">
+        <executer
+            execute="/usr/bin/python3"
+            timeout="5"
+            intervalToCheck="10"
+            parseOutput="True"
+            dataType="2">
 
-			<argument>/home/sqall/sensorClientExecuter/scripts_example/lm-sensors/lm-sensors.py</argument>
-			<argument>-d</argument>
-			<argument>coretemp-isa-0000</argument>
-			<argument>-s</argument>
-			<argument>Physical id 0</argument>
-			<argument>-k</argument>
-			<argument>temp1_input</argument>
+            <argument>/home/sqall/sensorClientExecuter/scripts_example/lm-sensors/lm-sensors.py</argument>
+            <argument>-d</argument>
+            <argument>coretemp-isa-0000</argument>
+            <argument>-s</argument>
+            <argument>Physical id 0</argument>
+            <argument>-k</argument>
+            <argument>temp1_input</argument>
 
-		</executer>
+        </executer>
 
-	</sensor>
+    </sensor>
 
 </sensors>
 

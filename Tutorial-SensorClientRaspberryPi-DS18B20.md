@@ -1,6 +1,6 @@
 # Tutorial - AlertR Sensor Client Raspberry Pi - DS18B20
 
-(For version 0.901)
+(For version 1.000)
 
 This tutorial describes the basic configuration of the AlertR Sensor Client Raspberry Pi with a connected [DS18B20](https://en.wikipedia.org/wiki/DS18B20) (1-Wire) temperature sensor. It can be used as foundation to develop an own AlertR system setup. This tutorial assumes you have set up the AlertR Server according to the provided [Server Tutorial](Tutorial-Server).
 
@@ -259,33 +259,36 @@ The _general_ section is used for options such as certificate file location. In 
 
 ```xml
 
-	<general>
+    <general>
 
-		<log
-			file="./logfile.log"
-			level="INFO" />
+        <log
+            file="./logfile.log"
+            level="INFO" />
 
-		<server
-			host="localhost"
-			port="44556" />
+        <server
+            host="localhost"
+            port="44556" />
 
-		<ssl
-			enabled="True">
+        <ssl
+            enabled="True">
 
-			<server
-				caFile="./config/alertr_server.crt" />
+            <server
+                caFile="./config/alertr_server.crt" />
 
-			<client
-				certificateRequired="False"
-				certFile="/path/to/client.crt"
-				keyFile="/path/to/client.key" />
-		</ssl>
+            <client
+                certificateRequired="False"
+                certFile="/path/to/client.crt"
+                keyFile="/path/to/client.key" />
+        </ssl>
 
-		<credentials
-			username="user_switch_pi"
-			password="password_switch_pi" />
+        <credentials
+            username="user_switch_pi"
+            password="password_switch_pi" />
 
-	</general>
+        <connection
+            persistent="True" />
+
+    </general>
 
 ```
 
@@ -297,6 +300,8 @@ Section _ssl_ is used to configure the TLS/SSL setup. The _enabled_ attributes g
 
 Section _credentials_ is used to configure the login credentials of this client. The credentials were configured in a previous step of this [Tutorial](#tutorial_configuration_usercreds) and must be the same as in this configuration file.
 
+Section _connection_ is used to configure the connection to the server. The _persistent_ attribute is used to configure if the connection to the server has to be persistent. This means that if the client disconnects, a Sensor Alert is created by the server.
+
 
 #### SMTP
 <a name="tutorial_configuration_configfile_smtp"/>
@@ -305,18 +310,18 @@ The _smtp_ section is used for options that configure the used SMTP server. In o
 
 ```xml
 
-	<smtp>
+    <smtp>
 
-		<general
-			activated="True"
-			fromAddr="sensorClientRaspberryPi@alertr.de"
-			toAddr="myalarmaddress@example.org" />
+        <general
+            activated="True"
+            fromAddr="sensorClientRaspberryPi@alertr.de"
+            toAddr="myalarmaddress@example.org" />
 
-		<server
-			host="127.0.0.1"
-			port="25" />
+        <server
+            host="127.0.0.1"
+            port="25" />
 
-	</smtp>
+    </smtp>
 
 ```
 
@@ -351,51 +356,51 @@ The _sensors_ section configures the sensors of this client. In our tutorial con
 
 ```xml
 
-	<sensors>
+    <sensors>
 
-		<sensor>
+        <sensor>
 
-			<general
-				id="0"
-				description="Temperature Living Room"
-				alertDelay="0"
-				triggerAlert="False"
-				triggerAlertNormal="False" />
+            <general
+                id="0"
+                description="Temperature Living Room"
+                alertDelay="0"
+                triggerAlert="False"
+                triggerAlertNormal="False" />
 
-			<alertLevel>1</alertLevel>
+            <alertLevel>1</alertLevel>
 
-			<gpio
-				type="ds18b20"
-				sensorName="28-031600c1baff"
-				interval="30"
-				hasThreshold="False"
-				threshold="15.0"
-				ordering="LT" />
+            <gpio
+                type="ds18b20"
+                sensorName="28-031600c1baff"
+                interval="30"
+                hasThreshold="False"
+                threshold="15.0"
+                ordering="LT" />
 
-		</sensor>
+        </sensor>
 
-		<sensor>
+        <sensor>
 
-			<general
-				id="1"
-				description="Temperature Greenhouse"
-				alertDelay="0"
-				triggerAlert="True"
-				triggerAlertNormal="True" />
+            <general
+                id="1"
+                description="Temperature Greenhouse"
+                alertDelay="0"
+                triggerAlert="True"
+                triggerAlertNormal="True" />
 
-			<alertLevel>1</alertLevel>
+            <alertLevel>1</alertLevel>
 
-			<gpio
-				type="ds18b20"
-				sensorName="31-051310c1bbcd"
-				interval="30"
-				hasThreshold="True"
-				threshold="10.0"
-				ordering="LT" />
+            <gpio
+                type="ds18b20"
+                sensorName="31-051310c1bbcd"
+                interval="30"
+                hasThreshold="True"
+                threshold="10.0"
+                ordering="LT" />
 
-		</sensor>
+        </sensor>
 
-	</sensors>
+    </sensors>
 
 ```
 

@@ -1,6 +1,6 @@
 # Tutorial - AlertR Server
 
-(For version 1.000-0)
+(For version 1.000)
 
 This tutorial describes the basic configuration of the AlertR server. It can be used as foundation to develop your own AlertR system setup. If you are not familiar yet with the basic AlertR terminology and how the infrastructure looks like, please read the article [Infrastructure](Infrastructure) first.
 

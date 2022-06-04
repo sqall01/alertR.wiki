@@ -1,6 +1,6 @@
 # Tutorial - AlertR Sensor Client Executer
 
-(For version 0.901)
+(For version 1.000)
 
 This tutorial describes the basic configuration of the AlertR Sensor Client Executer. It can be used as foundation to develop an own AlertR system setup. This tutorial assumes you have set up the AlertR Server according to the provided [Server Tutorial](Tutorial-Server).
 
@@ -188,33 +188,36 @@ The _general_ section is used for options such as certificate file location. In 
 
 ```xml
 
-	<general>
+    <general>
 
-		<log
-			file="./logfile.log"
-			level="INFO" />
+        <log
+            file="./logfile.log"
+            level="INFO" />
 
-		<server
-			host="localhost"
-			port="44556" />
+        <server
+            host="localhost"
+            port="44556" />
 
-		<ssl
-			enabled="True">
+        <ssl
+            enabled="True">
 
-			<server
-				caFile="./config/alertr_server.crt" />
+            <server
+                caFile="./config/alertr_server.crt" />
 
-			<client
-				certificateRequired="False"
-				certFile="/path/to/client.crt"
-				keyFile="/path/to/client.key" />
-		</ssl>
+            <client
+                certificateRequired="False"
+                certFile="/path/to/client.crt"
+                keyFile="/path/to/client.key" />
+        </ssl>
 
-		<credentials
-			username="user_executer"
-			password="password_executer" />
+        <credentials
+            username="user_executer"
+            password="password_executer" />
 
-	</general>
+        <connection
+            persistent="True" />
+
+    </general>
 
 ```
 
@@ -226,6 +229,8 @@ Section _ssl_ is used to configure the TLS/SSL setup. The _enabled_ attributes g
 
 Section _credentials_ is used to configure the login credentials of this client. The credentials were configured in a previous step of this [Tutorial](#tutorial_configuration_usercreds) and must be the same as in this configuration file.
 
+Section _connection_ is used to configure the connection to the server. The _persistent_ attribute is used to configure if the connection to the server has to be persistent. This means that if the client disconnects, a Sensor Alert is created by the server.
+
 
 #### SMTP
 <a name="tutorial_configuration_configfile_smtp"/>
@@ -234,18 +239,18 @@ The _smtp_ section is used for options that configure the used SMTP server. In o
 
 ```xml
 
-	<smtp>
+    <smtp>
 
-		<general
-			activated="True"
-			fromAddr="sensorClientExecuter@alertr.de"
-			toAddr="myalarmaddress@example.org" />
+        <general
+            activated="True"
+            fromAddr="sensorClientExecuter@alertr.de"
+            toAddr="myalarmaddress@example.org" />
 
-		<server
-			host="127.0.0.1"
-			port="25" />
+        <server
+            host="127.0.0.1"
+            port="25" />
 
-	</smtp>
+    </smtp>
 
 ```
 
@@ -280,58 +285,58 @@ The _sensors_ section configures the sensors of this client. In our tutorial con
 
 ```xml
 
-	<sensors>
+    <sensors>
 
-		<sensor>
+        <sensor>
 
-			<general
-				id="0"
-				description="Trigger Some Notification"
-				alertDelay="0"
-				triggerAlert="True"
-				triggerAlertNormal="True" />
+            <general
+                id="0"
+                description="Trigger Some Notification"
+                alertDelay="0"
+                triggerAlert="True"
+                triggerAlertNormal="True" />
 
-			<alertLevel>1</alertLevel>
+            <alertLevel>1</alertLevel>
 
-			<executer
-				execute="/usr/bin/python3"
-				timeout="5"
-				intervalToCheck="10"
-				parseOutput="False"
-				dataType="0">
+            <executer
+                execute="/usr/bin/python3"
+                timeout="5"
+                intervalToCheck="10"
+                parseOutput="False"
+                dataType="0">
 
-				<argument>/home/alertr/sensorClientExecuter/scripts/notify.py</argument>
+                <argument>/home/alertr/sensorClientExecuter/scripts/notify.py</argument>
 
-			</executer>
+            </executer>
 
-		</sensor>
+        </sensor>
 
-		<sensor>
+        <sensor>
 
-			<general
-				id="1"
-				description="Trigger Important Stuff"
-				alertDelay="0"
-				triggerAlert="True"
-				triggerAlertNormal="True" />
+            <general
+                id="1"
+                description="Trigger Important Stuff"
+                alertDelay="0"
+                triggerAlert="True"
+                triggerAlertNormal="True" />
 
-			<alertLevel>2</alertLevel>
+            <alertLevel>2</alertLevel>
 
-			<executer
-				execute="/bin/bash"
-				timeout="5"
-				intervalToCheck="10"
-				parseOutput="False"
-				dataType="0">
+            <executer
+                execute="/bin/bash"
+                timeout="5"
+                intervalToCheck="10"
+                parseOutput="False"
+                dataType="0">
 
-				<argument>/home/alertr/sensorClientExecuter/scripts/important.sh</argument>
-				<argument>firstarg</argument>
+                <argument>/home/alertr/sensorClientExecuter/scripts/important.sh</argument>
+                <argument>firstarg</argument>
 
-			</executer>
+            </executer>
 
-		</sensor>
+        </sensor>
 
-	</sensors>
+    </sensors>
 
 ```
 

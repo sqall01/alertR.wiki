@@ -259,30 +259,30 @@ The _general_ section is used for options such as certificate file location. In 
 
 ```xml
 
-	<general>
+    <general>
 
-		<log
-			file="./logfile.log"
-			level="INFO" />
+        <log
+            file="./logfile.log"
+            level="INFO" />
 
-		<server
-			host="localhost"
-			port="44556"
-			caFile="./config/alertr_server.crt" />
+        <server
+            host="localhost"
+            port="44556"
+            caFile="./config/alertr_server.crt" />
 
-		<client
-			certificateRequired="False"
-			certFile="/path/to/client.crt"
-			keyFile="/path/to/client.key" />
+        <client
+            certificateRequired="False"
+            certFile="/path/to/client.crt"
+            keyFile="/path/to/client.key" />
 
-		<credentials
-			username="user_alert_push"
-			password="password_alert_push" />
+        <credentials
+            username="user_alert_push"
+            password="password_alert_push" />
 
-		<connection
-			persistent="True" />
+        <connection
+            persistent="True" />
 
-	</general>
+    </general>
 
 ```
 
@@ -304,18 +304,18 @@ The _smtp_ section is used for options that configure the used SMTP server. In o
 
 ```xml
 
-	<smtp>
+    <smtp>
 
-		<general
-			activated="True"
-			fromAddr="alertClientPushNotification@alertr.de"
-			toAddr="myalarmaddress@example.org" />
+        <general
+            activated="True"
+            fromAddr="alertClientPushNotification@alertr.de"
+            toAddr="myalarmaddress@example.org" />
 
-		<server
-			host="127.0.0.1"
-			port="25" />
+        <server
+            host="127.0.0.1"
+            port="25" />
 
-	</smtp>
+    </smtp>
 
 ```
 
@@ -350,43 +350,43 @@ The _alerts_ section configures the alerts of this client. In our tutorial confi
 
 ```xml
 
-	<alerts
-		username="alertr@alertr.de"
-		password="<SECRET>" >
+    <alerts
+        username="alertr@alertr.de"
+        password="<SECRET>" >
 
-		<alert>
+        <alert>
 
-			<general
-				id="0"
-				description="Notify Normal Alarms" />
+            <general
+                id="0"
+                description="Notify Normal Alarms" />
 
-			<alertLevel>1</alertLevel>
+            <alertLevel>1</alertLevel>
 
-			<push
-				channel="normal_alarms"
-				secret="MyComplicatedMsgSecret"
-				subject="Info: $SENSORDESC$"
-				templateFile="./config/info_template.msg" />
+            <push
+                channel="normal_alarms"
+                secret="MyComplicatedMsgSecret"
+                subject="Info: $SENSORDESC$"
+                templateFile="./config/info_template.msg" />
 
-		</alert>
+        </alert>
 
-		<alert>
+        <alert>
 
-			<general
-				id="1"
-				description="Notify Important Alarms" />
+            <general
+                id="1"
+                description="Notify Important Alarms" />
 
-			<alertLevel>2</alertLevel>
+            <alertLevel>2</alertLevel>
 
-			<push
-				channel="important_alarms"
-				secret="MyComplicatedMsgSecret"
-				subject="Alarm: $SENSORDESC$"
-				templateFile="./config/alarm_template.msg" />
+            <push
+                channel="important_alarms"
+                secret="MyComplicatedMsgSecret"
+                subject="Alarm: $SENSORDESC$"
+                templateFile="./config/alarm_template.msg" />
 
-		</alert>
+        </alert>
 
-	</alerts>
+    </alerts>
 
 ```
 

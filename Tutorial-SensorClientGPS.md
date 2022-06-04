@@ -1,6 +1,6 @@
 # Tutorial - AlertR Sensor Client GPS
 
-(For version 0.901)
+(For version 1.000)
 
 This tutorial describes the basic configuration of the AlertR Sensor Client GPS. It can be used as foundation to develop an own AlertR system setup. This tutorial assumes you have set up the AlertR Server according to the provided [Server Tutorial](Tutorial-Server).
 
@@ -269,6 +269,9 @@ The _general_ section is used for options such as certificate file location. In 
             username="user_gps"
             password="password_gps" />
 
+        <connection
+            persistent="True" />
+
     </general>
 
 ```
@@ -280,6 +283,8 @@ Section _server_ is used to configure the server connection setup. The _host_ an
 Section _ssl_ is used to configure the TLS/SSL setup. The _enabled_ attributes gives you the option to disable or enable it. This setting has to be the same for your complete AlertR setup. It is strongly recommended to enable TLS/SSL and only disable it in a testing environment. In this tutorial, we enable TLS/SSL. The _caFile_ attribute in the _server_ section sets the location of the certificate file that is used to authenticate the server (see [Certificate](#tutorial_configuration_cert)). Section _client_ is used to configure the client connection setup. The _certificateRequired_ attribute determines if the client needs a certificate to connect to the server or not. The _certFile_ and _keyFile_ are used to determine the client certificate and key file. Since this tutorial is not using client certificates, we do not have to set sane values here.
 
 Section _credentials_ is used to configure the login credentials of this client. The credentials were configured in a previous step of this [Tutorial](#tutorial_configuration_usercreds) and must be the same as in this configuration file.
+
+Section _connection_ is used to configure the connection to the server. The _persistent_ attribute is used to configure if the connection to the server has to be persistent. This means that if the client disconnects, a Sensor Alert is created by the server.
 
 
 #### SMTP
