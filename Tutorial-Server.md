@@ -1,6 +1,6 @@
 # Tutorial - AlertR Server
 
-(For version 0.901-0)
+(For version 1.000-0)
 
 This tutorial describes the basic configuration of the AlertR server. It can be used as foundation to develop your own AlertR system setup. If you are not familiar yet with the basic AlertR terminology and how the infrastructure looks like, please read the article [Infrastructure](Infrastructure) first.
 
@@ -434,15 +434,6 @@ The _internalSensors_ section is used for options that configure the internal se
 
     <internalSensors>
 
-        <sensorTimeout
-            activated="True"
-            description="Internal: Sensor Timeout">
-
-            <alertLevel>0</alertLevel>
-            <alertLevel>1</alertLevel>
-
-        </sensorTimeout>
-
         <nodeTimeout
             activated="True"
             description="Internal: Node Timeout">
@@ -469,13 +460,29 @@ The _internalSensors_ section is used for options that configure the internal se
 
         </versionInformer>
 
+        <alertLevelInstrumentationError
+            activated="True"
+            description="Internal: Alert Level Instrumentation Error">
+
+            <alertLevel>0</alertLevel>
+            <alertLevel>1</alertLevel>
+
+        </alertLevelInstrumentationError>
+
+        <sensorErrorState
+            activated="True"
+            description="Internal: Sensor Error State">
+
+            <alertLevel>0</alertLevel>
+            <alertLevel>1</alertLevel>
+
+        </sensorErrorState>
+
     </internalSensors>
 
 ```
 
-Each configured internal sensor is set up in its own context. Currently, there are only the following internal sensors: _sensorTimeout_, _nodeTimeout_, _profileChange_ and _versionInformer_. The following describes the settings of each sensor.
-
-Section _sensorTimeout_ is used to configure the internal sensor that triggers a Sensor Alert if a sensor of the system times out (Sensor Alert with state "triggered" when a sensor times out and a Sensor Alert with state "normal" if the sensor reconnects). The _activated_ attribute determines if this sensor is activated or not. The _description_ attribute sets the description for this sensor that is shown on each client. To set up the Alert Levels which should be triggered by this sensor, a list of Alert Levels is given (at least one has to be set). Obviously, the configured Alert Level has to exist.
+Each configured internal sensor is set up in its own context. The following describes the settings of each sensor.
 
 Section _nodeTimeout_ is used to configure the internal sensor that triggers a Sensor Alert if a node of the system times out (Sensor Alert with state "triggered" when a node times out and a Sensor Alert with state "normal" if the node reconnects). The AlertR server only checks the nodes that are configured as "persistent". Non-persistent nodes are allowed to disconnect from the system. The _activated_ attribute determines if this sensor is activated or not. The _description_ attribute sets the description for this sensor that is shown on each client. To set up the Alert Levels which should be triggered by this sensor, a list of Alert Levels is given (at least one has to be set). Obviously, the configured Alert Level has to exist.
 
@@ -483,6 +490,9 @@ Section _profileChange_ is used to configure the internal sensor that triggers a
 
 Section _versionInformer_ is used to configure the internal sensor that triggers a Sensor Alert when a new version of an AlertR instance is available. When this is activated, the online repository that was set up in the [update section](#tutorial_configuration_configfile_update) is regularly checked for new versions. This not only checks for a new version for the server, but also for all connected clients. The _activated_ attribute determines if this sensor is activated or not. The _description_ attribute sets the description for this sensor that is shown on each client. The _interval_ attribute gives the interval in seconds in which the online repository is checked. To set up the Alert Levels which should be triggered by this sensor, a list of Alert Levels is given (at least one has to be set). Obviously, the configured Alert Level has to exist.
 
+Section _alertLevelInstrumentationError_ is used to configure the internal sensor that triggers a Sensor Alert if an instrumentation script of an Alert Level fails (e.g., your script has some kind of error and fails during execution). Activating this internal sensor only makes sense if you are using instrumentation scripts. The _activated_ attribute determines if this sensor is activated or not. The _description_ attribute sets the description for this sensor that is shown on each client. To set up the Alert Levels which should be triggered by this sensor, a list of Alert Levels is given (at least one has to be set). Obviously, the configured Alert Level has to exist.
+
+Section _sensorErrorState_ is used to configure the internal sensor that triggers a Sensor Alert if any sensor in your system has an error (e.g, not able to read a temperature value or a timeout during an Internet connection). This internal sensor allows you to be notified if any sensor in your system does not work as expected instead of silently fail. The _activated_ attribute determines if this sensor is activated or not. The _description_ attribute sets the description for this sensor that is shown on each client. To set up the Alert Levels which should be triggered by this sensor, a list of Alert Levels is given (at least one has to be set). Obviously, the configured Alert Level has to exist.
 
 ### Users Management
 <a name="tutorial_configuration_usersfile"/>
