@@ -1,6 +1,6 @@
 # Tutorial - AlertR Manager Client Console
 
-(For version 0.901)
+(For version 1.000)
 
 This tutorial describes the basic configuration of the AlertR Manager Client Console. It can be used as foundation to develop an own AlertR system setup. This tutorial assumes you have set up the AlertR Server according to the provided [Server Tutorial](Tutorial-Server).
 
