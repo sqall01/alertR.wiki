@@ -139,7 +139,7 @@ If you set this up in your garden it could look like the following:
 ![wind speed sensor 1](pics/wind_speed_sensor01.jpg)
 ![wind speed sensor 2](pics/wind_speed_sensor02.jpg)
 
-Let us assume for this tutorial, the reed switch is connected to GPIO pin 24. A picture of the pin numbers can be found on [this website](http://www.raspberrypi-spy.co.uk/2012/06/simple-guide-to-the-rpi-gpio-header-and-pins/) (for the Raspberry Pi Model B/B+). The pin number is the actual number of the pin and not the name of the pin (since the name changes depending on the used Raspberry Pi revision). This means on the picture, the GPIO pin 24 is the one with the name "GPIO8 / SP10_CE0_N".
+Let us assume for this tutorial, the wind speed sensor is connected to GPIO pin 24. A picture of the pin numbers can be found on [this website](http://www.raspberrypi-spy.co.uk/2012/06/simple-guide-to-the-rpi-gpio-header-and-pins/) (for the Raspberry Pi Model B/B+). The pin number is the actual number of the pin and not the name of the pin (since the name changes depending on the used Raspberry Pi revision). This means on the picture, the GPIO pin 24 is the one with the name "GPIO8 / SP10_CE0_N".
 
 A helper script to check the correct GPIO configuration is provided by the installation in the directory _/home/alertr/sensorClientRaspberryPi/helperScripts_. The script _raspberryPiGpioInputTest.py_ has to be modified to check the correct GPIO pin.
 
