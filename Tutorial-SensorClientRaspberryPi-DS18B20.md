@@ -1,6 +1,6 @@
 # Tutorial - AlertR Sensor Client Raspberry Pi - DS18B20
 
-(For version 1.000)
+(For version 1.002)
 
 This tutorial describes the basic configuration of the AlertR Sensor Client Raspberry Pi with a connected [DS18B20](https://en.wikipedia.org/wiki/DS18B20) (1-Wire) temperature sensor. It can be used as foundation to develop an own AlertR system setup. This tutorial assumes you have set up the AlertR Server according to the provided [Server Tutorial](Tutorial-Server).
 
@@ -371,6 +371,7 @@ The _sensors_ section configures the sensors of this client. In our tutorial con
 
             <gpio
                 type="ds18b20"
+                sensorAlertForDataChange="False"
                 sensorName="28-031600c1baff"
                 interval="30"
                 hasThreshold="False"
@@ -392,6 +393,7 @@ The _sensors_ section configures the sensors of this client. In our tutorial con
 
             <gpio
                 type="ds18b20"
+                sensorAlertForDataChange="False"
                 sensorName="31-051310c1bbcd"
                 interval="30"
                 hasThreshold="True"
@@ -410,7 +412,7 @@ Section _general_ is used to configure the basic sensor settings. The _id_ attri
 
 The _alertLevel_ sections set the Alert Level the sensor triggers. In our tutorial, one sensor triggers Alert Level 0 and one Alert Level 1. But it is not limited to only one Alert Level per sensor. If another Alert Level should be triggered, an additional _alertLevel_ section is added with the corresponding Alert Level.
 
-Section _gpio_ configures the GPIO sensor settings. The _type_ attribute sets the type of the GPIO sensor. In both cases, this is set to `ds18b20`. The `ds18b20` type fetches the data of the temperature sensor and sends it to the server. The _sensorName_ attribute needs the ID of the DS18B20 sensor the data is fetched from. The _interval_ attribute is used to set the interval in seconds in which the data is fetched from the sensor. The _hasThreshold_ attribute sets if this sensor has a threshold which could be exceeded. In this tutorial, the `Temperature Living Room` sensor has none (and therefore does not trigger any Sensor Alert) and the `Temperature Greenroom` has one. The _threshold_ attribute sets the temperature that triggers a Sensor Alert when exceeded. The _ordering_ attribute sets what kind of threshold we have set. In our tutorial, the `Temperature Greenroom` should trigger a Sensor Alert if the current temperature is below (`LT` = lower than) 10 degrees Celsius. This can be useful, for example, if we have plants in our greenroom that cannot stand temperatures below that.
+Section _gpio_ configures the GPIO sensor settings. The _type_ attribute sets the type of the GPIO sensor. In both cases, this is set to `ds18b20`. The `ds18b20` type fetches the data of the temperature sensor and sends it to the server. The _sensorAlertForDataChange_ attribute sets if a Sensor Alert event should be sent to the AlertR system with the newest measured data or a State Change event. AlertR is an event driven system, hence, this can be useful if you want to instrument the data the sensor is holding in instrumentation scripts since these are only executed if a Sensor Alert event is processed. However, in our tutorial we only want the newest data in our system and set this attribute to "False". The _sensorName_ attribute needs the ID of the DS18B20 sensor the data is fetched from. The _interval_ attribute is used to set the interval in seconds in which the data is fetched from the sensor. The _hasThreshold_ attribute sets if this sensor has a threshold which could be exceeded. In this tutorial, the `Temperature Living Room` sensor has none (and therefore does not trigger any Sensor Alert) and the `Temperature Greenroom` has one. The _threshold_ attribute sets the temperature that triggers a Sensor Alert when exceeded. The _ordering_ attribute sets what kind of threshold we have set. In our tutorial, the `Temperature Greenroom` should trigger a Sensor Alert if the current temperature is below (`LT` = lower than) 10 degrees Celsius. This can be useful, for example, if we have plants in our greenroom that cannot stand temperatures below that.
 
 
 ### Autostart

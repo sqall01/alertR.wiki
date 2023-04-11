@@ -34,6 +34,7 @@ Please make sure you read the [Installation](Installation) documentation to unde
 * [AlertR Sensor Client Raspberry Pi - Switch (Polling)](#sensor_client_raspberry_switch_polling)
 * [AlertR Sensor Client Raspberry Pi - Door Bell (Interrupt)](#sensor_client_raspberry_door_bell_interrupt)
 * [AlertR Sensor Client Raspberry Pi - DS18B20](#sensor_client_raspberry_ds18b20)
+* [AlertR Sensor Client Raspberry Pi - Wind Speed](#sensor_client_raspberry_windspeed)
 
 ### AlertR Server
 
@@ -597,6 +598,40 @@ This client handles Raspberry Pi GPIO pins as sensors. It either polls the state
 ```
 
 [AlertR Sensor Client Raspberry Pi - DS18B20 Tutorial](Tutorial-SensorClientRaspberryPi-DS18B20)
+
+
+## AlertR Sensor Client Raspberry Pi - Wind Speed
+<a name="sensor_client_raspberry_windspeed"/>
+
+This tutorial describes the basic installation and configuration of the AlertR Sensor Client Raspberry Pi. It focuses on connecting a wind speed sensor (aka anemometer or wind gauge) to the Raspberry Pi. The client is described as the following by the installation script:
+
+```bash
+
+sqall@towel:~$ ./alertRinstaller.py -l
+
+[...]
+AlertR Sensor Client Raspberry Pi
+---------------------------------
+Instance:
+sensorClientRaspberryPi
+
+Type:
+sensor
+
+Version:
+0.900-0
+
+Dependencies:
+1: requests (pip packet: requests) (lowest version: 2.20.0)
+2: RPi.GPIO (pip packet: RPi.GPIO) (lowest version: 0.5.2)
+
+Description:
+This client handles Raspberry Pi GPIO pins as sensors. It either polls the state of a GPIO pin or uses an interrupt on a falling/rising edge and triggers an alert if the state has changed/interrupt has occurred (or a state change if it goes back from a state in which it triggers an alert to a normal state). This means it notifies the server if an alert was triggered by a sensor. A sensor connected to the GPIO pin can be anything you like, for example, a PIR (Passive InfraRed) sensor, a magnetic switch on a window, a water leak alarm sensor, a smoke detector and so on. Furthermore, this client also supports DS18B20 temperature sensors.
+[...]
+
+```
+
+[AlertR Sensor Client Raspberry Pi - Wind Speed Tutorial](Tutorial-SensorClientRaspberryPi-WindSpeed)
 
 
 ## AlertR Server

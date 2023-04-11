@@ -35,6 +35,7 @@
 * [RaspberryPi Door Bell (Interrupt)](https://github.com/sqall01/alertR/wiki/Tutorial-SensorClientRaspberryPi-DoorBellInterrupt)<br>
 * [RaspberryPi DS18B20 (1-Wire)](https://github.com/sqall01/alertR/wiki/Tutorial-SensorClientRaspberryPi-DS18B20)<br>
 * [RaspberryPi Switch (Polling)](https://github.com/sqall01/alertR/wiki/Tutorial-SensorClientRaspberryPi-Switch)<br>
+* [RaspberryPi Wind Speed)](https://github.com/sqall01/alertR/wiki/Tutorial-SensorClientRaspberryPi-WindSpeed)<br>
 
 ### Developer Tutorials:
 * [Calendar Schedule](https://github.com/sqall01/alertR/wiki/Tutorial-Developer-CalendarSchedule)<br/>
