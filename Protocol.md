@@ -2228,7 +2228,7 @@ Example on a bash shell (triggers a sensor alert with the state "triggered" that
 
 ```bash
 
-sqall@pc:~/alertR/sensorClientFIFO$ echo '{"message": "sensoralert", "payload": {"state": 1, "hasOptionalData": true, "optionalData": {"message": "test sensor alert"}, "dataType": 0, data: {}, "hasLatestData": false, "changeState": true}}' > sensor0fifo
+sqall@pc:~/alertR/sensorClientFIFO$ echo '{"message": "sensoralert", "payload": {"state": 1, "hasOptionalData": true, "optionalData": {"message": "test sensor alert"}, "dataType": 0, "data": {}, "hasLatestData": false, "changeState": true}}' > sensor0fifo
 
 ```
 
